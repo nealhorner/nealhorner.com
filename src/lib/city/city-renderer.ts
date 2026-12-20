@@ -16,7 +16,7 @@ export const TILE_WIDTH = 88;
 export const TILE_HEIGHT = 44;
 export const EDGE_CENTER_OFFSET_X = TILE_WIDTH / 4;
 export const EDGE_CENTER_OFFSET_Y = TILE_HEIGHT / 4;
-const DEBUG = true;
+const DEBUG = false;
 
 export const WALKER_COLORS = ["#38bdf8", "#f97316", "#a855f7", "#34d399", "#facc15", "#fb7185"];
 
