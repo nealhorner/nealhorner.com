@@ -3,32 +3,18 @@
 
   const projects: Project[] = [
     {
-      title: "Random Walkers",
+      title: "Country Identification",
       description:
-        "Interactive visualization of stochastic walk patterns rendered directly in the browser with requestAnimationFrame and canvas.",
-      href: "https://github.com/nealhorner/random-walkers",
-      meta: "JavaScript · Canvas · Visualization",
+        "A ten-round map game: pan and zoom a world map to find the country you're asked about, then lock in your answer.",
+      href: "/posts/Country_Identification",
+      meta: "Leaflet · GeoJSON · Game",
     },
     {
-      title: "Bay Area Transit Explorer",
+      title: "Geography Quiz",
       description:
-        "A geospatial dashboard built on Mapbox GL that layers service coverage, ridership data, and live GTFS feeds.",
-      href: "https://github.com/nealhorner/bay-area-transit",
-      meta: "Mapbox · GTFS · React",
-    },
-    {
-      title: "Cupertino Analytics Toolkit",
-      description:
-        "A curated set of SQL, dbt models, and notebooks that power daily reporting pipelines for analytics teams.",
-      href: "https://github.com/nealhorner/cupertino-analytics-toolkit",
-      meta: "dbt · DuckDB · Analytics Engineering",
-    },
-    {
-      title: "Field Notes",
-      description:
-        "A collection of essays and technical write-ups on spatial data science, reproducible research, and maps.",
-      href: "/posts",
-      meta: "Writing · Spatial Data · R & Python",
+        "Name the capital of each Canadian province and territory, with autocomplete suggestions and a ten-strike limit.",
+      href: "/posts/Geography_Quiz",
+      meta: "Svelte · Quiz",
     },
   ];
 </script>

@@ -13,7 +13,14 @@ test.describe("home page", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Neal Horner" })).toBeVisible();
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
-    expect(await page.getByRole("link", { name: /Visit project/ }).count()).toBeGreaterThan(0);
+    await expect(page.getByRole("link", { name: /Country Identification/ })).toHaveAttribute(
+      "href",
+      "/posts/Country_Identification"
+    );
+    await expect(page.getByRole("link", { name: /Geography Quiz/ })).toHaveAttribute(
+      "href",
+      "/posts/Geography_Quiz"
+    );
 
     expect(errors).toEqual([]);
   });
