@@ -12,4 +12,3 @@ npm run preview  # serve the build locally
 ```
 
 The hero is a canvas-rendered isometric city (`src/lib/city/`, `src/lib/components/IsometricCity.svelte`).
-`static/CNAME` keeps the custom domain when deploying to GitHub Pages.
