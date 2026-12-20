@@ -1,5 +1,5 @@
 import type { CityCell, Walker, RoutingNetwork } from "./city-types";
-import { randomChoice } from "@/lib/utilities";
+import { randomChoice } from "$lib/utilities";
 import { tileCenter, createWalkers } from "./city-renderer";
 import { WALKER_COUNT } from "./city-generator";
 

@@ -1,5 +1,5 @@
-import { randomChoice, randomInt } from "@/lib/utilities";
-import {
+import { randomChoice, randomInt } from "$lib/utilities";
+import type {
   CityCell,
   CityForegroundElement,
   CityFeature,

@@ -1,11 +1,7 @@
 export type CityFeature = "building" | "road" | "park" | "fountain" | "grove";
 
 export type RoadType =
-  | "four-way-intersection"
-  | "three-way-intersection"
-  | "turn-only"
-  | "through-road"
-  | "dead-end";
+  "four-way-intersection" | "three-way-intersection" | "turn-only" | "through-road" | "dead-end";
 
 export type RoadOrientation = "top-right" | "bottom-right" | "bottom-left" | "top-left";
 

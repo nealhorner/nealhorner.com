@@ -1,30 +1,26 @@
-"use client";
+<script lang="ts">
+  import { onMount } from "svelte";
+  import { clamp } from "$lib/utilities";
+  import {
+    generateCity,
+    GRID_WIDTH,
+    GRID_HEIGHT,
+    createRoutingNetwork,
+  } from "$lib/city/city-generator";
+  import {
+    renderBasemap,
+    renderForeground,
+    renderWalkers,
+    createWalkers,
+    TILE_HEIGHT,
+  } from "$lib/city/city-renderer";
+  import { updateWalkers } from "$lib/city/walkers";
 
-import { useEffect, useRef } from "react";
-import { clamp } from "@/lib/utilities";
-import { generateCity, GRID_WIDTH, GRID_HEIGHT, createRoutingNetwork } from "./city-generator";
-import {
-  renderBasemap,
-  renderForeground,
-  renderWalkers,
-  createWalkers,
-  TILE_HEIGHT,
-} from "./city-renderer";
-import { updateWalkers } from "./walkers";
+  let canvas: HTMLCanvasElement;
 
-export default function IsometricCity() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) {
-      return;
-    }
-
+  onMount(() => {
     const context = canvas.getContext("2d");
-    if (!context) {
-      return;
-    }
+    if (!context) return;
 
     const state = {
       width: canvas.clientWidth,
@@ -39,11 +35,15 @@ export default function IsometricCity() {
     const routingNetwork = createRoutingNetwork(basemap);
     let walkers = createWalkers(routingNetwork, 0, 0);
 
+    const maxTilt = 4;
+    const perspective = 1200;
+    let tiltFrame: number | null = null;
+    let tiltX = 0;
+    let tiltY = 0;
+
     const resize = () => {
       const parent = canvas.parentElement;
-      if (!parent) {
-        return;
-      }
+      if (!parent) return;
       const { clientWidth, clientHeight } = parent;
       state.width = clientWidth;
       state.height = clientHeight;
@@ -63,26 +63,13 @@ export default function IsometricCity() {
       renderForeground(context, foreground, state.originX, state.originY, tiltX, tiltY);
     };
 
-    const resizeObserver = new ResizeObserver(() => {
-      resize();
-    });
+    const resizeObserver = new ResizeObserver(() => resize());
+    if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
 
-    if (canvas.parentElement) {
-      resizeObserver.observe(canvas.parentElement);
-    }
-
-    const maxTilt = 4;
-    const perspective = 1200;
-    let tiltFrame: number | null = null;
-    let tiltX = 0;
-    let tiltY = 0;
-
-    const applyTilt = (tiltX: number, tiltY: number) => {
-      if (tiltFrame !== null) {
-        cancelAnimationFrame(tiltFrame);
-      }
+    const applyTilt = (x: number, y: number) => {
+      if (tiltFrame !== null) cancelAnimationFrame(tiltFrame);
       tiltFrame = requestAnimationFrame(() => {
-        canvas.style.transform = `perspective(${perspective}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+        canvas.style.transform = `perspective(${perspective}px) rotateX(${x}deg) rotateY(${y}deg)`;
         tiltFrame = null;
       });
     };
@@ -93,9 +80,7 @@ export default function IsometricCity() {
 
     const handlePointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) {
-        return;
-      }
+      if (rect.width === 0 || rect.height === 0) return;
       const relativeX = (event.clientX - rect.left) / rect.width - 0.5;
       const relativeY = (event.clientY - rect.top) / rect.height - 0.5;
 
@@ -104,9 +89,7 @@ export default function IsometricCity() {
       applyTilt(tiltX, tiltY);
     };
 
-    const resetTilt = () => {
-      applyTilt(0, 0);
-    };
+    const resetTilt = () => applyTilt(0, 0);
 
     canvas.addEventListener("pointermove", handlePointerMove);
     canvas.addEventListener("pointerleave", resetTilt);
@@ -114,14 +97,13 @@ export default function IsometricCity() {
     resize();
 
     let lastTime = performance.now();
-    let animationFrame: number;
+    let animationFrame = 0;
 
     const step = (time: number) => {
       const delta = clamp((time - lastTime) / 1000, 0, 0.1);
       lastTime = time;
 
       renderBasemap(context, basemap, routingNetwork, state.originX, state.originY);
-
       walkers = updateWalkers(
         walkers,
         basemap,
@@ -130,7 +112,6 @@ export default function IsometricCity() {
         state.originY,
         delta
       );
-
       renderWalkers(context, walkers);
       renderForeground(context, foreground, state.originX, state.originY, tiltX, tiltY);
       animationFrame = requestAnimationFrame(step);
@@ -141,22 +122,19 @@ export default function IsometricCity() {
     return () => {
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
-      if (tiltFrame !== null) {
-        cancelAnimationFrame(tiltFrame);
-      }
+      if (tiltFrame !== null) cancelAnimationFrame(tiltFrame);
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerleave", resetTilt);
     };
-  }, []);
+  });
+</script>
 
-  return (
-    <section className="overflow-hidden" style={{ perspective: "1200px" }}>
-      <canvas
-        ref={canvasRef}
-        className="block h-[600px] w-full"
-        role="img"
-        aria-label="An isometric canvas rendering of a stylized city with animated walkers leaving light trails."
-      />
-    </section>
-  );
-}
+<section class="overflow-hidden" style="perspective: 1200px">
+  <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+  <canvas
+    bind:this={canvas}
+    class="block h-[600px] w-full"
+    role="img"
+    aria-label="An isometric canvas rendering of a stylized city with animated walkers leaving light trails."
+  ></canvas>
+</section>
