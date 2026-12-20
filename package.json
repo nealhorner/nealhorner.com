@@ -12,7 +12,8 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^5",
