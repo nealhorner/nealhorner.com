@@ -6,7 +6,15 @@ import {
   createRoutingNetwork,
   generateCity,
 } from "./city-generator";
-import { TILE_HEIGHT, TILE_WIDTH, createWalkers, tileCenter, tileTop } from "./city-renderer";
+import {
+  TILE_HEIGHT,
+  TILE_WIDTH,
+  createWalkers,
+  drawnRoadSides,
+  getExitSides,
+  tileCenter,
+  tileTop,
+} from "./city-renderer";
 import { updateWalkers } from "./walkers";
 
 describe("tile geometry", () => {
@@ -112,5 +120,34 @@ describe("walkers", () => {
     expect(all).not.toContain(leaving);
     // Exiting walkers don't count toward the population: replacements arrive.
     expect(all.filter((walker) => !walker.exiting)).toHaveLength(WALKER_COUNT);
+  });
+});
+
+describe("road exits", () => {
+  it("finds an exit side for every exit routing node", () => {
+    for (let run = 0; run < 25; run += 1) {
+      const { basemap } = generateCity();
+      const network = createRoutingNetwork(basemap);
+      const exitNodes = Object.values(network.nodes).filter((n) => n.isExitOrEntrance);
+      let exitSides = 0;
+      for (let y = 0; y < GRID_HEIGHT; y += 1) {
+        for (let x = 0; x < GRID_WIDTH; x += 1) {
+          if (basemap[y][x].feature === "road") exitSides += getExitSides(basemap, x, y).length;
+        }
+      }
+      expect(exitSides).toBe(exitNodes.length);
+    }
+  });
+
+  it("knows which sides each road type already draws", () => {
+    expect(drawnRoadSides("dead-end", "bottom-right")).toEqual(["bottom-right"]);
+    expect(drawnRoadSides("through-road", "top-right")).toEqual(["top-right", "bottom-left"]);
+    expect(drawnRoadSides("turn-only", "bottom-left")).toEqual(["bottom-left", "top-left"]);
+    expect(drawnRoadSides("three-way-intersection", "top-left")).toEqual([
+      "top-left",
+      "top-right",
+      "bottom-left",
+    ]);
+    expect(drawnRoadSides("four-way-intersection", "top-left")).toHaveLength(4);
   });
 });

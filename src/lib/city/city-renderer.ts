@@ -282,12 +282,52 @@ const drawPark = (ctx: CanvasRenderingContext2D, top: { x: number; y: number }) 
   //   drawDiamond(ctx, top.x, top.y, parkGradient);
 };
 
+const SIDES: RoadOrientation[] = ["top-right", "bottom-right", "bottom-left", "top-left"];
+
+/** The tile edges a road tile's yellow dashed line already reaches. */
+export const drawnRoadSides = (
+  roadType: RoadType,
+  roadOrientation: RoadOrientation
+): RoadOrientation[] => {
+  const index = SIDES.indexOf(roadOrientation);
+  const next = SIDES[(index + 1) % 4];
+  const prev = SIDES[(index + 3) % 4];
+  const opposite = SIDES[(index + 2) % 4];
+  switch (roadType) {
+    case "four-way-intersection":
+      return [...SIDES];
+    case "three-way-intersection":
+      return [roadOrientation, next, prev];
+    case "turn-only":
+      return [roadOrientation, next];
+    case "through-road":
+      return [roadOrientation, opposite];
+    case "dead-end":
+      return [roadOrientation];
+  }
+};
+
+/**
+ * Sides of a road tile where the road leaves the map: a tile on the map edge whose
+ * opposite neighbour is a road (the same rule used to create exit/entrance routing nodes).
+ */
+export const getExitSides = (basemap: CityCell[][], x: number, y: number): RoadOrientation[] => {
+  const isRoad = (cx: number, cy: number) => basemap[cy]?.[cx]?.feature === "road";
+  const sides: RoadOrientation[] = [];
+  if (x === 0 && isRoad(1, y)) sides.push("top-left");
+  if (x === GRID_WIDTH - 1 && isRoad(GRID_WIDTH - 2, y)) sides.push("bottom-right");
+  if (y === 0 && isRoad(x, 1)) sides.push("top-right");
+  if (y === GRID_HEIGHT - 1 && isRoad(x, GRID_HEIGHT - 2)) sides.push("bottom-left");
+  return sides;
+};
+
 const drawRoadDetails = (
   ctx: CanvasRenderingContext2D,
   centerX: number,
   centerY: number,
   roadType: RoadType,
-  roadOrientation: RoadOrientation
+  roadOrientation: RoadOrientation,
+  exitSides: RoadOrientation[] = []
 ) => {
   ctx.strokeStyle = "yellow";
   ctx.lineWidth = 1.4;
@@ -382,6 +422,17 @@ const drawRoadDetails = (
     ctx.lineTo(centerX, centerY);
   }
 
+  // Where the road leaves the map, continue the line to the tile edge instead of
+  // stopping at the centre as if the road dead-ended.
+  const alreadyDrawn = drawnRoadSides(roadType, roadOrientation);
+  for (const side of exitSides) {
+    if (alreadyDrawn.includes(side)) continue;
+    const edge = tileEdgeCenter(centerX, centerY, side);
+    // A dead-end's path is still at the centre, so its dashes continue unbroken.
+    if (roadType !== "dead-end") ctx.moveTo(centerX, centerY);
+    ctx.lineTo(edge.x, edge.y);
+  }
+
   ctx.stroke();
 };
 
@@ -422,7 +473,14 @@ export const renderBasemap = (
           roadGradient.addColorStop(1, "#111827");
           drawDiamond(ctx, top.x, top.y, roadGradient);
           const center = tileCenter(x, y, originX, originY);
-          drawRoadDetails(ctx, center.x, center.y, cell.roadType, cell.roadOrientation);
+          drawRoadDetails(
+            ctx,
+            center.x,
+            center.y,
+            cell.roadType,
+            cell.roadOrientation,
+            getExitSides(basemap, x, y)
+          );
           break;
         }
         case "park": {
