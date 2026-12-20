@@ -1,20 +1,20 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { clamp } from "$lib/utilities";
+  import { clamp } from "#lib/utilities.ts";
   import {
     generateCity,
     GRID_WIDTH,
     GRID_HEIGHT,
     createRoutingNetwork,
-  } from "$lib/city/city-generator";
+  } from "#lib/city/city-generator.ts";
   import {
     renderBasemap,
     renderForeground,
     renderWalkers,
     createWalkers,
     TILE_HEIGHT,
-  } from "$lib/city/city-renderer";
-  import { updateWalkers } from "$lib/city/walkers";
+  } from "#lib/city/city-renderer.ts";
+  import { updateWalkers } from "#lib/city/walkers.ts";
 
   let canvas: HTMLCanvasElement;
 

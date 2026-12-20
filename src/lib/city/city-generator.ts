@@ -1,4 +1,4 @@
-import { randomChoice, randomInt } from "$lib/utilities";
+import { randomChoice, randomInt } from "#lib/utilities.ts";
 import type {
   CityCell,
   CityForegroundElement,

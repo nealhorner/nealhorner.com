@@ -1,4 +1,4 @@
-import { clamp, randomChoice } from "$lib/utilities";
+import { clamp, randomChoice } from "#lib/utilities.ts";
 import type {
   CityCell,
   CityForegroundElement,
@@ -10,7 +10,7 @@ import type {
 } from "./city-types";
 
 import { GRID_WIDTH, GRID_HEIGHT, WALKER_COUNT } from "./city-generator";
-import { drawDot, drawLine } from "$lib/canvasShapes";
+import { drawDot, drawLine } from "#lib/canvasShapes.ts";
 
 export const TILE_WIDTH = 88;
 export const TILE_HEIGHT = 44;
