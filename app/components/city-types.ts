@@ -45,17 +45,11 @@ type TrailDot = {
 
 export type Walker = {
   id: number;
-  path: {
-    x: number;
-    y: number;
-  };
-  next: {
-    x: number;
-    y: number;
-  };
-  progress: number;
+  x: number;
+  y: number;
+  targetNodeId: string;
+  currentSegmentId?: string;
   speed: number;
-  direction: 1 | -1;
   trail: TrailDot[];
   color: string;
 };
@@ -72,4 +66,9 @@ export type RoutingSegment = {
   id: string;
   startNodeId: string;
   endNodeId: string;
+};
+
+export type RoutingNetwork = {
+  nodes: Record<string, RoutingNode>;
+  segments: Record<string, RoutingSegment>;
 };

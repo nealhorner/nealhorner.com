@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
-import { ThemeType, type Theme } from "@/lib/theme";
+import { ThemeType } from "@/lib/theme";
 import { useTheme } from "./theme-provider";
 
 type ThemeSwitcherProps = {
@@ -12,50 +10,7 @@ type ThemeSwitcherProps = {
 export default function ThemeSwitcher({ className }: ThemeSwitcherProps) {
   const { theme, toggleTheme, hasMounted } = useTheme();
 
-  const [browserPreference, setBrowserPreference] = useState<Theme>(() => {
-    if (typeof window === "undefined") {
-      return ThemeType.Light;
-    }
-
-    try {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? ThemeType.Dark
-        : ThemeType.Light;
-    } catch {
-      return ThemeType.Light;
-    }
-  });
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    try {
-      const media = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleChange = (event: MediaQueryListEvent) => {
-        setBrowserPreference(event.matches ? ThemeType.Dark : ThemeType.Light);
-      };
-
-      media.addEventListener("change", handleChange);
-
-      return () => {
-        media.removeEventListener("change", handleChange);
-      };
-    } catch {
-      // noop
-    }
-  }, []);
-
-  const resolvedTheme = useMemo<Theme>(() => {
-    if (hasMounted) {
-      return theme;
-    }
-
-    return browserPreference;
-  }, [browserPreference, hasMounted, theme]);
-
-  const isDark = resolvedTheme === ThemeType.Dark;
+  const isDark = theme === ThemeType.Dark;
 
   return (
     <button

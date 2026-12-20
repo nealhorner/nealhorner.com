@@ -5,6 +5,7 @@ import {
   CityFeature,
   RoutingNode,
   RoutingSegment,
+  RoutingNetwork,
 } from "./city-types";
 
 export const GRID_WIDTH = 12;
@@ -89,75 +90,209 @@ function createBuilding(
   };
 }
 
-function createRoutingNetwork(cells: CityCell[][]): {
-  nodes: Record<number, RoutingNode>;
-  segments: Record<number, RoutingSegment>;
-} {
+export function createRoutingNetwork(cells: CityCell[][]): RoutingNetwork {
   const nodes: Record<string, RoutingNode> = {};
   const segments: Record<string, RoutingSegment> = {};
   const keyToNode = new Map<string, string>();
-  const seenRoads = new Set<string>();
+  const exploredSegments = new Set<string>(); // Track node pairs to avoid duplicate segments
 
   let nodeIdIncrement = 0;
   let segmentIdIncrement = 0;
 
-  function crawlRoadNetwork(x: number, y: number) {
+  /**
+   * Gets an existing routing node at the given coordinates, or creates a new one if it doesn't exist.
+   * Maintains a mapping of coordinates to node IDs to ensure each coordinate has only one node.
+   */
+  function getOrCreateNode(x: number, y: number, isExitOrEntrance: boolean = false): RoutingNode {
+    const key = `${x},${y}`;
+    if (keyToNode.has(key)) {
+      const nodeId = keyToNode.get(key)!;
+      return nodes[nodeId];
+    }
+
+    const nodeId = nodeIdIncrement.toString();
+    const node: RoutingNode = {
+      id: nodeId,
+      x,
+      y,
+      routingSegmentIds: [],
+      isExitOrEntrance,
+    };
+    nodeIdIncrement += 1;
+    nodes[nodeId] = node;
+    keyToNode.set(key, nodeId);
+    return node;
+  }
+
+  /**
+   * Determines if a road cell at the given coordinates is a routing node.
+   * A cell is a node if it's a dead end (1 neighbor), an intersection (3+ neighbors),
+   * or a turn (2 neighbors that aren't in a straight line).
+   */
+  function isNode(x: number, y: number): boolean {
     const neighbors = getRoadNeighbors(cells, x, y);
+    const neighborCount = neighbors.length;
+
+    // Dead end (1 neighbor) is a node
+    if (neighborCount === 1) {
+      return true;
+    }
+
+    // Intersection (3+ neighbors) is a node
+    if (neighborCount >= 3) {
+      return true;
+    }
+
+    // Turn (2 neighbors that aren't in a straight line) is a node
+    if (neighborCount === 2) {
+      const [n1, n2] = neighbors;
+      // Check if neighbors are in a straight line (same x or same y)
+      return !(n1.x === n2.x || n1.y === n2.y);
+    }
+
+    return false;
+  }
+
+  /**
+   * Follows a straight path from the starting coordinates until it reaches a routing node.
+   * Returns the node at the end of the path, or null if the path is invalid or leads nowhere.
+   * Uses the fromX/fromY parameters to avoid backtracking along the path.
+   */
+  function followPathToNode(
+    startX: number,
+    startY: number,
+    fromX: number,
+    fromY: number
+  ): RoutingNode | null {
+    let currentX = startX;
+    let currentY = startY;
+    let prevX = fromX;
+    let prevY = fromY;
+
+    // Follow the path until we reach a node
+    while (true) {
+      // Check if current position is a node
+      if (isNode(currentX, currentY)) {
+        return getOrCreateNode(currentX, currentY);
+      }
+
+      // Get neighbors (excluding the one we came from)
+      const neighbors = getRoadNeighbors(cells, currentX, currentY);
+      const nextNeighbor = neighbors.find((n) => !(n.x === prevX && n.y === prevY));
+
+      // If no valid next neighbor, we've hit a dead end or invalid state
+      if (!nextNeighbor) {
+        return null;
+      }
+
+      // Move to next cell
+      prevX = currentX;
+      prevY = currentY;
+      currentX = nextNeighbor.x;
+      currentY = nextNeighbor.y;
+    }
+  }
+
+  function createSegment(startNodeId: string, endNodeId: string): RoutingSegment {
+    const segmentId = `segment_${segmentIdIncrement++}`;
+    const segment: RoutingSegment = {
+      id: segmentId,
+      startNodeId,
+      endNodeId,
+    };
+    segments[segmentId] = segment;
+    return segment;
+  }
+
+  /**
+   * Recursively crawls the road network starting from a given node.
+   * For each neighbor of the node, follows the path to find the next node and creates a segment between them.
+   * Then recursively continues from the discovered nodes to build the complete routing network.
+   * Uses exploredSegments to prevent duplicate segment creation and infinite loops.
+   */
+  function crawlRoadNetwork(node: RoutingNode) {
+    const neighbors = getRoadNeighbors(cells, node.x, node.y);
+
+    // For each neighbor, follow the path to the next node
     for (const neighbor of neighbors) {
-      const neighborKey = `${neighbor.x},${neighbor.y}`;
-      if (seenRoads.has(neighborKey)) {
+      // Create a unique key for this segment direction
+      const segmentKey = `${node.id}:${neighbor.x},${neighbor.y}`;
+
+      // Skip if we've already explored this direction from this node
+      if (exploredSegments.has(segmentKey)) {
         continue;
+      }
+      exploredSegments.add(segmentKey);
+
+      // Follow the path from this neighbor to find the next node
+      const endNode = followPathToNode(neighbor.x, neighbor.y, node.x, node.y);
+
+      if (endNode && endNode.id !== node.id) {
+        // Create a segment key to check for duplicates (bidirectional)
+        const nodePairKey1 = `${node.id}:${endNode.id}`;
+        const nodePairKey2 = `${endNode.id}:${node.id}`;
+
+        // Check if segment already exists
+        if (!exploredSegments.has(nodePairKey1) && !exploredSegments.has(nodePairKey2)) {
+          exploredSegments.add(nodePairKey1);
+          exploredSegments.add(nodePairKey2);
+
+          // Create the segment
+          const segment = createSegment(node.id, endNode.id);
+          node.routingSegmentIds.push(segment.id);
+          endNode.routingSegmentIds.push(segment.id);
+
+          // Recursively crawl from the end node
+          crawlRoadNetwork(endNode);
+        }
       }
     }
   }
 
+  // First, identify all nodes in the network
   for (let y = 0; y < cells.length; y += 1) {
     for (let x = 0; x < cells[y].length; x += 1) {
       const cell = cells[y][x];
-      if (cell.feature === "road") {
-        const roadKey = `${x},${y}`;
-        if (seenRoads.has(roadKey)) {
-          continue;
-        }
-        seenRoads.add(roadKey);
-
-        crawlRoadNetwork(x, y);
+      if (cell.feature === "road" && isNode(x, y)) {
+        getOrCreateNode(x, y);
       }
     }
   }
 
-  // Reduce segments to single node segments
-  const nodesToCheck = Object.keys(nodes);
-  for (const nodeId in nodesToCheck) {
-    if (nodeId in nodes && nodes[nodeId].routingSegmentIds.length === 2) {
-      // Check that the two segments are in a straight line by checking the coordinates of the nodes
-      const segment1 = segments[nodes[nodeId].routingSegmentIds[0]];
-      const segment2 = segments[nodes[nodeId].routingSegmentIds[1]];
-      const oppositeSegment1Node =
-        segment1.startNodeId !== nodeId ? nodes[segment1.startNodeId] : nodes[segment1.endNodeId];
-      const oppositeSegment2Node =
-        segment2.startNodeId !== nodeId ? nodes[segment2.startNodeId] : nodes[segment2.endNodeId];
+  // Then, recursively crawl from each node to build segments
+  for (const nodeId in nodes) {
+    crawlRoadNetwork(nodes[nodeId]);
+  }
 
-      if (
-        oppositeSegment1Node.x === oppositeSegment2Node.x ||
-        oppositeSegment1Node.y === oppositeSegment2Node.y
-      ) {
-        // The two segments are in a straight line
-        // Remove node from nodes and merge segments
-        segment1.startNodeId = oppositeSegment1Node.id;
-        segment1.endNodeId = oppositeSegment2Node.id;
-        oppositeSegment2Node.routingSegmentIds.push(segment1.id);
-
-        // Remove segment2.id from oppositeSegment2Node.routingSegmentIds if it exists
-        const index = oppositeSegment2Node.routingSegmentIds.indexOf(segment2.id);
-        if (index !== -1) {
-          oppositeSegment2Node.routingSegmentIds.splice(index, 1);
-        }
-        delete nodes[nodeId];
-        delete segments[segment2.id];
-      }
+  // Add exit and entrance nodes
+  for (const nodeId in nodes) {
+    const node = nodes[nodeId];
+    if (node.x === 0 && cells[node.y][1].feature === "road") {
+      const newNode = getOrCreateNode(-0.5, node.y, true);
+      const segment = createSegment(node.id, newNode.id);
+      node.routingSegmentIds.push(segment.id);
+      newNode.routingSegmentIds.push(segment.id);
+    }
+    if (node.x === GRID_WIDTH - 1 && cells[node.y][GRID_WIDTH - 2].feature === "road") {
+      const newNode = getOrCreateNode(node.x + 0.5, node.y, true);
+      const segment = createSegment(node.id, newNode.id);
+      node.routingSegmentIds.push(segment.id);
+      newNode.routingSegmentIds.push(segment.id);
+    }
+    if (node.y === 0 && cells[1][node.x].feature === "road") {
+      const newNode = getOrCreateNode(node.x, -0.5, true);
+      const segment = createSegment(node.id, newNode.id);
+      node.routingSegmentIds.push(segment.id);
+      newNode.routingSegmentIds.push(segment.id);
+    }
+    if (node.y === GRID_HEIGHT - 1 && cells[GRID_HEIGHT - 2][node.x].feature === "road") {
+      const newNode = getOrCreateNode(node.x, node.y + 0.5, true);
+      const segment = createSegment(node.id, newNode.id);
+      node.routingSegmentIds.push(segment.id);
+      newNode.routingSegmentIds.push(segment.id);
     }
   }
+
   return { nodes, segments };
 }
 

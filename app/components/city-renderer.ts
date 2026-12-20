@@ -6,9 +6,11 @@ import type {
   RoadOrientation,
   FountainAnimation,
   Walker,
+  RoutingNetwork,
 } from "./city-types";
 
-import { GRID_WIDTH, GRID_HEIGHT, WALKER_COUNT, getRoadNeighbors } from "./city-generator";
+import { GRID_WIDTH, GRID_HEIGHT, WALKER_COUNT } from "./city-generator";
+import { drawDot, drawLine } from "@/lib/canvasShapes";
 
 export const TILE_WIDTH = 88;
 export const TILE_HEIGHT = 44;
@@ -386,6 +388,7 @@ const drawRoadDetails = (
 export const renderBasemap = (
   ctx: CanvasRenderingContext2D,
   basemap: CityCell[][],
+  routingNetwork: RoutingNetwork,
   originX: number,
   originY: number
 ) => {
@@ -471,6 +474,30 @@ export const renderBasemap = (
   }
 
   if (DEBUG) {
+    // Draw the routing network
+    let i = 0;
+    ctx.setLineDash([]);
+    for (const segment of Object.values(routingNetwork.segments)) {
+      const start = routingNetwork.nodes[segment.startNodeId];
+      const end = routingNetwork.nodes[segment.endNodeId];
+
+      const startCenter = tileCenter(start.x, start.y, originX, originY);
+      const endCenter = tileCenter(end.x, end.y, originX, originY);
+
+      drawDot(ctx, startCenter.x, startCenter.y, 8, start.isExitOrEntrance ? "green" : "red");
+      drawDot(ctx, endCenter.x, endCenter.y, 8, end.isExitOrEntrance ? "green" : "red");
+      drawLine(
+        ctx,
+        startCenter.x,
+        startCenter.y,
+        endCenter.x,
+        endCenter.y,
+        2,
+        WALKER_COLORS[i % WALKER_COLORS.length]
+      );
+      i += 1;
+    }
+
     // Label the coordinates of each tile
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -573,30 +600,26 @@ export const renderWalkers = (ctx: CanvasRenderingContext2D, walkers: Walker[]) 
   ctx.restore();
 };
 
-export const createWalkers = (city: CityCell[][], originX: number, originY: number): Walker[] => {
-  const roadTiles: { x: number; y: number }[] = [];
-
-  // TODO: start on the edges of the city
-  for (let y = 0; y < GRID_HEIGHT; y += 1) {
-    for (let x = 0; x < GRID_WIDTH; x += 1) {
-      if (city[y][x].feature === "road") {
-        roadTiles.push({ x, y });
-      }
-    }
-  }
-
+export const createWalkers = (
+  routingNetwork: RoutingNetwork,
+  originX: number,
+  originY: number
+): Walker[] => {
+  const startNodes = Object.values(routingNetwork.nodes).filter((node) => node.isExitOrEntrance);
   return Array.from({ length: WALKER_COUNT }, (_, idx) => {
-    const start = roadTiles[Math.floor(Math.random() * roadTiles.length)];
-    const neighbors = getRoadNeighbors(city, start.x, start.y);
-    const next = neighbors[Math.floor(Math.random() * neighbors.length)] ?? start;
-    const center = tileCenter(start.x, start.y, originX, originY);
+    const startNode = randomChoice(startNodes);
+    const segmentId = randomChoice(startNode.routingSegmentIds);
+    const segment = routingNetwork.segments[segmentId];
+    const targetNodeId =
+      segment.endNodeId === startNode.id ? segment.startNodeId : segment.endNodeId;
+    const center = tileCenter(startNode.x, startNode.y, originX, originY);
     return {
       id: idx,
-      path: { ...start },
-      next: { ...next },
-      progress: Math.random(),
+      x: startNode.x,
+      y: startNode.y,
+      targetNodeId: targetNodeId,
+      currentSegmentId: segmentId,
       speed: 0.45 + Math.random() * 0.65,
-      direction: Math.random() > 0.5 ? 1 : -1,
       trail: [
         {
           x: center.x,

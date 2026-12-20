@@ -84,7 +84,20 @@ export function ThemeProvider({
   defaultTheme = DEFAULT_THEME,
   storageKey = THEME_STORAGE_KEY,
 }: ThemeProviderProps) {
-  const [userTheme, setUserTheme] = useState<Theme | null>(null);
+  // Initialize userTheme from localStorage synchronously to avoid hydration mismatch
+  const [userTheme, setUserTheme] = useState<Theme | null>(() => {
+    if (typeof window === "undefined") {
+      return null;
+    }
+
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      return isTheme(stored) ? stored : null;
+    } catch {
+      return null;
+    }
+  });
+
   const systemTheme = useSyncExternalStore(
     subscribeToSystemTheme,
     getSystemTheme,

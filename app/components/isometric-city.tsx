@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { clamp } from "@/lib/utilities";
-import { generateCity, GRID_WIDTH, GRID_HEIGHT } from "./city-generator";
+import { generateCity, GRID_WIDTH, GRID_HEIGHT, createRoutingNetwork } from "./city-generator";
 import {
   renderBasemap,
   renderForeground,
@@ -36,7 +36,8 @@ export default function IsometricCity() {
     const dpr = window.devicePixelRatio || 1;
 
     const { basemap, foreground } = generateCity();
-    let walkers = createWalkers(basemap, 0, 0);
+    const routingNetwork = createRoutingNetwork(basemap);
+    let walkers = createWalkers(routingNetwork, 0, 0);
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -57,8 +58,8 @@ export default function IsometricCity() {
       state.originX = state.width / 2;
       state.originY = Math.max(60, state.height - isoHeight - 80);
 
-      walkers = createWalkers(basemap, state.originX, state.originY);
-      renderBasemap(context, basemap, state.originX, state.originY);
+      walkers = createWalkers(routingNetwork, state.originX, state.originY);
+      renderBasemap(context, basemap, routingNetwork, state.originX, state.originY);
       renderForeground(context, foreground, state.originX, state.originY, tiltX, tiltY);
     };
 
@@ -108,6 +109,7 @@ export default function IsometricCity() {
     };
 
     canvas.addEventListener("pointermove", handlePointerMove);
+    canvas.addEventListener("pointerleave", resetTilt);
 
     resize();
 
@@ -118,9 +120,16 @@ export default function IsometricCity() {
       const delta = clamp((time - lastTime) / 1000, 0, 0.1);
       lastTime = time;
 
-      renderBasemap(context, basemap, state.originX, state.originY);
+      renderBasemap(context, basemap, routingNetwork, state.originX, state.originY);
 
-      walkers = updateWalkers(walkers, basemap, state.originX, state.originY, delta);
+      walkers = updateWalkers(
+        walkers,
+        basemap,
+        routingNetwork,
+        state.originX,
+        state.originY,
+        delta
+      );
 
       renderWalkers(context, walkers);
       renderForeground(context, foreground, state.originX, state.originY, tiltX, tiltY);
