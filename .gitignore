@@ -44,3 +44,7 @@ vite.config.ts.timestamp-*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# jekyll (old-code)
+_site
+Gemfile.lock

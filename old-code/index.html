@@ -1,67 +1,41 @@
+---
+---
+
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
         <title>Neal Horner</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&display=swap"
-            rel="stylesheet"
-        />
         <link rel="stylesheet" type="text/css" href="./styles/style.css" />
-        <script
-            src="https://kit.fontawesome.com/a8f19746b2.js"
-            crossorigin="anonymous"
-        ></script>
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="./styles/font-awesome.min.css"
+        />
     </head>
     <body>
-        <div id="random-walk-container"></div>
-        <header class="content-container">
-            <nav class="glass-card">
-                <ul>
-                    <li>
-                        <h1>
-                            <a href="#">
-                                <span class="fa-solid fa-code"></span> Neal
-                                Horner
-                            </a>
-                        </h1>
-                    </li>
-                    <li><a href="#about">About</a></li>
-                    <li>
-                        <a href="https://github.com/nealhorner" target="_blank">
-                            <span class="fa fa-github"></span> GitHub
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/nealhorner"
-                            target="_blank"
-                        >
-                            <span class="fa fa-linkedin-square"></span>
-                            LinkedIn
-                        </a>
-                    </li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
-        <main class="content-container">
-            <div class="glass-card">
-                <section>
-                    <h1>Hi my name is Neal Horner</h1>
-                </section>
-                <section id="about">
+        <div id="random_walk"></div>
+        <div id="main_container">
+            <div id="main">
+                <div id="main_height">
+                    <p style="margin-top: 120px">
+                        <span id="title" style="line-height: 50%">Hi</span>, my
+                        name is Neal Horner.
+                    </p>
                     <p>
-                        I am a geographer, programmer and analyst, living and
+                        I am a geographer, programmer and designer, living and
                         working in the San Francisco Bay Area. This website is a
                         place where I will post things that I make or find
                         interesting.
                     </p>
                     <p>
-                        Currently, I am working in the Cupertino as a Analytics
-                        Manager.
+                        Currently, I am working in the South Bay as a
+                        <a
+                            class="underline"
+                            href="https://en.wikipedia.org/wiki/Geographic_information_system"
+                            >GIS</a
+                        >
+                        Technician.
                     </p>
                     <p>
                         In 2015, I graduated from the
@@ -83,45 +57,38 @@
                             >Environmental Studies</a
                         >.
                     </p>
-                    <p>GIS Technician with Apex Systems</p>
-                </section>
-            </div>
-            <div class="glass-card">
-                <div id="contact" class="content">
-                    <h2>Contact</h2>
-                    <p>
-                        <span class="fa fa-envelope"></span>
-                        <a href="mailto:thenealhorner@gmail.com">Send</a>
-                    </p>
+                    <a href="https://github.com/nealhorner" target="_blank"
+                        ><div class="link">
+                            <i class="fa fa-github"></i> GitHub
+                        </div></a
+                    ><br />
+                    <a
+                        href="https://www.linkedin.com/in/nealhorner"
+                        target="_blank"
+                        ><div class="link">
+                            <i class="fa fa-linkedin-square"></i> LinkedIn
+                        </div></a
+                    >
+                    <div class="noselect">
+                        <span id="project_title">Projects & Tidbits</span>
+                        <div id="projects_containter">
+                            {% for post in site.posts %}
+                            <a href="{{ post.url | prepend: site.baseurl }}">
+                                <div class="project">
+                                    <span>- {{ post.title }}</span>
+                                    <span class="project_date"
+                                        >{{ post.date | date: "%b %-d, %Y"
+                                        }}</span
+                                    >
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </div>
             </div>
-        </main>
-        <script
-            type="text/javascript"
-            src="./scripts/random-walkers.js"
-        ></script>
-        <script>
-            ;(function (i, s, o, g, r, a, m) {
-                i['GoogleAnalyticsObject'] = r
-                ;(i[r] =
-                    i[r] ||
-                    function () {
-                        ;(i[r].q = i[r].q || []).push(arguments)
-                    }),
-                    (i[r].l = 1 * new Date())
-                ;(a = s.createElement(o)), (m = s.getElementsByTagName(o)[0])
-                a.async = 1
-                a.src = g
-                m.parentNode.insertBefore(a, m)
-            })(
-                window,
-                document,
-                'script',
-                '//www.google-analytics.com/analytics.js',
-                'ga'
-            )
-            ga('create', 'UA-75788553-1', 'auto')
-            ga('send', 'pageview')
-        </script>
+        </div>
+        <script type="text/javascript" src="./scripts/jquery.min.js"></script>
+        <script type="text/javascript" src="./scripts/script.js"></script>
     </body>
 </html>
