@@ -80,4 +80,37 @@ describe("walkers", () => {
     }
     expect(walkers.length).toBeGreaterThanOrEqual(WALKER_COUNT);
   });
+
+  it("lets the tail follow the head out of the map instead of vanishing", () => {
+    const { network, walkers } = setup();
+    const exit = Object.values(network.nodes).find((node) => node.isExitOrEntrance)!;
+    const trail = Array.from({ length: 30 }, (_, i) => ({ x: i, y: i, life: 1 }));
+    const leaving = {
+      ...walkers[0],
+      id: 999,
+      x: exit.x,
+      y: exit.y,
+      targetNodeId: exit.id,
+      trail,
+    };
+    const all = [leaving];
+    // Head arrives at the exit: the walker is kept, flagged as exiting.
+    updateWalkers(all, [], network, 0, 0, 1 / 60);
+    expect(all).toContain(leaving);
+    expect(leaving.exiting).toBe(true);
+
+    // The tail then shrinks frame by frame until the walker is gone.
+    let previous = leaving.trail.length;
+    expect(previous).toBeGreaterThan(0);
+    for (let frame = 0; frame < 60 && all.includes(leaving); frame += 1) {
+      updateWalkers(all, [], network, 0, 0, 1 / 60);
+      if (all.includes(leaving)) {
+        expect(leaving.trail.length).toBeLessThan(previous);
+        previous = leaving.trail.length;
+      }
+    }
+    expect(all).not.toContain(leaving);
+    // Exiting walkers don't count toward the population: replacements arrive.
+    expect(all.filter((walker) => !walker.exiting)).toHaveLength(WALKER_COUNT);
+  });
 });

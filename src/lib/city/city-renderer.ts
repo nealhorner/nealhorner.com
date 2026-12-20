@@ -584,7 +584,7 @@ export const renderWalkers = (ctx: CanvasRenderingContext2D, walkers: Walker[]) 
     }
 
     const head = walker.trail[0];
-    if (head) {
+    if (head && !walker.exiting) {
       ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.arc(head.x, head.y, 3.5, 0, Math.PI * 2);

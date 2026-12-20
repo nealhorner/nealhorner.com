@@ -46,6 +46,8 @@ export type Walker = {
   targetNodeId: string;
   currentSegmentId?: string;
   speed: number;
+  /** True once the head has left the map; the tail keeps following it out. */
+  exiting?: boolean;
   trail: TrailDot[];
   color: string;
 };

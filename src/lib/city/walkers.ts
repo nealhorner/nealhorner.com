@@ -3,6 +3,16 @@ import { randomChoice } from "#lib/utilities.ts";
 import { tileCenter, createWalkers } from "./city-renderer";
 import { WALKER_COUNT } from "./city-generator";
 
+function fadeTrail(walker: Walker, delta: number) {
+  for (let i = walker.trail.length - 1; i >= 0; i -= 1) {
+    const dot = walker.trail[i];
+    dot.life -= delta * 0.45;
+    if (dot.life <= 0) {
+      walker.trail.splice(i, 1);
+    }
+  }
+}
+
 export function updateWalkers(
   walkers: Walker[],
   basemap: CityCell[][],
@@ -12,6 +22,14 @@ export function updateWalkers(
   delta: number
 ) {
   for (const walker of walkers) {
+    if (walker.exiting) {
+      // The head has left the map: the tail follows it out, shrinking toward the exit
+      // at the same pace the head laid down dots (one per frame).
+      walker.trail.pop();
+      fadeTrail(walker, delta);
+      continue;
+    }
+
     const targetNode = routingNetwork.nodes[walker.targetNodeId];
     const stepDistance = walker.speed * delta;
     const dx = targetNode.x - walker.x;
@@ -24,8 +42,8 @@ export function updateWalkers(
     if (walker.x === targetNode.x && walker.y === targetNode.y) {
       // is destination node an exit or entrance?
       if (targetNode.isExitOrEntrance) {
-        // remove walker
-        walkers.splice(walkers.indexOf(walker), 1);
+        // the head leaves the map; keep the walker until its tail has followed
+        walker.exiting = true;
       } else {
         // find a new target node
         const segmentIdOptions = targetNode.routingSegmentIds.filter((segmentId) => {
@@ -48,17 +66,22 @@ export function updateWalkers(
       walker.trail.length = 120;
     }
 
-    for (let i = walker.trail.length - 1; i >= 0; i -= 1) {
-      const dot = walker.trail[i];
-      dot.life -= delta * 0.45;
-      if (dot.life <= 0) {
-        walker.trail.splice(i, 1);
-      }
+    fadeTrail(walker, delta);
+  }
+
+  // Drop walkers whose tails have fully left the map.
+  for (let i = walkers.length - 1; i >= 0; i -= 1) {
+    if (walkers[i].exiting && walkers[i].trail.length === 0) {
+      walkers.splice(i, 1);
     }
   }
 
-  if (walkers.length < WALKER_COUNT) {
-    walkers.push(...createWalkers(routingNetwork, originX, originY));
+  // Replace walkers that are leaving with new arrivals (exiting ones don't count).
+  const active = walkers.filter((walker) => !walker.exiting).length;
+  if (active < WALKER_COUNT) {
+    walkers.push(
+      ...createWalkers(routingNetwork, originX, originY).slice(0, WALKER_COUNT - active)
+    );
   }
 
   return walkers;
