@@ -4,7 +4,7 @@
 # Installed via `npm install` (the "prepare" script sets core.hooksPath).
 set -e
 
-staged=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|js|svelte|json|css|md)$' | grep -v '^old-code/' || true)
+staged=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|js|svelte|json|css|md)$' || true)
 
 if [ -n "$staged" ]; then
   echo "pre-commit: prettier"
