@@ -58,7 +58,6 @@ date:   2015-08-17 17:42:00
 	};
 	pannel.addTo(map);
 </script>
-<script src="/scripts/jquery.min.js"></script>
 <script src="/scripts/country_data.js"></script>
 <script>
 	//Geojson
@@ -95,7 +94,7 @@ date:   2015-08-17 17:42:00
 		    layer.setStyle({
 		        fillColor: "#CC735B"
 		    });
-			$("#submit").prop('disabled', false);
+			document.getElementById("submit").disabled = false;
 		}
 	}
 	function onEachFeature(feature, layer) {
@@ -149,8 +148,7 @@ date:   2015-08-17 17:42:00
 		active_turn = true;
 		score = 0;
 		played_countries = [];
-		$("#game_pannel").empty();
-		$("#game_pannel").html('<div style="font-size: 80%;"><div style="margin-bottom: 5px;">Question <span id="question_number">1</span> of 10</div><div id="question"><span style="font-size:150%">Identify</span> <span id="country_name"></span><br><div align="center" style="margin-top: 10px;"><input id="submit" type="button" value="Submit" disabled></div></div><div id="result"><div id="result_content"></div><div id="result_next" align="center"><input id="next" type="button" value="Next" onclick="next_step()" style="margin-top: 10px"></div></div></div>');
+		document.getElementById("game_pannel").innerHTML = '<div style="font-size: 80%;"><div style="margin-bottom: 5px;">Question <span id="question_number">1</span> of 10</div><div id="question"><span style="font-size:150%">Identify</span> <span id="country_name"></span><br><div align="center" style="margin-top: 10px;"><input id="submit" type="button" value="Submit" disabled></div></div><div id="result"><div id="result_content"></div><div id="result_next" align="center"><input id="next" type="button" value="Next" onclick="next_step()" style="margin-top: 10px"></div></div></div>';
 		get_next();
 		map.fitBounds([[-50,160],[75,-160]]).setMaxBounds([[-180,360],[180,-360]]);
 	}
@@ -159,23 +157,23 @@ date:   2015-08-17 17:42:00
 	var get_next = function() {
 		while(true) {
 			country = country_list[Math.floor(Math.random()*country_list.length)]
-			if($.inArray(country, played_countries) == -1 && $.inArray(country, naughty_list) == -1) {
+			if(played_countries.indexOf(country) == -1 && naughty_list.indexOf(country) == -1) {
 				played_countries.push(country);
 				break;
 			}
 		}
-		$("#country_name").html(country);
-		$("#submit").prop('disabled', true);
+		document.getElementById("country_name").textContent = country;
+		document.getElementById("submit").disabled = true;
 	}
 
 	var check_answer = function() {
 		active_turn = false
-		$("#question").css("display", "none")
-		$("#result").css("display", "block")
-		$("#submit").prop('disabled', true);
-		if ($("#country_name").html() == selected_answer.feature.properties.name) {
+		document.getElementById("question").style.display = "none"
+		document.getElementById("result").style.display = "block"
+		document.getElementById("submit").disabled = true;
+		if (document.getElementById("country_name").textContent == selected_answer.feature.properties.name) {
 			// right
-			$("#result_content").html("<span style='font-weight: bold; font-size: 150%;'>Correct Answer</span>")
+			document.getElementById("result_content").innerHTML = "<span style='font-weight: bold; font-size: 150%;'>Correct Answer</span>"
 			countries.setStyle({fillColor: "#5bb4cc"});
 			selected_answer.setStyle({fillColor: "green"})
 			map.setView([find_center(selected_answer.feature)[1],find_center(selected_answer.feature)[0]])
@@ -185,9 +183,9 @@ date:   2015-08-17 17:42:00
 		} else {
 			// wrong
 			var correct_answer;
-			$("#result_content").html("<span style='font-weight: bold; font-size: 150%;'>Incorrect Answer</span><br><span>You were asked to identify " + $("#country_name").html() + ", but you incorrectly chose " + selected_answer.feature.properties.name + "</span>")
+			document.getElementById("result_content").innerHTML = "<span style='font-weight: bold; font-size: 150%;'>Incorrect Answer</span><br><span>You were asked to identify " + document.getElementById("country_name").textContent + ", but you incorrectly chose " + selected_answer.feature.properties.name + "</span>"
 			for (var key in countries._layers) {
-				if (countries._layers[key].feature.properties.name == $("#country_name").html()) {
+				if (countries._layers[key].feature.properties.name == document.getElementById("country_name").textContent) {
 					correct_answer = countries._layers[key]
 				}
 			}
@@ -208,19 +206,19 @@ date:   2015-08-17 17:42:00
 		}
 	}
 
-	$(document).on("click", "#submit", function() {
-		check_answer()
+	document.addEventListener("click", function(e) {
+		if (e.target.id === "submit") check_answer()
 	})
 
 	var next_step = function() {
 		map.closePopup(correct_popup)
 		map.closePopup(incorrect_popup)
 		countries.setStyle({fillColor: "#5bb4cc"});
-		$("#result").css("display", "none")
-		$("#question").css("display", "block")
+		document.getElementById("result").style.display = "none"
+		document.getElementById("question").style.display = "block"
 		map.fitBounds([[-50,160],[75,-160]]).setMaxBounds([[-180,360],[180,-360]]);
-		if(parseInt($("#question_number").html()) != 10) {
-			$("#question_number").html(parseInt($("#question_number").html()) + 1);
+		if(parseInt(document.getElementById("question_number").textContent) != 10) {
+			document.getElementById("question_number").textContent = parseInt(document.getElementById("question_number").textContent) + 1;
 			get_next();
 			active_turn = true;
 		} else {
@@ -229,7 +227,6 @@ date:   2015-08-17 17:42:00
 	}
 	//End of Game
 	var game_over = function() {
-		$("#game_pannel").empty();
-		$("#game_pannel").html("Your score: " + (score/10)*100 + "%<br><input type='button' value='New Game' onclick='start_game()'>");
+		document.getElementById("game_pannel").innerHTML = "Your score: " + (score/10)*100 + "%<br><input type='button' value='New Game' onclick='start_game()'>";
 	}
 </script>

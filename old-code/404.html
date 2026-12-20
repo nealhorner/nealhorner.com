@@ -22,6 +22,5 @@
          <a class="centerText " href="http://nealhorner.com"><h1>home page</h1></a>
         </div>
     </body>
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-    <script type="text/javascript">var resize=function(){var size=($(window).height()/3)-($("#main").height()/2);if(size<0){size=0;}$("#main").css("margin-top",size);};$(document).ready(resize);$(window).resize(resize);</script>
+    <script type="text/javascript">var resize=function(){var main=document.getElementById("main");var size=(window.innerHeight/3)-(main.offsetHeight/2);if(size<0){size=0;}main.style.marginTop=size+"px";};document.addEventListener("DOMContentLoaded",resize);window.addEventListener("resize",resize);</script>
 </html>

@@ -1,7 +1,7 @@
-(function($) {
+(function() {
     'use strict';
 
-    $.fn.geocodify = function(options) {
+    window.geocodify = function(input, options) {
         var settings = {
             'regionBias': null,
             'viewportBias': null,
@@ -28,210 +28,189 @@
             }
         };
 
-        return this.each(function() {
-            var $this = $(this),
-                $input = $this,
-                dropdownId = $this.attr("id") + "-dropdown",
-                dropdown;
+        var $input = input,
+            dropdownId = input.id + "-dropdown",
+            api = {},
+            dropdown;
 
-            if (options) {
-                $.extend(settings, options);
+        if (options) {
+            Object.keys(options).forEach(function(k) { settings[k] = options[k]; });
+        }
+
+        // Ensure that autocomplete is turned off on input field
+        $input.setAttribute("autocomplete", "off");
+        $input.classList.add("geocodify");
+
+        // Add the dropdown box
+        dropdown = document.createElement("div");
+        dropdown.id = dropdownId;
+        dropdown.className = "geocodify-dropdown";
+        dropdown.style.display = "none";
+        $input.insertAdjacentElement("afterend", dropdown);
+
+        // Define what will happen when the form is reset
+        api.reset = function() {
+            dropdown.innerHTML = "";
+            dropdown.style.display = "none";
+        };
+
+        // Create the bizness for how the geocoder work
+        api.previousSearch = null;
+        api.searchCache = {};
+        api.google = new google.maps.Geocoder();
+        api.fetch = function(query, force) {
+
+            if (query === api.previousSearch && force !== true) {
+                return false;
             }
 
-            // Ensure that autocomplete is turned off on input field
-            $input.attr("autocomplete", "off").addClass("geocodify");
-
-            // Add the dropdown box
-            $("<div>")
-                .attr({
-                    id: dropdownId
-                })
-                .addClass("geocodify-dropdown")
-                .hide()
-                .insertAfter($input);
-
-            dropdown = $("#" + dropdownId);
-
-            // Define what will happen when the form is reset
-            $this.reset = function() {
-                dropdown.empty();
-                dropdown.hide();
-            };
-
-            // Create the bizness for how the geocoder work
-            $this.previousSearch = null;
-            $this.searchCache = {};
-            $this.google = new google.maps.Geocoder();
-            $this.fetch = function(query, force) {
-
-                if (query === $this.previousSearch && force !== true) {
-                    return false;
-                }
-
-                $this.previousSearch = query;
-                var qLength = query.length,
-                    params = {
-                        'address': query
-                    };
-
-                if (qLength < settings.minimumCharacters && force !== true) {
-                    dropdown.html("");
-                    dropdown.hide();
-                    return false;
-                }
-
-                if (settings.prepSearchString) {
-                    query = settings.prepSearchString(query);
-                }
-
-                if (settings.regionBias) {
-                    params.region = settings.regionBias;
-                }
-
-                if (settings.viewportBias) {
-                    params.bounds = settings.viewportBias;
-                }
-
-                this.google.geocode(params, $this.onGeocode(force));
-
-            };
-
-            // The callback that runs after the geocoder returns
-            $this.onGeocode = function(force) {
-                return function(results, status) {
-                    var keep = [],
-                        count = 0,
-                        ul,
-                        li;
-
-                    $this.reset();
-
-                    // Handle errors
-                    if (status !== google.maps.GeocoderStatus.OK) {
-                        if (settings.errorHandler) {
-                            settings.errorHandler(results, status);
-                            return false;
-                        }
-                    }
-
-                    // Loop through the results and filter out precision
-                    // levels we will not accept.
-                    $.each(results, function(i, val) {
-                        $.each(val.types, function(ii, type) {
-                            if (new RegExp(type).test(settings.acceptableAddressTypes.join("|"))) {
-                                keep.push(val);
-                                return false;
-                            }
-                        });
-                    });
-
-                    // Further filter the results if a function has been provided
-                    if (settings.filterResults) {
-                        keep = settings.filterResults(keep);
-                    }
-
-                    count = keep.length;
-                    if (count === 0) {
-                        ul = $("<ul>");
-                        li = $("<li>")
-                            .html(settings.noResultsText)
-                            .appendTo(ul);
-                        ul.appendTo(dropdown);
-                        dropdown.show();
-                        $("li", dropdown).css("cursor", "default");
-                    } else if (count === 1 && force) {
-                        settings.onSelect(keep[0]);
-                        $this.reset();
-                        $this.previousSearch = results[0].formatted_address;
-                        $input.val(keep[0].formatted_address);
-                    } else {
-                        ul = $("<ul>");
-                        $.each(keep, function(i, val) {
-                            $('<li>')
-                                .html(val.formatted_address)
-                                .click(function() {
-                                settings.onSelect(val);
-                                $this.reset();
-                                $this.previousSearch = val.formatted_address;
-                                $input.val(val.formatted_address);
-                            })
-                                .hover(
-
-                            function() {
-                                $(this).addClass("selected");
-                            },
-
-                            function() {
-                                $(this).removeClass("selected");
-                            })
-                                .appendTo(ul);
-                        });
-                        ul.appendTo(dropdown);
-                        dropdown.show();
-                    }
+            api.previousSearch = query;
+            var qLength = query.length,
+                params = {
+                    'address': query
                 };
+
+            if (qLength < settings.minimumCharacters && force !== true) {
+                dropdown.innerHTML = "";
+                dropdown.style.display = "none";
+                return false;
+            }
+
+            if (settings.prepSearchString) {
+                query = settings.prepSearchString(query);
+            }
+
+            if (settings.regionBias) {
+                params.region = settings.regionBias;
+            }
+
+            if (settings.viewportBias) {
+                params.bounds = settings.viewportBias;
+            }
+
+            api.google.geocode(params, api.onGeocode(force));
+
+        };
+
+        function select(val) {
+            settings.onSelect(val);
+            api.reset();
+            api.previousSearch = val.formatted_address;
+            $input.value = val.formatted_address;
+        }
+
+        // The callback that runs after the geocoder returns
+        api.onGeocode = function(force) {
+            return function(results, status) {
+                var keep = [],
+                    ul,
+                    li;
+
+                api.reset();
+
+                // Handle errors
+                if (status !== google.maps.GeocoderStatus.OK) {
+                    if (settings.errorHandler) {
+                        settings.errorHandler(results, status);
+                        return false;
+                    }
+                }
+
+                // Loop through the results and filter out precision
+                // levels we will not accept.
+                (results || []).forEach(function(val) {
+                    val.types.some(function(type) {
+                        if (new RegExp(type).test(settings.acceptableAddressTypes.join("|"))) {
+                            keep.push(val);
+                            return true;
+                        }
+                        return false;
+                    });
+                });
+
+                // Further filter the results if a function has been provided
+                if (settings.filterResults) {
+                    keep = settings.filterResults(keep);
+                }
+
+                if (keep.length === 0) {
+                    ul = document.createElement("ul");
+                    li = document.createElement("li");
+                    li.innerHTML = settings.noResultsText;
+                    li.style.cursor = "default";
+                    ul.appendChild(li);
+                    dropdown.appendChild(ul);
+                    dropdown.style.display = "";
+                } else if (keep.length === 1 && force) {
+                    settings.onSelect(keep[0]);
+                    api.reset();
+                    api.previousSearch = results[0].formatted_address;
+                    $input.value = keep[0].formatted_address;
+                } else {
+                    ul = document.createElement("ul");
+                    keep.forEach(function(val) {
+                        var item = document.createElement("li");
+                        item.innerHTML = val.formatted_address;
+                        item.addEventListener("click", function() { select(val); });
+                        item.addEventListener("mouseenter", function() { item.classList.add("selected"); });
+                        item.addEventListener("mouseleave", function() { item.classList.remove("selected"); });
+                        ul.appendChild(item);
+                    });
+                    dropdown.appendChild(ul);
+                    dropdown.style.display = "";
+                }
             };
+        };
 
-            // Bind our geocoding operation to the input entry
-            $this.on("keyup", function () {
-                $this.fetch($this.val(), false);
-            });
+        // Bind our geocoding operation to the input entry
+        $input.addEventListener("keyup", function() {
+            api.fetch($input.value, false);
+        });
 
-            // Bind dropdown reset to input unfocus
-            $this.on("blur", function () {
-                // Small delay so that script can carry out other actions (like selecting a dropdown entry)
-                window.setTimeout(function () {
-                    $this.reset();
-                }, 200);
-            });
+        // Bind dropdown reset to input unfocus
+        $input.addEventListener("blur", function() {
+            // Small delay so that script can carry out other actions (like selecting a dropdown entry)
+            window.setTimeout(api.reset, 200);
+        });
 
-            // Bind key up and down events
-            $this.bind("keydown", function(event) {
-                var resultList,
-                selectedIndex;
+        // Bind key up and down events
+        $input.addEventListener("keydown", function(event) {
+            var resultList = Array.prototype.slice.call(dropdown.querySelectorAll("li")),
+                selectedIndex = -1;
 
-                switch (event.keyCode) {
-                    case settings.keyCodes.UP:
-                        resultList = $("li", dropdown);
-                        selectedIndex = 0;
-                        $.each(resultList, function(i, li) {
-                            if ($(li).hasClass("selected")) {
-                                selectedIndex = i;
-                                $(li).removeClass("selected");
-                            }
-                        });
-                        if (selectedIndex - 1 < 0) {
-                            break;
-                        }
-                        $(resultList[selectedIndex - 1]).addClass("selected");
-                        break;
-                    case settings.keyCodes.DOWN:
-                        resultList = $("li", dropdown);
-                        selectedIndex = -1;
-                        $.each(resultList, function(i, li) {
-                            if ($(li).hasClass("selected")) {
-                                selectedIndex = i;
-                                $(li).removeClass("selected");
-                            }
-                        });
-                        if (selectedIndex - 1 >= resultList.length) {
-                            break;
-                        }
-                        $(resultList[selectedIndex + 1]).addClass("selected");
-                        break;
-                    case settings.keyCodes.RETURN:
-                        resultList = $("li.selected", dropdown);
-                        if (resultList) {
-                            resultList.click();
-                        } else {
-                            $this.fetch($input.val(), true);
-                        }
-                        break;
-                    default:
-                        break;
+            resultList.forEach(function(li, i) {
+                if (li.classList.contains("selected")) {
+                    selectedIndex = i;
                 }
             });
 
+            switch (event.keyCode) {
+                case settings.keyCodes.UP:
+                    if (selectedIndex >= 0) { resultList[selectedIndex].classList.remove("selected"); }
+                    if (selectedIndex - 1 < 0) {
+                        break;
+                    }
+                    resultList[selectedIndex - 1].classList.add("selected");
+                    break;
+                case settings.keyCodes.DOWN:
+                    if (selectedIndex >= 0) { resultList[selectedIndex].classList.remove("selected"); }
+                    if (selectedIndex + 1 >= resultList.length) {
+                        break;
+                    }
+                    resultList[selectedIndex + 1].classList.add("selected");
+                    break;
+                case settings.keyCodes.RETURN:
+                    if (selectedIndex >= 0) {
+                        resultList[selectedIndex].click();
+                    } else {
+                        api.fetch($input.value, true);
+                    }
+                    break;
+                default:
+                    break;
+            }
         });
+
+        return api;
     };
-})(jQuery);
+})();

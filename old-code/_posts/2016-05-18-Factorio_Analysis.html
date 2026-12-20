@@ -54,7 +54,6 @@ date:   2016-05-18 11:26:00
 <div id="graph">
 
 </div>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
 <script src="http://d3js.org/d3.v3.min.js"></script>
 <script type="text/javascript">
   //Raw data for the chart
@@ -274,8 +273,8 @@ date:   2016-05-18 11:26:00
   // Sort nodes in columns to relatively match position of parents
   function sum_array(a) {
     var t = 0;
-    $.each(a,function() {
-        t += this;
+    a.forEach(function(v) {
+        t += v;
     });
     return t / a.length;
   }
@@ -379,28 +378,28 @@ date:   2016-05-18 11:26:00
   function select_parents(d) {
     for (var i = 0; i < d.parent.length; i++) {
       select_parents(data[d.parent[i]]);
-      $("#" + d.id + data[d.parent[i]].id).addClass("selected_parent_link")
-      $("#" + d.parent[i]).addClass("selected_parent");
+      document.getElementById(d.id + data[d.parent[i]].id)?.classList.add("selected_parent_link")
+      document.getElementById(d.parent[i])?.classList.add("selected_parent");
     }
   }
   function select_children(d) {
     for (var i = 0; i < d.children.length; i++) {
       select_children(data[d.children[i]]);
-      $("#" + data[d.children[i]].id + d.id).addClass("selected_child_link")
-      $("#" + d.children[i]).addClass("selected_child");
+      document.getElementById(data[d.children[i]].id + d.id)?.classList.add("selected_child_link")
+      document.getElementById(d.children[i])?.classList.add("selected_child");
     }
   }
   function highlight(d) {
-    $("#" + d.id).addClass("selected")
+    document.getElementById(d.id)?.classList.add("selected")
     select_parents(d)
     select_children(d)
   }
   function clear_selection() {
-    $(".selected_parent").removeClass("selected_parent")
-    $(".selected").removeClass("selected")
-    $(".selected_child").removeClass("selected_child")
-    $(".selected_parent_link").removeClass("selected_parent_link")
-    $(".selected_child_link").removeClass("selected_child_link")
+    document.querySelectorAll(".selected_parent").forEach(function(el) { el.classList.remove("selected_parent") })
+    document.querySelectorAll(".selected").forEach(function(el) { el.classList.remove("selected") })
+    document.querySelectorAll(".selected_child").forEach(function(el) { el.classList.remove("selected_child") })
+    document.querySelectorAll(".selected_parent_link").forEach(function(el) { el.classList.remove("selected_parent_link") })
+    document.querySelectorAll(".selected_child_link").forEach(function(el) { el.classList.remove("selected_child_link") })
   }
 
   // Circle with image and on mouseover events

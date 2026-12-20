@@ -44,7 +44,7 @@ if (data.lbounds) {
 }
 }
 
-$("#address").geocodify({
+geocodify(document.getElementById("address"), {
     onSelect: function (result) {
         //console.log(result);
     }
@@ -79,22 +79,24 @@ function gatherinfo(id){
 
     function doImage(err, canvas) {
         var img = document.createElement('img');
-        img.width = $("#active_map").css("width").substring(0, $("#active_map").css("width").length - 2);
-        img.height = $("#active_map").css("height").substring(0, $("#active_map").css("height").length - 2);
+        var mapEl = document.getElementById("active_map");
+        img.width = parseFloat(getComputedStyle(mapEl).width);
+        img.height = parseFloat(getComputedStyle(mapEl).height);
         img.src = canvas.toDataURL();
 
         document.getElementById('sm').innerHTML ='';
         document.getElementById('sm').appendChild(img);
 
-        $("#download_link").removeAttr("href");
-        $("#download_link").removeAttr("download");
+        var link = document.getElementById("download_link");
+        link.removeAttribute("href");
+        link.removeAttribute("download");
 
         if (img.width * img.height < 1000000) {
-            $("#download_link").attr("href", canvas.toDataURL());
-            $("#download_link").attr("download", "mapbox_image.png");
+            link.setAttribute("href", canvas.toDataURL());
+            link.setAttribute("download", "mapbox_image.png");
         }
     }
-    $("#download").attr("disabled", false);
+    document.getElementById("download").disabled = false;
     resize_div();
 }
 
@@ -112,36 +114,44 @@ function outputUpdate(vol) {
 }
 
 active_map.on('zoomend', function(){
-    $("#zoom_level").html(active_map.getZoom());
-    $("#zoom_slider").val(active_map.getZoom());
+    document.getElementById("zoom_level").textContent = active_map.getZoom();
+    document.getElementById("zoom_slider").value = active_map.getZoom();
 });
 
 function resizemap() {
-    if ($("#width").val().length > 0) {
-        $("#another_container").css("width", $("#width").val());
+    var container = document.getElementById("another_container");
+    var width = document.getElementById("width").value;
+    var height = document.getElementById("height").value;
+    if (width.length > 0) {
+        container.style.width = /^\d+(\.\d+)?$/.test(width) ? width + "px" : width;
     }
-    if ($("#height").val().length > 0) {
-        $("#another_container").css("height", $("#height").val());
+    if (height.length > 0) {
+        container.style.height = /^\d+(\.\d+)?$/.test(height) ? height + "px" : height;
     }
     active_map.invalidateSize();
 }
 
 var resize_div = function(){
-    $("#static-map div").width($("#active_map").width());
-    $("#static-map div").height($("#active_map").height());
+    var mapEl = document.getElementById("active_map");
+    document.querySelectorAll("#static-map div").forEach(function(div) {
+        div.style.width = mapEl.clientWidth + "px";
+        div.style.height = mapEl.clientHeight + "px";
+    });
 }
 resize_div();
 
 function image_export() {
-    if ($("#sm img").height() * $("#sm img").width() >= 1000000) {
+    var smImg = document.querySelector("#sm img");
+    if (smImg && smImg.height * smImg.width >= 1000000) {
         alert("Large images should be downloaded by right clicking the image and selecting 'Save image as...'");
     }
 }
 
 function add_style() {
-    $('#mapPicker').append('<option value="' + $("#style_id").val() + '">' + $("#style_name").val() + '</option>');
-    $('#mapPicker').val($("#style_id").val());
-    changeTiles($("#style_id").val());
-    $("#style_id").val("");
-    $("#style_name").val("");
+    var id = document.getElementById("style_id"), name = document.getElementById("style_name"), picker = document.getElementById("mapPicker");
+    picker.add(new Option(name.value, id.value));
+    picker.value = id.value;
+    changeTiles(id.value);
+    id.value = "";
+    name.value = "";
 }

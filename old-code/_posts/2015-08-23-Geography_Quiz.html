@@ -93,37 +93,21 @@ date:   2015-08-23 11:26:00
 <p>* Website is not designed for mobile</p>
 <link rel="stylesheet" href="/styles/leaflet_0_7_3.css" />
 <script src="/scripts/leaflet_0_7_3.js"></script>
-<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
-<script src="//code.jquery.com/jquery-1.10.2.js"></script>
-<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
-<!-- <script src="http://code.jquery.com/jquery-1.10.2.js"></script> -->
 <script src="/scripts/geography_quiz_questions.js"></script>
 <script type="text/javascript">
 	//Checkbox event handlers
-	$('#CB_all').click(function() {
-	    var $this = $(this);
-	    if ($this.is(':checked')) {
-	        $(".CB_region").prop( "checked", true );
-	    } else {
-	        $(".CB_region").prop( "checked", false );
-	    }
+	var $all = document.getElementById('CB_all');
+	var $regions = document.querySelectorAll('.CB_region');
+	$all.addEventListener('click', function() {
+		$regions.forEach(function(cb) { cb.checked = $all.checked; });
 	});
-	$(".CB_region").click(function() {
-		var unchecked = 0, checked = 0;
-		$( '.CB_region' ).each(function( index ) {
-			var $this = $(this);
-			if ($this.is(':checked')) {
-				checked += 1;
-			} else {
-				unchecked += 1;
-			}
+	$regions.forEach(function(cb) {
+		cb.addEventListener('click', function() {
+			var checked = 0;
+			$regions.forEach(function(c) { if (c.checked) checked += 1; });
+			if (checked == 0) { $all.checked = false; }
+			if (checked == $regions.length) { $all.checked = true; }
 		});
-		if (checked == 0) {
-			$('#CB_all').prop( "checked", false )
-		}
-		if (unchecked == 0) {
-			$('#CB_all').prop( "checked", true )
-		}
 	});
 
 	//Start button
@@ -131,11 +115,11 @@ date:   2015-08-23 11:26:00
 	function search_question() {
 		while (true) {
 			question = get_question();
-			if ($.inArray(question.category, question_types) > -1 && $.inArray(question.id, question_numbers) == -1) {
-				console.log("Found", question.category, question_types, question.id, question_numbers, $.inArray(question.category, question_types));
+			if (question_types.indexOf(question.category) > -1 && question_numbers.indexOf(question.id) == -1) {
+				console.log("Found", question.category, question_types, question.id, question_numbers, question_types.indexOf(question.category));
 				break;
 			} else {
-				console.log("Not Found", question.category, question_types, question.id, question_numbers, $.inArray(question.category, question_types));
+				console.log("Not Found", question.category, question_types, question.id, question_numbers, question_types.indexOf(question.category));
 			}
 		}
 		return question
@@ -146,22 +130,18 @@ date:   2015-08-23 11:26:00
 	}
 	function multiple_choice() {
 		if (question.structure == "administrative_capital") {
-  			$("#question_box").append('<h3 style="margin-top: 0px;">' + category_codes[question.category] + ':</h3><h1>What is the capital of ' + question.keyword + '?</h1><br><div class="ui-widget"><input id="tags"></div><div class="submit noselect">Submit</div>');
-  			$(function() {
-				var availableTags = ["ActionScript","AppleScript","Asp"];
-    				$( "#tags" ).autocomplete({
-      					source: canadian_cities
-    				});
-  			});
-  			$(".submit").click(function() {
-  				if (question.answer == $("#tags").val()) {
+  			var box = document.getElementById("question_box");
+  			box.insertAdjacentHTML("beforeend", '<h3 style="margin-top: 0px;">' + category_codes[question.category] + ':</h3><h1>What is the capital of ' + question.keyword + '?</h1><br><div class="ui-widget"><input id="tags" list="city_list"><datalist id="city_list">' + canadian_cities.map(function(c) { return '<option value="' + c + '">'; }).join("") + '</datalist></div><div class="submit noselect">Submit</div>');
+  			box.querySelector(".submit").addEventListener("click", function() {
+  				var score = document.getElementById("score"), lives = document.getElementById("lives");
+  				if (question.answer == document.getElementById("tags").value) {
   					console.log("Correct");
-  					$("#score").html(parseInt($("#score").html()) + 100);
+  					score.textContent = parseInt(score.textContent) + 100;
   					next_question()
   				} else {
   					console.log("Wrong");
-  					$("#lives").html(parseInt($("#lives").html()) + 1);
-  					if (parseInt($("#lives").html()) > 9) {
+  					lives.textContent = parseInt(lives.textContent) + 1;
+  					if (parseInt(lives.textContent) > 9) {
   						console.log("You lost");
   						end_game()
   					} else {
@@ -182,25 +162,25 @@ date:   2015-08-23 11:26:00
 		}
 	}
 	function next_question() {
-		$("#question_box").empty();
+		document.getElementById("question_box").innerHTML = "";
 		ask_question();
 	}
 	function end_game() {
-		var final_score = parseInt($("#score").html());
-		$("#canvas").html('<h1 style="margin-left: 100px; font-size: 400%;">Game over</h1><h1 style="margin-left: 100px;" class="center">Your final score was ' + final_score + 'pts</h1><div id="start_button" class="center" style="margin-top: 200px;">Play Again</div>');
+		var final_score = parseInt(document.getElementById("score").textContent);
+		document.getElementById("canvas").innerHTML = ('<h1 style="margin-left: 100px; font-size: 400%;">Game over</h1><h1 style="margin-left: 100px;" class="center">Your final score was ' + final_score + 'pts</h1><div id="start_button" class="center" style="margin-top: 200px;">Play Again</div>');
 
 	}
 	function start_game() {
 		question_numbers = [];
-		$("input[ type='checkbox' ]").each( function() {
-			if (this.checked && typeof $(this).attr('name') !== typeof undefined && $(this).attr('name') !== false) {
-				question_types.push($(this).attr("name"));
+		document.querySelectorAll("input[type='checkbox']").forEach(function(cb) {
+			if (cb.checked && cb.hasAttribute('name')) {
+				question_types.push(cb.getAttribute("name"));
 			}
-		})
-		$("#canvas").html('<div id="question_box"></div><div id="score_board"><div style="display:inline-block; float: right;"><span id="score">0</span> pts</div>Wrong Questions: <span id="lives">0</span>/10</div>');
+		});
+		document.getElementById("canvas").innerHTML = '<div id="question_box"></div><div id="score_board"><div style="display:inline-block; float: right;"><span id="score">0</span> pts</div>Wrong Questions: <span id="lives">0</span>/10</div>';
 		ask_question();
 	}
-	$("body").on("click", "#start_button", function() {
-		start_game();
+	document.body.addEventListener("click", function(e) {
+		if (e.target.id === "start_button") start_game();
 	})
 </script>
