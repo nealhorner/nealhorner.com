@@ -11,6 +11,7 @@ import type {
 
 import { GRID_WIDTH, GRID_HEIGHT, WALKER_COUNT } from "./city-generator";
 import { drawDot, drawLine } from "#lib/canvasShapes.ts";
+import { laneOffset, planNextSegment } from "./lanes";
 
 export const TILE_WIDTH = 88;
 export const TILE_HEIGHT = 44;
@@ -24,19 +25,6 @@ export const tileTop = (x: number, y: number, originX: number, originY: number) 
   x: originX + (x - y) * (TILE_WIDTH / 2),
   y: originY + (x + y) * (TILE_HEIGHT / 2),
 });
-
-/** How far (in tiles) walkers sit from the road's centre line. */
-export const LANE_OFFSET = 0.17;
-
-/**
- * Lane offset for right-hand traffic given a grid-space heading. Grid x/y have the same
- * handedness as the screen (y down), so the right of heading (dx, dy) is (-dy, dx).
- */
-export const laneOffset = (dx: number, dy: number) => {
-  const length = Math.hypot(dx, dy);
-  if (length === 0) return { x: 0, y: 0 };
-  return { x: (-dy / length) * LANE_OFFSET, y: (dx / length) * LANE_OFFSET };
-};
 
 export const tileCenter = (x: number, y: number, originX: number, originY: number) => {
   const top = tileTop(x, y, originX, originY);
@@ -686,14 +674,12 @@ export const createWalkers = (
     const targetNode = routingNetwork.nodes[targetNodeId];
     const lane = laneOffset(targetNode.x - startNode.x, targetNode.y - startNode.y);
     const center = tileCenter(startNode.x + lane.x, startNode.y + lane.y, originX, originY);
-    return {
+    const walker: Walker = {
       id: idx,
       x: startNode.x,
       y: startNode.y,
       targetNodeId: targetNodeId,
       currentSegmentId: segmentId,
-      laneX: lane.x,
-      laneY: lane.y,
       speed: 0.45 + Math.random() * 0.65,
       trail: [
         {
@@ -703,6 +689,8 @@ export const createWalkers = (
         },
       ],
       color: WALKER_COLORS[idx % WALKER_COLORS.length],
-    } satisfies Walker;
+    };
+    planNextSegment(walker, routingNetwork);
+    return walker;
   });
 };

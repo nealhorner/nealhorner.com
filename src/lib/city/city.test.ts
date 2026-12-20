@@ -12,11 +12,11 @@ import {
   createWalkers,
   drawnRoadSides,
   getExitSides,
-  laneOffset,
-  LANE_OFFSET,
   tileCenter,
   tileTop,
 } from "./city-renderer";
+import type { Walker } from "./city-types";
+import { LANE_OFFSET, laneOffset, placeWalker } from "./lanes";
 import { updateWalkers } from "./walkers";
 
 describe("tile geometry", () => {
@@ -173,14 +173,67 @@ describe("right-hand drive", () => {
     expect(a.y).toBe(-b.y);
   });
 
-  it("settles walkers into the right-hand lane while they drive", () => {
-    const network = createRoutingNetwork(generateCity().basemap);
-    const walkers = createWalkers(network, 0, 0);
-    for (let frame = 0; frame < 120; frame += 1) updateWalkers(walkers, [], network, 0, 0, 1 / 60);
-    for (const walker of walkers.filter((w) => !w.exiting)) {
-      expect(Math.abs(walker.laneX) + Math.abs(walker.laneY)).toBeLessThanOrEqual(
-        LANE_OFFSET + 1e-9
-      );
+  it("moves smoothly at a constant speed, including through corners", () => {
+    for (let run = 0; run < 5; run += 1) {
+      const network = createRoutingNetwork(generateCity().basemap);
+      const walkers = createWalkers(network, 0, 0);
+      const last = new Map<Walker, { x: number; y: number }>();
+      let corners = 0;
+      for (let frame = 0; frame < 1500; frame += 1) {
+        updateWalkers(walkers, [], network, 0, 0, 1 / 60);
+        for (const walker of walkers.filter((w) => !w.exiting)) {
+          const { position, speedFactor } = placeWalker(walker, network);
+          if (speedFactor !== 1) corners += 1;
+          const before = last.get(walker);
+          if (before) {
+            const moved = Math.hypot(position.x - before.x, position.y - before.y);
+            // No jolts: never more than a frame's travel (plus slack for curve sampling).
+            expect(moved).toBeLessThanOrEqual((walker.speed / 60) * 1.05 + 1e-9);
+            expect(moved).toBeGreaterThanOrEqual((walker.speed / 60) * 0.9);
+          }
+          last.set(walker, position);
+        }
+      }
+      expect(corners).toBeGreaterThan(0);
     }
+  });
+
+  it("swings wide on left turns and cuts the corner on right turns", () => {
+    // Node at the origin; arriving heading east, then turning south (right) or north (left).
+    const mk = (nextHeading: "south" | "north") => {
+      const nodes = {
+        a: { id: "a", x: -1, y: 0, routingSegmentIds: ["s1"], isExitOrEntrance: false },
+        n: { id: "n", x: 0, y: 0, routingSegmentIds: ["s1", "s2"], isExitOrEntrance: false },
+        b: {
+          id: "b",
+          x: 0,
+          y: nextHeading === "south" ? 1 : -1,
+          routingSegmentIds: ["s2"],
+          isExitOrEntrance: false,
+        },
+      };
+      const segments = {
+        s1: { id: "s1", startNodeId: "a", endNodeId: "n" },
+        s2: { id: "s2", startNodeId: "n", endNodeId: "b" },
+      };
+      const walker = {
+        id: 1,
+        x: 0,
+        y: 0,
+        targetNodeId: "b",
+        currentSegmentId: "s2",
+        prevSegmentId: "s1",
+        speed: 1,
+        trail: [],
+        color: "#fff",
+      } as Walker;
+      return placeWalker(walker, { nodes, segments });
+    };
+    const right = mk("south");
+    const left = mk("north");
+    // The right-turn path is shorter than the centre line, the left-turn path longer, so
+    // centre-line progress is scaled up for right turns and down for left turns.
+    expect(right.speedFactor).toBeGreaterThan(1);
+    expect(left.speedFactor).toBeLessThan(1);
   });
 });
