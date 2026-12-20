@@ -1,12 +1,8 @@
 <section class="space-y-6 text-left">
   <div class="space-y-2 text-lg text-stone-700 dark:text-stone-300">
     <p>
-      I'm a geographer, programmer, and analytics leader based in the San Francisco Bay Area. This
-      site is a home for projects I'm building, ideas I'm exploring, and things I find interesting.
-    </p>
-    <p>
-      These days you can find me working in Cupertino as an Analytics Manager, helping teams
-      translate data into decisions.
+      I'm a geographer and software engineer based in the San Francisco Bay Area. This site is a
+      home for projects I'm building, ideas I'm exploring, and things I find interesting.
     </p>
     <p>
       I earned my B.S. in
