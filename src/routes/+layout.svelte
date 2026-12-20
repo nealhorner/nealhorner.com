@@ -2,15 +2,11 @@
   import "@fontsource-variable/geist";
   import "@fontsource-variable/geist-mono";
   import "../app.css";
-  import { onMount } from "svelte";
-  import { themeState } from "$lib/theme.svelte";
-  import Footer from "$lib/components/Footer.svelte";
+  import Footer from "#lib/components/Footer.svelte";
 
   let { children } = $props();
 
   const GA_ID = "G-YFBQ26G722";
-
-  onMount(() => themeState.init());
 </script>
 
 <svelte:head>

@@ -1,24 +1,18 @@
 @import "tailwindcss";
 
-/* Make `dark:` utilities follow the theme toggle (the `.dark` class on <html>). */
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* The theme always follows the visitor's system setting (prefers-color-scheme);
+   Tailwind's default `dark:` variant uses the same media query. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --background: #ffffff;
   --foreground: #171717;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #ededed;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 @theme inline {
@@ -26,14 +20,6 @@
   --color-foreground: var(--foreground);
   --font-sans: "Geist Variable", Arial, Helvetica, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
