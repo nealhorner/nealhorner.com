@@ -1,7 +1,6 @@
 # nealhorner.com
 
-Personal site built with [SvelteKit](https://svelte.dev/docs/kit), Svelte 5, and Tailwind CSS 4,
-prerendered to static files with `@sveltejs/adapter-static`.
+Personal site built with [SvelteKit](https://svelte.dev/docs/kit).
 
 ```bash
 npm install
@@ -10,5 +9,3 @@ npm run check    # type-check
 npm run build    # static site in ./build
 npm run preview  # serve the build locally
 ```
-
-The hero is a canvas-rendered isometric city (`src/lib/city/`, `src/lib/components/IsometricCity.svelte`).
