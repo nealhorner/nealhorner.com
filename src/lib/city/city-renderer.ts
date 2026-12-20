@@ -25,6 +25,19 @@ export const tileTop = (x: number, y: number, originX: number, originY: number) 
   y: originY + (x + y) * (TILE_HEIGHT / 2),
 });
 
+/** How far (in tiles) walkers sit from the road's centre line. */
+export const LANE_OFFSET = 0.17;
+
+/**
+ * Lane offset for right-hand traffic given a grid-space heading. Grid x/y have the same
+ * handedness as the screen (y down), so the right of heading (dx, dy) is (-dy, dx).
+ */
+export const laneOffset = (dx: number, dy: number) => {
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return { x: 0, y: 0 };
+  return { x: (-dy / length) * LANE_OFFSET, y: (dx / length) * LANE_OFFSET };
+};
+
 export const tileCenter = (x: number, y: number, originX: number, originY: number) => {
   const top = tileTop(x, y, originX, originY);
   return {
@@ -670,13 +683,17 @@ export const createWalkers = (
     const segment = routingNetwork.segments[segmentId];
     const targetNodeId =
       segment.endNodeId === startNode.id ? segment.startNodeId : segment.endNodeId;
-    const center = tileCenter(startNode.x, startNode.y, originX, originY);
+    const targetNode = routingNetwork.nodes[targetNodeId];
+    const lane = laneOffset(targetNode.x - startNode.x, targetNode.y - startNode.y);
+    const center = tileCenter(startNode.x + lane.x, startNode.y + lane.y, originX, originY);
     return {
       id: idx,
       x: startNode.x,
       y: startNode.y,
       targetNodeId: targetNodeId,
       currentSegmentId: segmentId,
+      laneX: lane.x,
+      laneY: lane.y,
       speed: 0.45 + Math.random() * 0.65,
       trail: [
         {

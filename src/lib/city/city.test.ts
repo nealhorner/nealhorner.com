@@ -12,6 +12,8 @@ import {
   createWalkers,
   drawnRoadSides,
   getExitSides,
+  laneOffset,
+  LANE_OFFSET,
   tileCenter,
   tileTop,
 } from "./city-renderer";
@@ -149,5 +151,36 @@ describe("road exits", () => {
       "bottom-left",
     ]);
     expect(drawnRoadSides("four-way-intersection", "top-left")).toHaveLength(4);
+  });
+});
+
+describe("right-hand drive", () => {
+  it("keeps to the right of the heading", () => {
+    // Heading east (+x) -> right is south (+y); heading south -> right is west (-x), etc.
+    const east = laneOffset(1, 0);
+    const south = laneOffset(0, 1);
+    const west = laneOffset(-1, 0);
+    const north = laneOffset(0, -1);
+    expect(east).toEqual({ x: -0, y: LANE_OFFSET });
+    expect(south).toEqual({ x: -LANE_OFFSET, y: 0 });
+    expect(west).toEqual({ x: -0, y: -LANE_OFFSET });
+    expect(north).toEqual({ x: LANE_OFFSET, y: 0 });
+  });
+
+  it("puts opposing traffic in opposite lanes", () => {
+    const a = laneOffset(1, 0);
+    const b = laneOffset(-1, 0);
+    expect(a.y).toBe(-b.y);
+  });
+
+  it("settles walkers into the right-hand lane while they drive", () => {
+    const network = createRoutingNetwork(generateCity().basemap);
+    const walkers = createWalkers(network, 0, 0);
+    for (let frame = 0; frame < 120; frame += 1) updateWalkers(walkers, [], network, 0, 0, 1 / 60);
+    for (const walker of walkers.filter((w) => !w.exiting)) {
+      expect(Math.abs(walker.laneX) + Math.abs(walker.laneY)).toBeLessThanOrEqual(
+        LANE_OFFSET + 1e-9
+      );
+    }
   });
 });

@@ -1,7 +1,10 @@
 import type { CityCell, Walker, RoutingNetwork } from "./city-types";
 import { randomChoice } from "#lib/utilities.ts";
-import { tileCenter, createWalkers } from "./city-renderer";
+import { tileCenter, createWalkers, laneOffset } from "./city-renderer";
 import { WALKER_COUNT } from "./city-generator";
+
+/** How quickly (per second) walkers settle into their lane after a turn. */
+const LANE_EASE = 10;
 
 function fadeTrail(walker: Walker, delta: number) {
   for (let i = walker.trail.length - 1; i >= 0; i -= 1) {
@@ -36,6 +39,14 @@ export function updateWalkers(
     const dy = targetNode.y - walker.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
 
+    // Drive on the right: ease into the lane on the right-hand side of the heading.
+    if (distance > 0) {
+      const lane = laneOffset(dx, dy);
+      const ease = Math.min(1, delta * LANE_EASE);
+      walker.laneX += (lane.x - walker.laneX) * ease;
+      walker.laneY += (lane.y - walker.laneY) * ease;
+    }
+
     walker.x += Math.sign(dx) * Math.min(stepDistance, distance);
     walker.y += Math.sign(dy) * Math.min(stepDistance, distance);
 
@@ -59,7 +70,12 @@ export function updateWalkers(
       }
     }
 
-    const currentCenter = tileCenter(walker.x, walker.y, originX, originY);
+    const currentCenter = tileCenter(
+      walker.x + walker.laneX,
+      walker.y + walker.laneY,
+      originX,
+      originY
+    );
 
     walker.trail.unshift({ x: currentCenter.x, y: currentCenter.y, life: 1 });
     if (walker.trail.length > 120) {

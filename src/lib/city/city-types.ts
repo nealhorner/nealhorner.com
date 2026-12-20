@@ -46,6 +46,9 @@ export type Walker = {
   targetNodeId: string;
   currentSegmentId?: string;
   speed: number;
+  /** Sideways offset from the road's centre line (in tiles) that keeps the walker in its lane. */
+  laneX: number;
+  laneY: number;
   /** True once the head has left the map; the tail keeps following it out. */
   exiting?: boolean;
   trail: TrailDot[];
