@@ -1,11 +1,15 @@
 # Served by Railway (Railpack runs Caddy for static builds).
-# Clean URLs (/posts -> posts.html) and a real 404 status with the prerendered 404 page.
+# Redirects www to the apex domain, serves clean URLs (/posts -> posts.html)
+# and returns a real 404 status with the prerendered 404 page.
 {
 	admin off
 	auto_https off
 }
 
 :{$PORT:80} {
+	@www host www.nealhorner.com
+	redir @www https://nealhorner.com{uri} permanent
+
 	root * /app/build
 	encode zstd gzip
 
