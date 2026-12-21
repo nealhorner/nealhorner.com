@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { page } from "$app/state";
+  import { baseUrl } from "#lib/site.ts";
 
   let {
     title,
@@ -16,11 +18,24 @@
       timeZone: "UTC",
     })
   );
+
+  const jsonLd = $derived(
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description,
+      datePublished: date,
+      url: `${baseUrl}${page.url.pathname}`,
+      author: { "@type": "Person", name: "Neal Horner", url: `${baseUrl}/` },
+    }).replace(/</g, "\\u003c")
+  );
 </script>
 
 <svelte:head>
   <title>{title} · nealhorner.com</title>
   <meta name="description" content={description} />
+  {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <main class="mx-auto max-w-full space-y-8 px-4 py-6 lg:max-w-[90vw] xl:max-w-[80vw]">

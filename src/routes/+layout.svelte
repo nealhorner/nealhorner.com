@@ -3,6 +3,8 @@
   import "@fontsource-variable/geist-mono";
   import "../app.css";
   import Footer from "#lib/components/Footer.svelte";
+  import { page } from "$app/state";
+  import { baseUrl } from "#lib/site.ts";
 
   let { children } = $props();
 
@@ -10,8 +12,12 @@
 </script>
 
 <svelte:head>
-  <title>nealhorner.com</title>
-  <meta name="description" content="Neal Horner's personal website" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="author" content="Neal Horner" />
+  {#if page.status < 400}
+    <link rel="canonical" href={`${baseUrl}${page.url.pathname}`} />
+  {/if}
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
   {@html `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>`}
 </svelte:head>

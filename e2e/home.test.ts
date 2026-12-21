@@ -9,7 +9,7 @@ test.describe("home page", () => {
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
     await page.goto("/");
-    await expect(page).toHaveTitle("nealhorner.com");
+    await expect(page).toHaveTitle("Neal Horner · nealhorner.com");
     await expect(page.getByRole("heading", { level: 1, name: "Neal Horner" })).toBeVisible();
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
