@@ -1,0 +1,130 @@
+{
+  "slug": "home-style-pork-carnitas",
+  "title": "Home-Style Pork Carnitas",
+  "description": "Pork shoulder braised low and slow in orange juice, then roasted hot until crisp and golden. Pile into warm tortillas with guacamole and salsa.",
+  "type": "main",
+  "cuisine": "Mexican",
+  "keywords": [
+    "carnitas",
+    "pork shoulder",
+    "tacos",
+    "braised",
+    "oven roasted",
+    "Michoacán",
+    "Rick Bayless"
+  ],
+  "servings": 15,
+  "servingsLabel": "tacos",
+  "time": {
+    "prep": 15,
+    "cook": 140,
+    "total": 155
+  },
+  "ingredients": [
+    {
+      "title": "Carnitas",
+      "items": [
+        {
+          "amount": 3,
+          "unit": "lb",
+          "name": "pork shoulder roast",
+          "note": "cut into {len:2in} thick slabs"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "salt",
+          "note": "or a little more"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "orange juice",
+          "note": "or water"
+        }
+      ]
+    },
+    {
+      "title": "Optional flavorings",
+      "items": [
+        {
+          "amount": 6,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "peeled and halved",
+          "optional": true
+        },
+        {
+          "amount": 4,
+          "name": "bay leaf",
+          "plural": "bay leaves",
+          "optional": true
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "Mexican oregano",
+          "note": "heaping",
+          "optional": true
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "black pepper",
+          "note": "coarsely ground",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "To serve",
+      "items": [
+        {
+          "amount": 2.5,
+          "unit": "cup",
+          "name": "guacamole"
+        },
+        {
+          "amount": 1.5,
+          "unit": "cup",
+          "name": "salsa verde or chopped tomato salsa"
+        },
+        {
+          "amount": [2, 3],
+          "name": "lime",
+          "note": "cut into wedges"
+        },
+        {
+          "amount": 15,
+          "name": "corn tortilla",
+          "note": "warmed"
+        },
+        {
+          "name": "flaky salt",
+          "note": "such as Maldon"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Heat the oven to {temp:325F}. Season {ing:pork shoulder roast} on all sides with {ing:salt} and lay it in a baking dish about {len:7x11in}. Pour {ing:orange juice} around the meat.",
+        "If you are using the flavorings, tuck {ing:garlic} and {ing:bay leaf} into the liquid around the pork and sprinkle {ing:Mexican oregano} and {ing:black pepper} over the top. Cover the dish tightly with foil and bake for 1½ hours.",
+        "Uncover and check the meat: a fork should slide in with only a little resistance. If it is still firm, cover it again and bake 20 minutes more.",
+        "Turn the oven up to {temp:450F} and roast uncovered for about 30 minutes, until the liquid has cooked away and only the rendered fat is left.",
+        "Turn the pork with a metal spatula, breaking it into large chunks. Keep roasting for about 20 minutes, turning every 7 or 8 minutes, until it is deeply golden all over.",
+        "Pile the carnitas on a warm platter and sprinkle with {ing:flaky salt}. Serve right away with {ing:guacamole}, {ing:salsa verde or chopped tomato salsa}, {ing:lime} cut into wedges, and {ing:corn tortilla}, warmed. Let everyone pull the meat apart at the table."
+      ]
+    }
+  ],
+  "notes": [
+    "The braise can be done up to two days ahead and refrigerated. Let the pork come to room temperature, then do the hot roasting just before serving."
+  ],
+  "source": {
+    "url": "https://www.rickbayless.com/recipe/home-style-pork-carnitas/",
+    "title": "Home-Style Pork Carnitas",
+    "author": "Rick Bayless",
+    "publication": "rickbayless.com"
+  }
+}

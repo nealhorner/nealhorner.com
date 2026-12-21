@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { page } from "$app/state";
+  import TextLink from "./ui/TextLink.svelte";
   import { baseUrl } from "#lib/site.ts";
 
   let {
@@ -9,9 +10,6 @@
     description,
     children,
   }: { title: string; date: string; description: string; children: Snippet } = $props();
-
-  const linkClass =
-    "text-sm font-medium text-stone-600 underline decoration-stone-400 underline-offset-4 transition-colors hover:text-stone-900 hover:decoration-stone-600 dark:text-stone-400 dark:hover:text-stone-100";
 
   const formatted = $derived(
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -47,11 +45,11 @@
   <nav aria-label="Breadcrumb" class="mx-auto max-w-full px-4 py-3 lg:max-w-[90vw] xl:max-w-[80vw]">
     <ol class="flex items-center gap-2 text-sm">
       <li>
-        <a href="/" class={linkClass}>Neal Horner</a>
+        <TextLink variant="nav" href="/">Neal Horner</TextLink>
       </li>
       <li aria-hidden="true" class="text-stone-400">/</li>
       <li>
-        <a href={page.url.pathname} aria-current="page" class={linkClass}>{title}</a>
+        <TextLink variant="nav" href={page.url.pathname} aria-current="page">{title}</TextLink>
       </li>
     </ol>
   </nav>

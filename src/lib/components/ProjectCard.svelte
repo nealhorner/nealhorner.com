@@ -7,13 +7,12 @@
 </script>
 
 <script lang="ts">
+  import Card from "./ui/Card.svelte";
+
   let { project }: { project: Project } = $props();
 </script>
 
-<a
-  href={project.href}
-  class="group flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:scale-101 hover:border-stone-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-950 dark:hover:border-stone-700"
->
+<Card href={project.href} class="flex flex-col gap-4">
   <div class="space-y-2">
     <h3
       class="text-xl font-semibold text-stone-900 transition-colors group-hover:text-stone-700 dark:text-stone-50 dark:group-hover:text-stone-200"
@@ -27,4 +26,4 @@
   >
     Visit project →
   </span>
-</a>
+</Card>

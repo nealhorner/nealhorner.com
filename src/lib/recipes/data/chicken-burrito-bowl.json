@@ -1,0 +1,252 @@
+{
+  "slug": "chicken-burrito-bowl",
+  "title": "Chicken Burrito Bowl",
+  "description": "Smoky grilled chipotle chicken over cilantro-lime rice with simmered black beans and a fresh corn salsa, built just like the burrito-bar favorite.",
+  "type": "main",
+  "cuisine": "Tex-Mex",
+  "keywords": [
+    "burrito bowl",
+    "chipotle",
+    "grilled chicken",
+    "cilantro lime rice",
+    "black beans",
+    "corn salsa",
+    "copycat",
+    "meal prep"
+  ],
+  "servings": 4,
+  "time": {
+    "prep": 40,
+    "total": 180
+  },
+  "ingredients": [
+    {
+      "title": "Chipotle chicken",
+      "items": [
+        {
+          "amount": 0.5,
+          "name": "red onion",
+          "note": "coarsely chopped"
+        },
+        {
+          "id": "marinade garlic",
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic"
+        },
+        {
+          "amount": 1,
+          "name": "chipotle chile in adobo",
+          "plural": "chipotle chiles in adobo"
+        },
+        { "amount": 2, "unit": "tbsp", "name": "adobo sauce", "note": "from the can of chipotles" },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "vegetable oil"
+        },
+        {
+          "id": "marinade lime",
+          "amount": 1,
+          "name": "lime",
+          "note": "juiced"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried oregano"
+        },
+        {
+          "id": "marinade cumin",
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "ground cumin"
+        },
+        {
+          "name": "kosher salt and black pepper",
+          "note": "to taste"
+        },
+        {
+          "amount": 1,
+          "unit": "lb",
+          "name": "boneless, skinless chicken breasts"
+        }
+      ]
+    },
+    {
+      "title": "Cilantro-lime rice",
+      "items": [
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "unsalted butter"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "basmati rice",
+          "note": "rinsed and drained"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "kosher salt"
+        },
+        {
+          "id": "rice limes",
+          "amount": 2,
+          "name": "lime",
+          "note": "juiced, divided"
+        },
+        {
+          "id": "rice water",
+          "amount": 2,
+          "unit": "cup",
+          "name": "water"
+        },
+        {
+          "id": "rice cilantro",
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "fresh cilantro",
+          "note": "chopped"
+        }
+      ]
+    },
+    {
+      "title": "Black beans",
+      "items": [
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "neutral oil"
+        },
+        {
+          "amount": 1,
+          "name": "medium yellow onion",
+          "note": "chopped"
+        },
+        {
+          "id": "bean garlic",
+          "amount": 3,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "finely chopped"
+        },
+        {
+          "amount": 2,
+          "unit": "can",
+          "name": "black beans",
+          "note": "{qty:15.5 oz} cans, undrained"
+        },
+        {
+          "id": "bean water",
+          "amount": 1,
+          "unit": "cup",
+          "name": "water"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "chipotle chile powder"
+        },
+        {
+          "id": "bean cumin",
+          "amount": 1,
+          "unit": "tsp",
+          "name": "ground cumin"
+        },
+        {
+          "amount": 1,
+          "name": "bay leaf",
+          "plural": "bay leaves"
+        }
+      ]
+    },
+    {
+      "title": "Corn salsa",
+      "items": [
+        {
+          "amount": 24,
+          "unit": "oz",
+          "name": "frozen corn",
+          "note": "cooked"
+        },
+        {
+          "amount": 1,
+          "name": "medium red onion",
+          "note": "chopped"
+        },
+        {
+          "amount": 1,
+          "name": "small jalapeño",
+          "note": "stemmed, seeded and finely chopped"
+        },
+        {
+          "id": "salsa cilantro",
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "fresh cilantro",
+          "note": "chopped"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "lemon juice"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "lime juice"
+        }
+      ]
+    },
+    {
+      "title": "To serve",
+      "items": [
+        {
+          "name": "guacamole, pico de gallo, sour cream, cilantro and lime wedges"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "title": "Chipotle chicken",
+      "steps": [
+        "Blend {ing:red onion}, {ing:marinade garlic}, {ing:chipotle chile in adobo}, {ing:adobo sauce}, {ing:vegetable oil}, the juice of {ing:marinade lime}, {ing:dried oregano} and {ing:marinade cumin} in a food processor until smooth.",
+        "Season the marinade with {ing:kosher salt and black pepper}.",
+        "Put {ing:boneless, skinless chicken breasts} in a large zip-top bag with the marinade and rub it in. Refrigerate for at least 2 hours or overnight.",
+        "Heat a grill to high. Lift the chicken out of the marinade (discard the rest) and grill for about 8 minutes per side, until the thickest part reaches {temp:165F}. Rest on a board."
+      ]
+    },
+    {
+      "title": "Cilantro-lime rice",
+      "steps": [
+        "Juice {ing:rice limes}. Melt {ing:unsalted butter} in a large saucepan over low heat, then stir in {ing:basmati rice}, {ing:kosher salt} and half the lime juice and cook for about a minute, until the grains are coated.",
+        "Add {ing:rice water} and bring to a boil, then cover, turn the heat to low and cook for 22 to 25 minutes, until tender. Fold in {ing:rice cilantro} and the rest of the lime juice."
+      ]
+    },
+    {
+      "title": "Black beans",
+      "steps": [
+        "Heat {ing:neutral oil} in a large skillet over medium heat. Cook {ing:medium yellow onion} for about 5 minutes, until softened and starting to turn golden, then add {ing:bean garlic} for a minute more.",
+        "Add {ing:black beans} with their liquid, {ing:bean water}, {ing:chipotle chile powder}, {ing:bean cumin} and {ing:bay leaf}. Bring to a boil, then simmer over medium-low for 15 to 20 minutes, stirring now and then, until thickened. Season with salt and pepper."
+      ]
+    },
+    {
+      "title": "Corn salsa and serving",
+      "steps": [
+        "Toss {ing:frozen corn} with {ing:medium red onion}, {ing:small jalapeño}, {ing:salsa cilantro}, {ing:lemon juice} and {ing:lime juice}, and season with salt.",
+        "Cut the chicken into cubes. Divide the rice among bowls and top with the chicken, beans and corn salsa, then add {ing:guacamole, pico de gallo, sour cream, cilantro and lime wedges}."
+      ]
+    }
+  ],
+  "notes": ["Most of the time is hands-off marinating; the chicken can marinate overnight."],
+  "source": {
+    "url": "https://www.delish.com/cooking/a43496223/copycat-chipotle-burrito-bowl-recipe/",
+    "title": "Copycat Chipotle Burrito Bowl",
+    "author": "Mary Rupp",
+    "publication": "Delish"
+  }
+}

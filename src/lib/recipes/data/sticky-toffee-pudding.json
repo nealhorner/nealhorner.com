@@ -1,0 +1,164 @@
+{
+  "slug": "sticky-toffee-pudding",
+  "title": "Sticky Toffee Pudding",
+  "description": "A moist, tender date cake baked over a layer of toffee sauce, then served warm with more sauce poured over the top.",
+  "type": "dessert",
+  "cuisine": "British",
+  "keywords": [
+    "sticky toffee pudding",
+    "dates",
+    "toffee sauce",
+    "cake",
+    "golden syrup",
+    "holiday",
+    "baking"
+  ],
+  "servings": 6,
+  "time": {
+    "prep": 30,
+    "cook": 50,
+    "total": 80
+  },
+  "ingredients": [
+    {
+      "title": "Toffee sauce",
+      "items": [
+        {
+          "amount": 2,
+          "unit": "cup",
+          "name": "heavy cream",
+          "alt": {
+            "amount": 480,
+            "unit": "ml"
+          }
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "dark brown sugar",
+          "alt": {
+            "amount": 99,
+            "unit": "g"
+          }
+        },
+        {
+          "amount": 2.5,
+          "unit": "tbsp",
+          "name": "golden syrup",
+          "note": "or molasses"
+        },
+        {
+          "amount": 1,
+          "unit": "pinch",
+          "name": "salt"
+        }
+      ]
+    },
+    {
+      "title": "Pudding",
+      "items": [
+        {
+          "amount": 6,
+          "unit": "oz",
+          "name": "pitted dates",
+          "alt": { "amount": 170, "unit": "g" },
+          "note": "chopped"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "water",
+          "alt": {
+            "amount": 240,
+            "unit": "ml"
+          }
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "baking soda"
+        },
+        {
+          "amount": 1.25,
+          "unit": "cup",
+          "name": "all-purpose flour",
+          "alt": {
+            "amount": 150,
+            "unit": "g"
+          }
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "baking powder"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "fine sea salt"
+        },
+        {
+          "amount": 4,
+          "unit": "tbsp",
+          "name": "unsalted butter",
+          "note": "softened, plus more for the dish",
+          "alt": {
+            "amount": 57,
+            "unit": "g"
+          }
+        },
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "granulated sugar",
+          "alt": {
+            "amount": 149,
+            "unit": "g"
+          }
+        },
+        {
+          "amount": 2,
+          "name": "egg",
+          "note": "at room temperature"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "vanilla extract"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "title": "Toffee sauce",
+      "steps": [
+        "Heat the oven to {temp:350F}.",
+        "Butter a soufflé dish or similar baking dish about {len:8 1/2in} across.",
+        "Bring {ing:heavy cream}, {ing:dark brown sugar}, {ing:golden syrup} and {ing:salt} to a boil in a medium saucepan, stirring often until the sugar melts.",
+        "Lower the heat and simmer, stirring constantly, for about 5 minutes, until thick enough to coat a spoon.",
+        "Pour half into the baking dish and put the dish in the freezer; keep the rest for serving."
+      ]
+    },
+    {
+      "title": "Pudding",
+      "steps": [
+        "Bring {ing:pitted dates} and {ing:water} to a boil in a saucepan, take it off the heat and stir in {ing:baking soda}. Set aside and keep it warm.",
+        "Whisk {ing:all-purpose flour}, {ing:baking powder} and {ing:fine sea salt} together in a small bowl.",
+        "Beat {ing:unsalted butter} and {ing:granulated sugar} until light and fluffy.",
+        "Beat in {ing:egg} and {ing:vanilla extract}. It may look a little curdled; that is fine.",
+        "Stir in half the flour mixture, then the dates and their liquid, then the rest of the flour, mixing only until combined.",
+        "Take the dish out of the freezer, scrape the batter over the set sauce.",
+        "Bake for about 50 minutes, until a toothpick in the center comes out with moist crumbs.",
+        "Let it cool slightly, then spoon into bowls and pour warm toffee sauce over each serving. Whipped cream or vanilla ice cream is optional."
+      ]
+    }
+  ],
+  "notes": ["Serves 6 to 8."],
+  "source": {
+    "url": "https://www.browneyedbaker.com/sticky-toffee-pudding-recipe/",
+    "title": "Sticky Toffee Pudding",
+    "author": "Michelle Lettrich",
+    "publication": "Brown Eyed Baker"
+  }
+}

@@ -14,6 +14,12 @@
         "Name the capital of each Canadian province and territory, with autocomplete suggestions and a ten-strike limit.",
       href: "/posts/geography-quiz",
     },
+    {
+      title: "Recipes",
+      description:
+        "A searchable recipe collection. Scale any recipe from half to four times and switch between metric and imperial.",
+      href: "/recipes",
+    },
   ];
 </script>
 

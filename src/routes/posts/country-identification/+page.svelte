@@ -1,6 +1,7 @@
 <script lang="ts">
   import PostLayout from "#lib/components/PostLayout.svelte";
   import CountryQuiz from "#lib/components/CountryQuiz.svelte";
+  import TextLink from "#lib/components/ui/TextLink.svelte";
 </script>
 
 <PostLayout
@@ -16,9 +17,6 @@
   </p>
   <p>
     Country data from
-    <a
-      class="underline decoration-stone-400 underline-offset-4"
-      href="https://github.com/johan/world.geo.json">johan/world.geo.json</a
-    >.
+    <TextLink href="https://github.com/johan/world.geo.json">johan/world.geo.json</TextLink>.
   </p>
 </PostLayout>

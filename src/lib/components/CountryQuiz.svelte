@@ -1,6 +1,7 @@
 <script lang="ts">
   import "leaflet/dist/leaflet.css";
   import { onMount } from "svelte";
+  import Button from "./ui/Button.svelte";
   import type { Map as LeafletMap, Layer, Path, Popup, LatLngBoundsExpression } from "leaflet";
   import {
     ROUNDS,
@@ -214,9 +215,6 @@
       disposeMap();
     };
   });
-
-  const buttonClass =
-    "rounded-full border border-stone-300 bg-stone-100 px-4 py-1.5 text-sm font-medium text-stone-900 transition hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700";
 </script>
 
 <div class="relative">
@@ -237,10 +235,10 @@
     {:else if phase === "error"}
       <div class="space-y-3" role="alert">
         <p class="text-sm">The map couldn't be loaded.</p>
-        <button type="button" class={buttonClass} onclick={() => location.reload()}>Reload</button>
+        <Button onclick={() => location.reload()}>Reload</Button>
       </div>
     {:else if phase === "idle"}
-      <button type="button" class={buttonClass} onclick={start}>Start Game</button>
+      <Button onclick={start}>Start Game</Button>
     {:else if phase === "asking"}
       <div class="space-y-3" role="status">
         <p class="text-sm text-stone-500 dark:text-stone-400">Question {round} of {ROUNDS}</p>
@@ -248,23 +246,21 @@
           <span class="text-lg">Identify</span>
           <strong class="text-xl" data-testid="target-country">{target}</strong>
         </p>
-        <button type="button" class={buttonClass} disabled={selectedName === null} onclick={submit}>
-          Submit
-        </button>
+        <Button disabled={selectedName === null} onclick={submit}>Submit</Button>
       </div>
     {:else if phase === "result"}
       <div class="space-y-3" role="status">
         <p class="font-bold" class:text-green-700={resultCorrect} data-testid="result">
           {resultMessage}
         </p>
-        <button type="button" class={buttonClass} onclick={next}>
+        <Button onclick={next}>
           {round >= ROUNDS ? "See score" : "Next"}
-        </button>
+        </Button>
       </div>
     {:else}
       <div class="space-y-3" role="status">
         <p data-testid="final-score">Your score: {scorePercent(score)}%</p>
-        <button type="button" class={buttonClass} onclick={start}>New Game</button>
+        <Button onclick={start}>New Game</Button>
       </div>
     {/if}
   </div>

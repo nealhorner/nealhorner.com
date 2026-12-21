@@ -1,0 +1,192 @@
+{
+  "slug": "classic-shepherds-pie",
+  "title": "Classic Shepherd's Pie",
+  "description": "A savory herbed beef (or lamb) and vegetable filling under a thick layer of buttery, Parmesan mashed potatoes, baked until golden.",
+  "type": "main",
+  "cuisine": "Irish",
+  "keywords": [
+    "shepherd's pie",
+    "cottage pie",
+    "ground beef",
+    "ground lamb",
+    "mashed potatoes",
+    "casserole",
+    "comfort food"
+  ],
+  "servings": 6,
+  "time": {
+    "prep": 20,
+    "cook": 50,
+    "total": 70
+  },
+  "ingredients": [
+    {
+      "title": "Filling",
+      "items": [
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "olive oil"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "yellow onion",
+          "note": "chopped"
+        },
+        {
+          "amount": 1,
+          "unit": "lb",
+          "name": "lean ground beef",
+          "note": "90% lean, or ground lamb"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "dried parsley"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried rosemary"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried thyme"
+        },
+        {
+          "id": "filling salt",
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "salt"
+        },
+        {
+          "id": "filling pepper",
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "Worcestershire sauce"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "minced"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "all-purpose flour"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "tomato paste"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "beef broth"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "frozen peas and carrots"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "frozen corn"
+        }
+      ]
+    },
+    {
+      "title": "Potato topping",
+      "items": [
+        {
+          "amount": [1.5, 2],
+          "unit": "lb",
+          "name": "russet potatoes",
+          "note": "peeled and cut into {len:1in} cubes"
+        },
+        {
+          "amount": 8,
+          "unit": "tbsp",
+          "name": "unsalted butter",
+          "alt": {
+            "amount": 113,
+            "unit": "g"
+          }
+        },
+        {
+          "amount": "1/3",
+          "unit": "cup",
+          "name": "half-and-half"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "garlic powder"
+        },
+        {
+          "id": "topping salt",
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "salt"
+        },
+        {
+          "id": "topping pepper",
+          "amount": 0.25,
+          "unit": "tsp",
+          "name": "black pepper"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "Parmesan cheese",
+          "note": "grated"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "title": "Filling",
+      "steps": [
+        "Heat {ing:olive oil} in a large skillet over medium-high heat. Add {ing:yellow onion} and cook for 5 minutes, stirring now and then.",
+        "Add {ing:lean ground beef}, breaking it up with a wooden spoon, along with {ing:dried parsley}, {ing:dried rosemary}, {ing:dried thyme}, {ing:filling salt} and {ing:filling pepper}. Cook for 6 to 8 minutes, until browned.",
+        "Stir in {ing:Worcestershire sauce} and {ing:garlic} and cook for a minute, then stir in {ing:all-purpose flour} and {ing:tomato paste} until no streaks of paste remain.",
+        "Add {ing:beef broth}, {ing:frozen peas and carrots} and {ing:frozen corn}. Bring to a boil, then simmer for 5 minutes, stirring occasionally. Set aside and heat the oven to {temp:400F}."
+      ]
+    },
+    {
+      "title": "Potato topping",
+      "steps": [
+        "Cover {ing:russet potatoes} with water in a large pot, bring to a boil, then simmer for 10 to 15 minutes, until fork-tender.",
+        "Drain and return the potatoes to the hot pot for a minute to steam dry.",
+        "Mash in {ing:unsalted butter}, {ing:half-and-half}, {ing:garlic powder}, {ing:topping salt} and {ing:topping pepper}, then stir in {ing:Parmesan cheese}."
+      ]
+    },
+    {
+      "title": "Assemble and bake",
+      "steps": [
+        "Spread the filling in a {len:9x9in} or {len:7x11in} baking dish and spoon the mashed potatoes evenly over the top.",
+        "If the dish is very full, set it on a rimmed baking sheet to catch drips. Bake uncovered for 25 to 30 minutes, then let it cool for 15 minutes before serving."
+      ]
+    }
+  ],
+  "notes": [
+    "Made with lamb it is a shepherd's pie; with beef it is traditionally called a cottage pie."
+  ],
+  "source": {
+    "url": "https://www.thewholesomedish.com/the-best-classic-shepherds-pie/",
+    "title": "The Best Classic Shepherd's Pie",
+    "author": "Amanda Finks",
+    "publication": "The Wholesome Dish"
+  }
+}
