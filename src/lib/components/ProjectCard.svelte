@@ -3,13 +3,11 @@
     title: string;
     description: string;
     href: string;
-    meta?: string;
   };
 </script>
 
 <script lang="ts">
   import Card from "./ui/Card.svelte";
-  import Eyebrow from "./ui/Eyebrow.svelte";
 
   let { project }: { project: Project } = $props();
 </script>
@@ -21,9 +19,6 @@
     >
       {project.title}
     </h3>
-    {#if project.meta}
-      <Eyebrow>{project.meta}</Eyebrow>
-    {/if}
   </div>
   <p class="text-base leading-7 text-stone-600 dark:text-stone-400">{project.description}</p>
   <span

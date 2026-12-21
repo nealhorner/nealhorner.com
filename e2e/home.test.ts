@@ -15,11 +15,11 @@ test.describe("home page", () => {
     await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Country Identification/ })).toHaveAttribute(
       "href",
-      "/posts/Country_Identification"
+      "/posts/country-identification"
     );
     await expect(page.getByRole("link", { name: /Geography Quiz/ })).toHaveAttribute(
       "href",
-      "/posts/Geography_Quiz"
+      "/posts/geography-quiz"
     );
 
     expect(errors).toEqual([]);
