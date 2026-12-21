@@ -377,10 +377,6 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    /* The outline keeps the palette's ends visible: yellow on the light card, purple on the
-       dark one. */
-    stroke: var(--text-muted);
-    stroke-width: 1;
     cursor: pointer;
   }
   .bar-hover {
