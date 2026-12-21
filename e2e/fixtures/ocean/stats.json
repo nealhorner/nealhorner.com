@@ -1,0 +1,73 @@
+{
+  "years": [
+    {
+      "year": 2019,
+      "ocean_area_km2": 361856984.44244534,
+      "direct_area_km2": 44953355.665271245,
+      "direct_pct": 12.422961998242496,
+      "delta_area_km2": null,
+      "delta_pct": null
+    },
+    {
+      "year": 2020,
+      "ocean_area_km2": 361836297.60856026,
+      "direct_area_km2": 66004821.05430971,
+      "direct_pct": 18.241625146660848,
+      "delta_area_km2": 21051465.389038466,
+      "delta_pct": 5.818663148418352
+    },
+    {
+      "year": 2021,
+      "ocean_area_km2": 362820760.3643873,
+      "direct_area_km2": 79357122.78062275,
+      "direct_pct": 21.872266267487834,
+      "delta_area_km2": 13352301.72631304,
+      "delta_pct": 3.6306411208269864
+    },
+    {
+      "year": 2022,
+      "ocean_area_km2": 361898201.3800554,
+      "direct_area_km2": 91712923.99050522,
+      "direct_pct": 25.342188394628373,
+      "delta_area_km2": 12355801.209882468,
+      "delta_pct": 3.4699221271405385
+    },
+    {
+      "year": 2023,
+      "ocean_area_km2": 364971664.5653098,
+      "direct_area_km2": 95088543.68601073,
+      "direct_pct": 26.053678386036765,
+      "delta_area_km2": 3375619.6955055147,
+      "delta_pct": 0.7114899914083921
+    },
+    {
+      "year": 2024,
+      "ocean_area_km2": 378602308.9976817,
+      "direct_area_km2": 104135277.68777263,
+      "direct_pct": 27.505188218070348,
+      "delta_area_km2": 9046734.001761898,
+      "delta_pct": 1.451509832033583
+    },
+    {
+      "year": 2025,
+      "ocean_area_km2": 376559870.7526127,
+      "direct_area_km2": 108300424.82253489,
+      "direct_pct": 28.76047960343726,
+      "delta_area_km2": 4165147.1347622573,
+      "delta_pct": 1.2552913853669132
+    },
+    {
+      "year": 2026,
+      "ocean_area_km2": 376052241.7545319,
+      "direct_area_km2": 112476808.15404677,
+      "direct_pct": 29.9098890168207,
+      "delta_area_km2": 4176383.331511885,
+      "delta_pct": 1.149409413383438
+    }
+  ],
+  "forecast": {
+    "projected_completion_year": 2056,
+    "annual_pct_gain": 2.2930121102033882,
+    "caveat": "Rough estimate: a straight-line extrapolation of the last 8 years' progress. Actual pace will change as easier areas get mapped first and remote/deep areas remain."
+  }
+}

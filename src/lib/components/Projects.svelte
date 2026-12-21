@@ -20,6 +20,12 @@
         "A searchable recipe collection. Scale any recipe from half to four times and switch between metric and imperial.",
       href: "/recipes",
     },
+    {
+      title: "Mapping the Seafloor",
+      description:
+        "How much of the ocean floor has been directly measured by sonar and lidar, year by year, on an interactive map with charts by ocean region.",
+      href: "/posts/mapping-the-seafloor",
+    },
   ];
 </script>
 
