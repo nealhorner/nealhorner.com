@@ -3,8 +3,7 @@
   (?q=…&type=…) so a filtered list can be bookmarked and survives the back button.
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { replaceState } from "$app/navigation";
+  import { afterNavigate, replaceState } from "$app/navigation";
   import RecipeCard from "./RecipeCard.svelte";
   import SegmentedControl from "./SegmentedControl.svelte";
   import { indexRecipe, searchRecipes } from "#lib/recipes/search.ts";
@@ -33,11 +32,13 @@
     ),
   ]);
 
-  onMount(() => {
-    const params = new URL(location.href).searchParams;
+  // Read the filters from the URL on load and after every navigation, including to this same
+  // page (the Recipes breadcrumb), where the component is kept and onMount would not run again.
+  afterNavigate(({ to }) => {
+    const params = (to?.url ?? new URL(location.href)).searchParams;
     query = params.get("q") ?? "";
     const saved = params.get("type");
-    if (RECIPE_TYPES.some((t) => t.id === saved)) type = saved as RecipeType;
+    type = RECIPE_TYPES.some((t) => t.id === saved) ? (saved as RecipeType) : "all";
     ready = true;
   });
 

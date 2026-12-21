@@ -101,10 +101,17 @@ const UNICODE_FRACTIONS: Record<string, number> = {
   "⅞": 7 / 8,
 };
 
-/** Parses `2`, `"1.5"`, `"1 1/2"`, `"1½"` or `"⅓"`. Returns `null` when it is not a number. */
+/**
+ * Parses `2`, `"1.5"`, `"1 1/2"`, `"1½"` or `"⅓"`. Returns `null` unless it is a positive,
+ * finite number, so `0` and `"0/2"` are rejected alike.
+ */
 export function parseNumber(input: number | string): number | null {
-  if (typeof input === "number") return Number.isFinite(input) && input > 0 ? input : null;
-  let text = input.trim();
+  const value = typeof input === "number" ? input : parseNumberText(input.trim());
+  return value !== null && Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function parseNumberText(text: string): number | null {
+  if (!text) return null;
   let total = 0;
   const glyph = text.at(-1)!;
   if (glyph in UNICODE_FRACTIONS) {

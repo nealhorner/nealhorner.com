@@ -28,7 +28,15 @@ class RecipePreferences {
       // Storage can be unavailable (private mode, blocked cookies); the default still works.
     }
     window.addEventListener("storage", (event) => {
-      if (event.key === STORAGE_KEY && isSystem(event.newValue)) this.unitSystem = event.newValue;
+      if (event.key !== STORAGE_KEY) return;
+      // Read the stored value now rather than event.newValue: events can arrive after a newer
+      // write, and applying a queued old value would leave this tab out of step.
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (isSystem(saved)) this.unitSystem = saved;
+      } catch {
+        // Keep the current choice when storage is unavailable.
+      }
     });
     tick().then(() => (this.settled = true));
   }

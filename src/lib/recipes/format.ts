@@ -36,7 +36,9 @@ export function formatIngredient(
   system: UnitSystem
 ): IngredientDisplay {
   const { name, plural, optional } = ingredient;
-  const note = ingredient.note && formatText(ingredient.note, scale, system);
+  // Notes convert but never scale: they describe one item ("{qty:13.5 oz} can"), and the
+  // count beside them is what scales.
+  const note = ingredient.note && formatText(ingredient.note, 1, system);
   if (!ingredient.amount) return { quantity: "", name, note, optional };
   // Use the source's own amount for this system when it gives one, rather than converting.
   const useAlt = ingredient.alt && systemOf(ingredient.alt.unit) === system;

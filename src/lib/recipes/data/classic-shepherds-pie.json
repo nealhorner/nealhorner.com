@@ -112,7 +112,7 @@
           "amount": [1.5, 2],
           "unit": "lb",
           "name": "russet potatoes",
-          "note": "about 2 large, peeled and cut into {len:1in} cubes"
+          "note": "peeled and cut into {len:1in} cubes"
         },
         {
           "amount": 8,

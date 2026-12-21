@@ -67,7 +67,7 @@
           "amount": "2/3",
           "unit": "cup",
           "name": "orange juice",
-          "note": "freshly squeezed (about 2 oranges)"
+          "note": "freshly squeezed"
         },
         {
           "amount": 6,
@@ -123,8 +123,9 @@
       "steps": [
         "Heat the oven to {temp:425F}.",
         "Trim {ing:carrots}. Halve any that are thicker than {len:1in} lengthwise, then cut them on the diagonal into pieces about {len:1x2in}.",
-        "Toss the carrots with {ing:roasting oil}, {ing:carrot salt} and {ing:black pepper} and spread them over two sheet pans; one crowded pan steams them instead of browning them. Roast for 20 minutes, tossing once, until tender.",
-        "Move all the carrots onto one pan, drizzle with {ing:pure maple syrup} and toss. Roast 10 to 15 minutes more, watching closely, until the edges caramelize. Toss with a metal spatula and let them cool for 10 minutes."
+        "Toss the carrots with {ing:roasting oil}, {ing:carrot salt} and {ing:black pepper} and spread them in a single layer with room between the pieces, using more than one sheet pan if needed; crowded carrots steam instead of browning.",
+        "Roast for 20 minutes, tossing once, until tender.",
+        "Drizzle {ing:pure maple syrup} over the carrots and toss. Roast 10 to 15 minutes more, watching closely, until the edges caramelize. Toss with a metal spatula and let them cool for 10 minutes."
       ]
     },
     {

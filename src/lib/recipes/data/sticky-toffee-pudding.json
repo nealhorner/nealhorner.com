@@ -61,6 +61,7 @@
           "amount": 6,
           "unit": "oz",
           "name": "pitted dates",
+          "alt": { "amount": 170, "unit": "g" },
           "note": "chopped"
         },
         {
@@ -132,9 +133,11 @@
     {
       "title": "Toffee sauce",
       "steps": [
-        "Heat the oven to {temp:350F} and butter a soufflé dish or similar baking dish about {len:8 1/2in} across.",
+        "Heat the oven to {temp:350F}.",
+        "Butter a soufflé dish or similar baking dish about {len:8 1/2in} across.",
         "Bring {ing:heavy cream}, {ing:dark brown sugar}, {ing:golden syrup} and {ing:salt} to a boil in a medium saucepan, stirring often until the sugar melts.",
-        "Lower the heat and simmer, stirring constantly, for about 5 minutes, until thick enough to coat a spoon. Pour half into the baking dish and put the dish in the freezer; keep the rest for serving."
+        "Lower the heat and simmer, stirring constantly, for about 5 minutes, until thick enough to coat a spoon.",
+        "Pour half into the baking dish and put the dish in the freezer; keep the rest for serving."
       ]
     },
     {
@@ -142,9 +145,11 @@
       "steps": [
         "Bring {ing:pitted dates} and {ing:water} to a boil in a saucepan, take it off the heat and stir in {ing:baking soda}. Set aside and keep it warm.",
         "Whisk {ing:all-purpose flour}, {ing:baking powder} and {ing:fine sea salt} together in a small bowl.",
-        "Beat {ing:unsalted butter} and {ing:granulated sugar} until light and fluffy, then beat in {ing:egg} and {ing:vanilla extract}. It may look a little curdled; that is fine.",
+        "Beat {ing:unsalted butter} and {ing:granulated sugar} until light and fluffy.",
+        "Beat in {ing:egg} and {ing:vanilla extract}. It may look a little curdled; that is fine.",
         "Stir in half the flour mixture, then the dates and their liquid, then the rest of the flour, mixing only until combined.",
-        "Take the dish out of the freezer, scrape the batter over the set sauce and bake for about 50 minutes, until a toothpick in the center comes out with moist crumbs.",
+        "Take the dish out of the freezer, scrape the batter over the set sauce.",
+        "Bake for about 50 minutes, until a toothpick in the center comes out with moist crumbs.",
         "Let it cool slightly, then spoon into bowls and pour warm toffee sauce over each serving. Whipped cream or vanilla ice cream is optional."
       ]
     }

@@ -26,7 +26,7 @@ describe("parseNumber / parseAmount", () => {
     ["1½", 1.5],
   ])("parses %j", (input, expected) => expect(parseNumber(input)).toBeCloseTo(expected));
 
-  it.each([["two"], ["1/0"], [-1], [""]])("rejects %j", (input) => {
+  it.each([["two"], ["1/0"], [-1], [""], [0], ["0"], ["0/2"], ["0.0"]])("rejects %j", (input) => {
     expect(parseNumber(input)).toBeNull();
   });
 
@@ -128,6 +128,20 @@ describe("formatIngredient", () => {
   it("formats tokens in notes", () => {
     const squash: Ingredient = { amount: one(1), name: "squash", note: "in {len:3/4in} cubes" };
     expect(formatIngredient(squash, 1, "metric").note).toBe("in 2 cm cubes");
+  });
+
+  it("converts package sizes in notes without scaling them", () => {
+    const milk: Ingredient = {
+      amount: one(1),
+      unit: "can",
+      name: "milk",
+      note: "{qty:15 oz} can",
+    };
+    expect(formatIngredient(milk, 2, "imperial")).toMatchObject({
+      quantity: "2 cans",
+      note: "15 oz can",
+    });
+    expect(formatIngredient(milk, 2, "metric").note).toBe("430 g can");
   });
 });
 

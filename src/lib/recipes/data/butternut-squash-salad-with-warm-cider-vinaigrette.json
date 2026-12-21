@@ -81,7 +81,7 @@
           "amount": 2,
           "unit": "tbsp",
           "name": "shallot",
-          "note": "minced (about 1 large shallot), or red onion"
+          "note": "minced, or red onion"
         },
         {
           "amount": 2,
@@ -136,11 +136,13 @@
   "instructions": [
     {
       "steps": [
-        "Heat the oven to {temp:400F}. On a baking sheet, toss {ing:butternut squash} with {ing:maple syrup}, {ing:squash oil}, {ing:squash salt} and {ing:squash pepper}.",
+        "Heat the oven to {temp:400F}.",
+        "On a baking sheet, toss {ing:butternut squash} with {ing:maple syrup}, {ing:squash oil}, {ing:squash salt} and {ing:squash pepper}.",
         "Roast for 20 to 25 minutes, turning once halfway, until tender. Scatter {ing:dried cranberries} over the squash for the last 5 minutes.",
-        "Meanwhile, simmer {ing:apple juice or apple cider}, {ing:apple cider vinegar} and {ing:shallot} in a small saucepan over medium-high heat for 6 to 8 minutes, until reduced to about {qty:1/4 cup}. Take it off the heat.",
-        "Whisk in {ing:Dijon mustard}, {ing:dressing oil}, {ing:dressing salt} and {ing:dressing pepper} until the dressing comes together.",
-        "In a large bowl, toss {ing:arugula} with just enough warm vinaigrette to coat. Add the squash and cranberries, top with {ing:walnut halves} and {ing:Parmesan cheese}, and season to taste."
+        "Meanwhile, simmer {ing:apple juice or apple cider}, {ing:apple cider vinegar} and {ing:shallot} in a small saucepan over medium-high heat for 6 to 8 minutes, until reduced to about {qty:1/4 cup}.",
+        "Take the pan off the heat and whisk in {ing:Dijon mustard}, {ing:dressing oil}, {ing:dressing salt} and {ing:dressing pepper} until the dressing comes together.",
+        "In a large bowl, toss {ing:arugula} with just enough warm vinaigrette to coat.",
+        "Add the squash and cranberries, top with {ing:walnut halves} and {ing:Parmesan cheese}, and season to taste."
       ]
     }
   ],

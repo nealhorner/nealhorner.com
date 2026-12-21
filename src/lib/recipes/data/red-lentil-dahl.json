@@ -135,18 +135,22 @@
         {
           "amount": [4, 6],
           "unit": "tbsp",
-          "name": "plain non-dairy yogurt"
+          "name": "plain non-dairy yogurt",
+          "optional": true
         },
         {
           "name": "fresh cilantro or parsley",
-          "note": "chopped"
+          "note": "chopped",
+          "optional": true
         },
         {
-          "name": "sesame seeds"
+          "name": "sesame seeds",
+          "optional": true
         },
         {
           "name": "cooked rice",
-          "note": "or naan"
+          "note": "or naan",
+          "optional": true
         }
       ]
     }
@@ -154,12 +158,15 @@
   "instructions": [
     {
       "steps": [
-        "Heat {ing:coconut oil} in a large saucepan or deep skillet over medium heat. Add {ing:onion} and cook for 2 to 3 minutes, until translucent.",
-        "Add {ing:garlic} and {ing:fresh ginger} and cook for about a minute, until fragrant. Stir in {ing:ground turmeric}, {ing:ground coriander}, {ing:ground cumin}, {ing:paprika} and {ing:garam masala} and toast for a few seconds.",
+        "Heat {ing:coconut oil} in a large saucepan or deep skillet over medium heat.",
+        "Add {ing:onion} and cook for 2 to 3 minutes, until translucent.",
+        "Add {ing:garlic} and {ing:fresh ginger} and cook for about a minute, until fragrant.",
+        "Stir in {ing:ground turmeric}, {ing:ground coriander}, {ing:ground cumin}, {ing:paprika} and {ing:garam masala} and toast for a few seconds.",
         "Rinse {ing:dried red lentils} in a fine sieve under cold water. Add them to the pan with {ing:vegetable broth}, stir and bring to a simmer.",
         "Cover and cook for 8 to 10 minutes, until the lentils have soaked up most of the liquid.",
         "Stir in {ing:coconut milk} and {ing:strained or chopped tomatoes}, if using, and simmer for 5 to 10 minutes more, until the lentils are soft. Loosen with a splash of broth or coconut milk if it gets too thick.",
-        "Season with {ing:salt and pepper}, {ing:coconut sugar} and {ing:lime or lemon juice}. Serve over {ing:cooked rice}, topped with {ing:plain non-dairy yogurt}, {ing:fresh cilantro or parsley} and {ing:sesame seeds}."
+        "Season with {ing:salt and pepper}, {ing:coconut sugar} and {ing:lime or lemon juice}.",
+        "Serve over {ing:cooked rice}, topped with {ing:plain non-dairy yogurt}, {ing:fresh cilantro or parsley} and {ing:sesame seeds}."
       ]
     }
   ],
@@ -168,7 +175,7 @@
   ],
   "source": {
     "url": "https://biancazapatka.com/en/red-lentil-dahl/",
-    "title": "Red Lentil Dahl",
+    "title": "Red Lentil Dahl (Easy Indian Recipe)",
     "author": "Bianca Zapatka",
     "publication": "biancazapatka.com"
   }

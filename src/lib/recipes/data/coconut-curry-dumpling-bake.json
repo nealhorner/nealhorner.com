@@ -33,7 +33,7 @@
           "amount": 0.5,
           "unit": "bottle",
           "name": "red Thai curry sauce",
-          "note": "half of a bottle ({qty:11 oz} size)"
+          "note": "{qty:11 oz} bottle"
         },
         {
           "amount": 3,

@@ -77,7 +77,8 @@
         "Stir {ing:fish sauce}, {ing:lime juice}, {ing:palm sugar} and {ing:garlic} together until the sugar dissolves.",
         "Halve {ing:English cucumber} lengthwise and slice thinly.",
         "Toss the cucumbers and {ing:large shallot} with the dressing, {ing:Thai red chili} and {ing:fresh cilantro}.",
-        "Scatter {ing:roasted peanuts} over the top. Serve right away, or chill for a few hours first."
+        "Scatter {ing:roasted peanuts} over the top.",
+        "Serve right away, or chill for a few hours first."
       ]
     }
   ],
@@ -88,6 +89,7 @@
   "source": {
     "url": "https://glebekitchen.com/thai-cucumber-salad/",
     "title": "Thai Cucumber Salad",
+    "author": "Romain",
     "publication": "Glebe Kitchen"
   }
 }

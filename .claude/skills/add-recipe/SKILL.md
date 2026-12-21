@@ -70,7 +70,10 @@ card in `/recipes`, the search entry and the sitemap entry. The shape is `Recipe
   - `alt`: when the source gives both systems ("1¼ cups (150 g)"), put the other one here as
     `{ "amount": 150, "unit": "g" }`. It is shown instead of a conversion, which matters for baking.
   - `note`: preparation ("thinly sliced"), substitutions ("or water"), package sizes
-    ("{qty:13.5 oz} can").
+    ("{qty:13.5 oz} can"). Notes convert units but never scale, because they describe one item:
+    at 2× the count beside them doubles, not the can size. So a note must never hold an amount
+    that should scale or a count that only matches one quantity ("about 2 large", "half of a
+    bottle"); make a separate ingredient for an amount ("2 tbsp adobo sauce") and leave counts out.
   - `optional: true` for optional items.
   - `id`: only when two ingredients share a name (olive oil for roasting and for the dressing).
     Give each a short id ("roasting oil", "dressing oil") and refer to them by it.
@@ -90,7 +93,9 @@ card in `/recipes`, the search entry and the sitemap entry. The shape is `Recipe
   Avoid step wording that only works at one quantity ("roll into 12 meatballs", "beat in the eggs
   one at a time"); describe a size instead ("balls about {len:1 1/2in} across").
 
-  Tokens also work in ingredient notes and `notes`. Don't put "an" right before a token: the converted
+  Ingredient notes take `{qty:…}` (converted, not scaled), `{temp:…}` and `{len:…}`, but not
+  `{ing:…}`. Recipe `notes` take every token, and their `{qty:…}` amounts do scale. Don't put
+  "an" right before a token: the converted
   value may not start with a vowel sound ("an 8½ in" becomes "an 22 cm"); write "a dish about
   {len:8 1/2in} across" instead.
 
