@@ -23,7 +23,7 @@
       </p>
       <img
         src="/images/404.gif"
-        alt="A comedic GIF showing award eye contact because the page that could not be found"
+        alt="A comedic GIF showing awkward eye contact"
         width="400"
         height="400"
         class="mx-auto"
