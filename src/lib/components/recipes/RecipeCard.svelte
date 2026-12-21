@@ -6,9 +6,7 @@
   let { recipe }: { recipe: Recipe } = $props();
 
   const type = $derived(RECIPE_TYPES.find((t) => t.id === recipe.type)?.label.replace(/s$/, ""));
-  const details = $derived(
-    [recipe.cuisine, recipe.time?.total && formatMinutes(recipe.time.total)].filter(Boolean)
-  );
+  const total = $derived(recipe.time?.total ? formatMinutes(recipe.time.total) : undefined);
 </script>
 
 <a
@@ -24,7 +22,7 @@
     {recipe.title}
   </h2>
   <p class="flex-1 leading-7 text-stone-600 dark:text-stone-400">{recipe.description}</p>
-  {#if details.length}
-    <p class="text-sm text-stone-500 dark:text-stone-400">{details.join(" · ")}</p>
+  {#if total}
+    <p class="text-sm text-stone-500 dark:text-stone-400">{total}</p>
   {/if}
 </a>
