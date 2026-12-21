@@ -1,27 +1,31 @@
+import { baseUrl, posts } from "#lib/site.ts";
+
 export const prerender = true;
 
-const baseUrl = "https://nealhorner.com";
-const paths = ["/posts", "/posts/Country_Identification", "/posts/Geography_Quiz"];
-
 export function GET() {
+  const entries = [
+    { loc: `${baseUrl}/`, changefreq: "monthly", priority: 1 },
+    { loc: `${baseUrl}/posts`, changefreq: "monthly", priority: 0.6 },
+    ...posts.map((post) => ({
+      loc: `${baseUrl}${post.href}`,
+      lastmod: post.date,
+      changefreq: "yearly",
+      priority: 0.5,
+    })),
+  ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}</loc>
-    <lastmod>${new Date().toISOString()}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-${paths
+${entries
   .map(
-    (path) => `  <url>
-    <loc>${baseUrl}${path}</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    (e) => `  <url>
+    <loc>${e.loc}</loc>${"lastmod" in e ? `\n    <lastmod>${e.lastmod}</lastmod>` : ""}
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
   </url>`
   )
   .join("\n")}
-</urlset>`;
+</urlset>
+`;
 
   return new Response(body, { headers: { "Content-Type": "application/xml" } });
 }

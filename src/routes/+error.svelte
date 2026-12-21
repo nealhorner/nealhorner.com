@@ -2,6 +2,11 @@
   import { page } from "$app/state";
 </script>
 
+<svelte:head>
+  <title>{page.status === 404 ? "Page not found" : "Error"} · nealhorner.com</title>
+  <meta name="robots" content="noindex" />
+</svelte:head>
+
 <main class="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center px-6">
   <div class="space-y-2">
     <p
@@ -16,7 +21,13 @@
       <p class="text-base text-neutral-600 dark:text-neutral-400">
         The page you're looking for doesn't exist or has been moved.
       </p>
-      <img src="/images/404.gif" alt="404" width="400" height="400" class="mx-auto" />
+      <img
+        src="/images/404.gif"
+        alt="A comedic GIF showing awkward eye contact"
+        width="400"
+        height="400"
+        class="mx-auto"
+      />
     {/if}
   </div>
   <a
