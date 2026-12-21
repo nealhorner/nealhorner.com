@@ -1,8 +1,0 @@
-# Site settings
-title: Neal Horner's Blog
-baseurl: ""
-permalink: /posts/:title
-
-# Build settings
-markdown: redcarpet
-encoding: utf-8
