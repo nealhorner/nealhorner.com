@@ -16,7 +16,8 @@
 
   const lineWidth = 640;
   const lineHeight = 280;
-  const lm = { top: 24, right: 20, bottom: 28, left: 44 };
+  // The left margin fits the widest hover readout, "100.0%".
+  const lm = { top: 24, right: 20, bottom: 28, left: 50 };
   const lineInnerW = lineWidth - lm.left - lm.right;
   const lineInnerH = lineHeight - lm.top - lm.bottom;
 
@@ -53,6 +54,31 @@
   const yTicks = [0, 20, 40, 60, 80, 100];
   const lxTicks = $derived(lx.ticks(Math.min(years.length + 2, 8)));
 
+  // The points hover can land on: each measured release year, then each whole year along the
+  // projected line up to full coverage. One point per year across both lines keeps the hover
+  // stepping at the same pace as it crosses from one to the other.
+  type HoverPoint = { year: number; pct: number; projected: boolean };
+
+  const hoverPoints: HoverPoint[] = $derived.by(() => {
+    const points: HoverPoint[] = stats.years.map((d) => ({
+      year: d.year,
+      pct: d.direct_pct,
+      projected: false,
+    }));
+    if (forecastYear && lastReal && forecastYear > lastReal.year) {
+      // The projected line is straight, from the last measured year to 100% at forecastYear.
+      const perYear = (100 - lastReal.direct_pct) / (forecastYear - lastReal.year);
+      for (let year = lastReal.year + 1; year <= forecastYear; year++) {
+        points.push({
+          year,
+          pct: lastReal.direct_pct + perYear * (year - lastReal.year),
+          projected: true,
+        });
+      }
+    }
+    return points;
+  });
+
   let hoverIdx: number | null = $state(null);
 
   function onLineMove(e: PointerEvent) {
@@ -63,7 +89,7 @@
     const yearAtPointer = lx.invert(px);
     let idx = 0;
     let best = Infinity;
-    stats.years.forEach((d, i) => {
+    hoverPoints.forEach((d, i) => {
       const diff = Math.abs(d.year - yearAtPointer);
       if (diff < best) {
         best = diff;
@@ -73,12 +99,12 @@
     hoverIdx = idx;
   }
 
-  const hovered = $derived(hoverIdx !== null ? stats.years[hoverIdx] : null);
+  const hovered = $derived(hoverIdx !== null ? (hoverPoints[hoverIdx] ?? null) : null);
   const hoveredCx = $derived(hovered ? lx(hovered.year) : 0);
-  const hoveredCy = $derived(hovered ? ly(hovered.direct_pct) : 0);
+  const hoveredCy = $derived(hovered ? ly(hovered.pct) : 0);
 
   // Size of the year and percent readouts shown on the axes while hovering.
-  const axisPillW = 38;
+  const axisPillW = 44;
   const axisPillH = 17;
 
   // --- Year-over-year newly mapped area (bar) ---------------------------
@@ -115,7 +141,7 @@
   // a fixed-height box, leaving stale text on screen. While hidden, they hold placeholder
   // content.
   const barTip = $derived(hoveredBar ?? deltaYears[0] ?? null);
-  const lineTip = $derived(hovered ?? stats.years[0] ?? null);
+  const lineTip = $derived(hovered ?? hoverPoints[0] ?? null);
 </script>
 
 <ChartCard title="Newly Mapped Area per Year">
@@ -235,17 +261,25 @@
       {/if}
 
       {#if hovered}
-        <line x1={hoveredCx} x2={hoveredCx} y1={0} y2={lineInnerH} class="crosshair" />
+        <line x1={hoveredCx} x2={hoveredCx} y1={hoveredCy} y2={lineInnerH} class="crosshair" />
         <line x1={0} x2={hoveredCx} y1={hoveredCy} y2={hoveredCy} class="crosshair" />
         <circle cx={hoveredCx} cy={hoveredCy} r="4" class="hover-dot" />
 
-        <!-- Axis readouts at the hovered point. They sit over the tick labels they overlap. -->
-        <g class="axis-readout" transform="translate({-axisPillW / 2 - 4},{hoveredCy})">
+        <!-- Axis readouts at the hovered point. They sit over the tick labels they overlap, and
+             are lighter on the projected line, so a projection doesn't read as a measurement. -->
+        <g
+          class="axis-readout"
+          class:projected={hovered.projected}
+          transform="translate({-axisPillW / 2 - 4},{hoveredCy})"
+        >
           <rect x={-axisPillW / 2} y={-axisPillH / 2} width={axisPillW} height={axisPillH} rx="3" />
-          <text text-anchor="middle" dominant-baseline="central">{pctFmt(hovered.direct_pct)}%</text
-          >
+          <text text-anchor="middle" dominant-baseline="central">{pctFmt(hovered.pct)}%</text>
         </g>
-        <g class="axis-readout" transform="translate({hoveredCx},{lineInnerH + 14})">
+        <g
+          class="axis-readout"
+          class:projected={hovered.projected}
+          transform="translate({hoveredCx},{lineInnerH + 14})"
+        >
           <rect x={-axisPillW / 2} y={-axisPillH / 2} width={axisPillW} height={axisPillH} rx="3" />
           <text text-anchor="middle" dominant-baseline="central">{hovered.year}</text>
         </g>
@@ -255,7 +289,11 @@
 
   <div class="tooltip" class:tooltip-hidden={!hovered} aria-hidden={!hovered}>
     {#if lineTip}
-      <strong>{pctFmt(lineTip.direct_pct)}%</strong> directly mapped in {lineTip.year}
+      {#if lineTip.projected}
+        <strong>~{pctFmt(lineTip.pct)}%</strong> projected for {lineTip.year}
+      {:else}
+        <strong>{pctFmt(lineTip.pct)}%</strong> directly mapped in {lineTip.year}
+      {/if}
     {/if}
   </div>
 
@@ -328,6 +366,9 @@
   }
   .axis-readout rect {
     fill: var(--text-primary);
+  }
+  .axis-readout.projected rect {
+    fill: var(--text-secondary);
   }
   .axis-readout text {
     fill: var(--surface-1);
