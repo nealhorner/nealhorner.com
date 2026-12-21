@@ -1,0 +1,119 @@
+{
+  "slug": "potato-fennel-gratin",
+  "title": "Potato-Fennel Gratin",
+  "description": "Thinly sliced potatoes baked with sweet sautéed fennel and onion in cream and Gruyère until tender, browned and bubbling.",
+  "type": "side",
+  "cuisine": "French",
+  "keywords": [
+    "gratin",
+    "potatoes",
+    "fennel",
+    "Gruyère",
+    "cheese",
+    "cream",
+    "vegetarian",
+    "holiday",
+    "Ina Garten"
+  ],
+  "servings": 10,
+  "time": {
+    "prep": 25,
+    "cook": 85
+  },
+  "ingredients": [
+    {
+      "title": "Gratin",
+      "items": [
+        {
+          "amount": 2,
+          "name": "fennel bulb",
+          "note": "stalks removed"
+        },
+        {
+          "amount": 1,
+          "name": "yellow onion",
+          "note": "halved and thinly sliced crosswise"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "olive oil"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "unsalted butter",
+          "note": "plus more for the dish"
+        },
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "russet potatoes",
+          "note": "peeled (about 4 large)"
+        },
+        {
+          "id": "cream",
+          "amount": 2,
+          "unit": "cup",
+          "name": "heavy cream"
+        },
+        {
+          "id": "gruyere",
+          "amount": 2,
+          "unit": "cup",
+          "name": "Gruyère cheese",
+          "note": "grated"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "note": "freshly ground"
+        }
+      ]
+    },
+    {
+      "title": "Topping",
+      "items": [
+        {
+          "id": "topping cream",
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "heavy cream"
+        },
+        {
+          "id": "topping gruyere",
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "Gruyère cheese",
+          "note": "grated"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Heat the oven to {temp:350F} and butter a {len:10x15x2in} (10-cup) baking dish.",
+        "Halve {ing:fennel bulb} lengthwise and slice thinly crosswise, for about {qty:4 cup}.",
+        "In a {len:10in} sauté pan over medium-low heat, cook the fennel and {ing:yellow onion} in {ing:olive oil} and {ing:unsalted butter} for about 10 minutes, until tender.",
+        "Slice {ing:russet potatoes} thinly, by hand or on a mandoline.",
+        "In a large bowl, mix the potatoes with {ing:cream}, {ing:gruyere}, {ing:kosher salt} and {ing:black pepper}, then stir in the fennel and onion.",
+        "Pour the mixture into the baking dish and press it down lightly so the top is flat.",
+        "Stir {ing:topping cream} and {ing:topping gruyere} together and spread it over the potatoes.",
+        "Bake for 1 to 1¼ hours, until the potatoes are very tender and the top is browned and bubbling. Let it rest for 10 minutes before serving."
+      ]
+    }
+  ],
+  "source": {
+    "url": "https://barefootcontessa.com/recipes/potato-fennel-gratin-updated",
+    "title": "Potato-Fennel Gratin",
+    "author": "Ina Garten",
+    "publication": "Barefoot Contessa"
+  }
+}

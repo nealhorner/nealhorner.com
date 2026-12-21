@@ -1,0 +1,93 @@
+{
+  "slug": "thai-cucumber-salad",
+  "title": "Thai Cucumber Salad",
+  "description": "Crisp, thinly sliced cucumbers and shallots in a salty-sweet fish sauce and lime dressing, with fresh chilies, cilantro and peanuts.",
+  "type": "side",
+  "cuisine": "Thai",
+  "keywords": ["cucumber", "salad", "fish sauce", "lime", "chilies", "peanuts", "no-cook", "quick"],
+  "servings": 6,
+  "time": {
+    "prep": 15,
+    "total": 20
+  },
+  "ingredients": [
+    {
+      "title": "Dressing",
+      "items": [
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "fish sauce"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "lime juice"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "palm sugar",
+          "note": "or jaggery or white sugar"
+        },
+        {
+          "amount": 1,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "crushed"
+        }
+      ]
+    },
+    {
+      "title": "Salad",
+      "items": [
+        {
+          "amount": 2,
+          "name": "English cucumber"
+        },
+        {
+          "amount": 2,
+          "name": "large shallot",
+          "note": "thinly sliced"
+        },
+        {
+          "amount": 2,
+          "name": "Thai red chili",
+          "note": "thinly sliced",
+          "plural": "Thai red chilies"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "fresh cilantro",
+          "note": "chopped"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "roasted peanuts",
+          "note": "chopped"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Stir {ing:fish sauce}, {ing:lime juice}, {ing:palm sugar} and {ing:garlic} together until the sugar dissolves.",
+        "Halve {ing:English cucumber} lengthwise and slice thinly.",
+        "Toss the cucumbers and {ing:large shallot} with the dressing, {ing:Thai red chili} and {ing:fresh cilantro}.",
+        "Scatter {ing:roasted peanuts} over the top. Serve right away, or chill for a few hours first."
+      ]
+    }
+  ],
+  "notes": [
+    "Thai chilies are very hot. Use red finger chilies for a milder salad.",
+    "The dressing looks like too little, but it is plenty once the cucumbers are tossed."
+  ],
+  "source": {
+    "url": "https://glebekitchen.com/thai-cucumber-salad/",
+    "title": "Thai Cucumber Salad",
+    "publication": "Glebe Kitchen"
+  }
+}

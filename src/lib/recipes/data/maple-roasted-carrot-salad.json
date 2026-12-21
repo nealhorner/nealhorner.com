@@ -1,0 +1,146 @@
+{
+  "slug": "maple-roasted-carrot-salad",
+  "title": "Maple-Roasted Carrot Salad",
+  "description": "Caramelized maple-roasted carrots tossed with arugula, orange-plumped cranberries, goat cheese and Marcona almonds in a sherry vinaigrette.",
+  "type": "side",
+  "keywords": [
+    "carrots",
+    "maple syrup",
+    "salad",
+    "arugula",
+    "goat cheese",
+    "cranberries",
+    "almonds",
+    "vegetarian",
+    "gluten-free",
+    "Ina Garten"
+  ],
+  "servings": 6,
+  "time": {
+    "prep": 30,
+    "total": 65
+  },
+  "ingredients": [
+    {
+      "title": "Carrots",
+      "items": [
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "carrots",
+          "note": "preferably with tops, scrubbed"
+        },
+        {
+          "id": "roasting oil",
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "olive oil"
+        },
+        {
+          "id": "carrot salt",
+          "amount": 1,
+          "unit": "tsp",
+          "name": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "note": "freshly ground"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "pure maple syrup"
+        }
+      ]
+    },
+    {
+      "title": "Salad",
+      "items": [
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "name": "dried cranberries"
+        },
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "name": "orange juice",
+          "note": "freshly squeezed (about 2 oranges)"
+        },
+        {
+          "amount": 6,
+          "unit": "oz",
+          "name": "baby arugula"
+        },
+        {
+          "amount": 6,
+          "unit": "oz",
+          "name": "goat cheese",
+          "note": "diced"
+        },
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "name": "Marcona almonds",
+          "note": "roasted and salted"
+        }
+      ]
+    },
+    {
+      "title": "Dressing",
+      "items": [
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "sherry vinegar"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "finely grated"
+        },
+        {
+          "id": "dressing salt",
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "kosher salt"
+        },
+        {
+          "id": "dressing oil",
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "olive oil"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "title": "Roast the carrots",
+      "steps": [
+        "Heat the oven to {temp:425F}.",
+        "Trim {ing:carrots}. Halve any that are thicker than {len:1in} lengthwise, then cut them on the diagonal into pieces about {len:1x2in}.",
+        "Toss the carrots with {ing:roasting oil}, {ing:carrot salt} and {ing:black pepper} and spread them over two sheet pans; one crowded pan steams them instead of browning them. Roast for 20 minutes, tossing once, until tender.",
+        "Move all the carrots onto one pan, drizzle with {ing:pure maple syrup} and toss. Roast 10 to 15 minutes more, watching closely, until the edges caramelize. Toss with a metal spatula and let them cool for 10 minutes."
+      ]
+    },
+    {
+      "title": "Make the salad",
+      "steps": [
+        "Meanwhile, bring {ing:dried cranberries} and {ing:orange juice} to a simmer in a small saucepan, then take it off the heat and let the cranberries plump for 10 minutes.",
+        "For the dressing, whisk {ing:sherry vinegar}, {ing:garlic} and {ing:dressing salt} together, then whisk in {ing:dressing oil}.",
+        "In a large bowl, combine {ing:baby arugula}, the carrots, the cranberries with their juice, {ing:goat cheese}, {ing:Marcona almonds} and the dressing. Toss gently, sprinkle with salt and serve at room temperature."
+      ]
+    }
+  ],
+  "notes": ["Serves 6 as a side dish or 4 as a lunch salad."],
+  "source": {
+    "url": "https://www.foodnetwork.com/recipes/ina-garten/maple-roasted-carrot-salad-3523135",
+    "title": "Maple-Roasted Carrot Salad",
+    "author": "Ina Garten",
+    "publication": "Food Network"
+  }
+}

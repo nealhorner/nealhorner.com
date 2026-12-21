@@ -1,0 +1,139 @@
+{
+  "slug": "chicken-stir-fry",
+  "title": "Chicken Stir-Fry",
+  "description": "Tender sliced chicken and crisp vegetables in a sweet, gingery soy glaze, served over steamed rice. A weeknight staple.",
+  "type": "main",
+  "cuisine": "Asian",
+  "keywords": [
+    "stir-fry",
+    "chicken breast",
+    "broccoli",
+    "soy sauce",
+    "ginger",
+    "rice",
+    "weeknight",
+    "wok"
+  ],
+  "servings": 6,
+  "time": {
+    "prep": 20,
+    "cook": 20,
+    "total": 40
+  },
+  "ingredients": [
+    {
+      "title": "Rice",
+      "items": [
+        {
+          "amount": 4,
+          "unit": "cup",
+          "name": "water"
+        },
+        {
+          "amount": 2,
+          "unit": "cup",
+          "name": "white rice"
+        }
+      ]
+    },
+    {
+      "title": "Sauce",
+      "items": [
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "name": "soy sauce"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "brown sugar"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "cornstarch"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "fresh ginger",
+          "note": "minced"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "garlic",
+          "note": "minced"
+        },
+        {
+          "amount": 0.25,
+          "unit": "tsp",
+          "name": "red pepper flakes"
+        }
+      ]
+    },
+    {
+      "title": "Stir-fry",
+      "items": [
+        {
+          "amount": 3,
+          "name": "boneless, skinless chicken breast half",
+          "note": "thinly sliced",
+          "plural": "boneless, skinless chicken breast halves"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "sesame oil"
+        },
+        {
+          "amount": 1,
+          "unit": "head",
+          "name": "broccoli",
+          "note": "cut into florets"
+        },
+        {
+          "amount": 1,
+          "name": "onion",
+          "note": "cut into large chunks"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "carrots",
+          "note": "sliced"
+        },
+        {
+          "amount": 1,
+          "unit": "can",
+          "name": "sliced water chestnuts",
+          "note": "{qty:8 oz} can, drained"
+        },
+        {
+          "amount": 1,
+          "name": "green bell pepper",
+          "note": "cut into matchsticks"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Bring {ing:water} and {ing:white rice} to a boil in a saucepan over high heat. Lower the heat to medium-low, cover and simmer for 20 to 25 minutes, until the rice is tender and the water is absorbed.",
+        "While the rice cooks, stir {ing:soy sauce}, {ing:brown sugar} and {ing:cornstarch} together in a medium bowl until smooth. Mix in {ing:fresh ginger}, {ing:garlic} and {ing:red pepper flakes}, then add {ing:boneless, skinless chicken breast half} and stir to coat. Cover and marinate in the fridge for at least 15 minutes.",
+        "Heat {qty:1 tbsp} sesame oil in a wok or large skillet over medium-high heat. Stir-fry {ing:broccoli}, {ing:onion}, {ing:carrots}, {ing:sliced water chestnuts} and {ing:green bell pepper} for about 5 minutes, until just tender, then tip them into a dish.",
+        "Heat the remaining {qty:1 tbsp} sesame oil in the same pan. Lift the chicken out of the marinade (keep the marinade) and cook until lightly browned, about 2 minutes per side.",
+        "Return the vegetables to the pan with the reserved marinade. Bring to a boil and stir-fry for 5 to 7 minutes, until the chicken is cooked through and the sauce has thickened.",
+        "Serve over the rice."
+      ]
+    }
+  ],
+  "source": {
+    "url": "https://www.allrecipes.com/recipe/223382/chicken-stir-fry/",
+    "title": "Chicken Stir Fry",
+    "author": "Katie Sechrist",
+    "publication": "Allrecipes"
+  }
+}

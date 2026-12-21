@@ -1,0 +1,113 @@
+{
+  "slug": "thai-spicy-stir-fried-eggplant",
+  "title": "Thai Spicy Stir-Fried Eggplant",
+  "description": "Pad prik pao ma kua: tender eggplant stir-fried with garlic, chili and smoky roasted chili paste, finished with Thai basil. Ready in under 10 minutes.",
+  "type": "main",
+  "cuisine": "Thai",
+  "keywords": [
+    "eggplant",
+    "pad prik pao",
+    "nam prik pao",
+    "Thai basil",
+    "stir-fry",
+    "vegetarian",
+    "quick",
+    "one dish"
+  ],
+  "servings": 1,
+  "time": {
+    "prep": 2,
+    "cook": 5,
+    "total": 7
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "amount": 2,
+          "unit": "cup",
+          "name": "long green eggplant",
+          "note": "cut into bite-sized pieces"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "salt",
+          "note": "for the soaking water"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "Thai sweet basil leaves (horapha)"
+        },
+        {
+          "amount": 0.25,
+          "name": "small brown or yellow onion",
+          "note": "cut into pieces"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "large"
+        },
+        {
+          "amount": 1,
+          "name": "Thai hot chili",
+          "plural": "Thai hot chilies"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "vegetable oil"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "light soy sauce"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "oyster sauce"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "sugar"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "Thai roasted chili paste (nam prik pao)"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "water",
+          "note": "added in two parts"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Stir {ing:salt} into a small bowl of water and soak {ing:long green eggplant} in it while you prepare everything else; it keeps the eggplant from browning.",
+        "Pick {ing:Thai sweet basil leaves (horapha)}. Pound or grind {ing:Thai hot chili} and {ing:garlic} together until well broken up.",
+        "Heat {ing:vegetable oil} in a wok or frying pan over medium heat and gently fry the garlic and chili for about 30 seconds, until softened but not browned.",
+        "Drain the eggplant and stir it into the pan until coated in oil. Add {qty:1/4 cup} water and simmer for about 5 minutes, until the eggplant is soft and most of the water has evaporated.",
+        "Add {ing:small brown or yellow onion}, {ing:light soy sauce}, {ing:oyster sauce} and {ing:sugar}, and stir-fry until the sauce turns sticky.",
+        "Stir in {ing:Thai roasted chili paste (nam prik pao)} and keep frying until the pan is nearly dry, then add the remaining {qty:1/4 cup} water and scrape up the sticky bits until the sauce is smooth and glossy.",
+        "Turn off the heat, let it cool for a moment, then fold in the basil until just wilted. Serve right away with steamed rice."
+      ]
+    }
+  ],
+  "notes": ["As a side dish alongside other plates, this serves 2 or 3."],
+  "source": {
+    "url": "https://www.thaicookbook.tv/thai-recipes/one-dish-meals/spicy-stir-fried-eggplant/index.php",
+    "title": "Spicy Stir-fried Eggplant (Pad Prik Pao Ma Ku)",
+    "author": "W. Tipsuwan",
+    "publication": "ThaiCookbook.tv"
+  }
+}
