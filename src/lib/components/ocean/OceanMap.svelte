@@ -1,0 +1,188 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+  import {
+    MapLibreMap,
+    NavigationControl,
+    AttributionControl,
+    addProtocol,
+    removeProtocol,
+    setWorkerUrl,
+  } from "maplibre-gl";
+  import "maplibre-gl/dist/maplibre-gl.css";
+  // Vite doesn't resolve MapLibre's worker script URL in a bundled build; the `?url`
+  // import gives the real built path to point MapLibre at.
+  import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+  import { Protocol } from "pmtiles";
+  import {
+    COVERAGE_PMTILES_URL,
+    DEPTH_PMTILES_URL,
+    MAX_YEAR,
+    MIN_YEAR,
+    YEAR_COLOR_STOPS,
+  } from "#lib/ocean/config.ts";
+
+  type Layer = "coverage" | "depth";
+  const LAYER_IDS: Record<Layer, string> = {
+    coverage: "coverage-year-layer",
+    depth: "depth-layer",
+  };
+
+  const legendGradient = `linear-gradient(to right, ${YEAR_COLOR_STOPS.map(([, c]) => c).join(", ")})`;
+
+  let container: HTMLDivElement;
+  let map: InstanceType<typeof MapLibreMap> | undefined;
+
+  // Only one data layer is shown at a time.
+  let activeLayer: Layer = $state("coverage");
+
+  function applyLayerVisibility() {
+    if (!map?.isStyleLoaded()) return;
+    for (const [layer, id] of Object.entries(LAYER_IDS)) {
+      map.setLayoutProperty(id, "visibility", layer === activeLayer ? "visible" : "none");
+    }
+  }
+
+  function selectLayer(layer: Layer) {
+    activeLayer = layer;
+    applyLayerVisibility();
+  }
+
+  onMount(() => {
+    setWorkerUrl(maplibreWorkerUrl);
+    const protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
+
+    const m = new MapLibreMap({
+      container,
+      style: "https://tiles.openfreemap.org/styles/positron",
+      center: [0, 20],
+      zoom: 1.5,
+      // Data tiles go to zoom 9 (~300 m/px, finer than GEBCO's ~460 m cells). One level
+      // past that makes individual cells easy to see; further only enlarges them.
+      maxZoom: 10,
+      attributionControl: false,
+    });
+    map = m;
+
+    m.addControl(new AttributionControl({ compact: true }));
+    m.addControl(new NavigationControl(), "top-right");
+
+    m.on("load", () => {
+      // Insert the data layers below the basemap's labels so place names stay legible.
+      const firstSymbolId = m.getStyle()?.layers?.find((l) => l.type === "symbol")?.id;
+
+      // Both layers are rasters. The coverage tiles are pre-coloured by the pipeline with
+      // YEAR_COLOR_STOPS, and their alpha is the share of each pixel measured, so sparse
+      // ship-track coverage stays faint when zoomed out.
+      const sources: [Layer, string, string][] = [
+        ["depth", "depth", DEPTH_PMTILES_URL],
+        ["coverage", "coverage-year", COVERAGE_PMTILES_URL],
+      ];
+      for (const [layer, source, url] of sources) {
+        m.addSource(source, { type: "raster", url: `pmtiles://${url}`, tileSize: 256 });
+        m.addLayer(
+          {
+            id: LAYER_IDS[layer],
+            type: "raster",
+            source,
+            // Nearest keeps each GEBCO cell a crisp square when enlarged, rather than
+            // smoothing neighbouring cells into a blur.
+            paint: { "raster-opacity": 0.9, "raster-resampling": "nearest" },
+          },
+          firstSymbolId
+        );
+      }
+
+      applyLayerVisibility();
+    });
+
+    return () => {
+      m.remove();
+      map = undefined;
+      removeProtocol("pmtiles");
+    };
+  });
+</script>
+
+<div class="map-shell">
+  <div bind:this={container} class="map" role="region" aria-label="Map of seafloor coverage"></div>
+
+  <div class="layer-toggle" role="group" aria-label="Map layer">
+    <button
+      type="button"
+      aria-pressed={activeLayer === "coverage"}
+      onclick={() => selectLayer("coverage")}
+    >
+      Coverage year
+    </button>
+    <button
+      type="button"
+      aria-pressed={activeLayer === "depth"}
+      onclick={() => selectLayer("depth")}
+    >
+      Depth
+    </button>
+  </div>
+
+  {#if activeLayer === "coverage"}
+    <div class="legend">
+      <span>{MIN_YEAR}</span>
+      <div class="legend-ramp" style:background={legendGradient}></div>
+      <span>{MAX_YEAR}</span>
+    </div>
+  {/if}
+</div>
+
+<style>
+  .map-shell {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .map {
+    width: 100%;
+    height: 100%;
+  }
+  .layer-toggle {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+  }
+  .layer-toggle button {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .layer-toggle button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .legend {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.7rem;
+    border-radius: 4px;
+  }
+  .legend-ramp {
+    width: 80px;
+    height: 8px;
+    border-radius: 2px;
+  }
+</style>

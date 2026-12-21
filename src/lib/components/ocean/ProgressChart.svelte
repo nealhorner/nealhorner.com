@@ -1,0 +1,294 @@
+<script lang="ts">
+  import { scaleLinear, scaleBand } from "d3-scale";
+  import { line as d3line, curveMonotoneX } from "d3-shape";
+  import { format } from "d3-format";
+  import ChartCard from "./ChartCard.svelte";
+  import type { Stats } from "#lib/ocean/data.ts";
+
+  let { stats }: { stats: Stats } = $props();
+
+  const compactKm2 = format(".2~s");
+  const pctFmt = format(".1f");
+
+  // --- Cumulative % mapped (line) ---------------------------------------
+
+  const lineWidth = 640;
+  const lineHeight = 280;
+  const lm = { top: 24, right: 20, bottom: 28, left: 44 };
+  const lineInnerW = lineWidth - lm.left - lm.right;
+  const lineInnerH = lineHeight - lm.top - lm.bottom;
+
+  const years = $derived(stats.years.map((d) => d.year));
+  const lastReal = $derived(stats.years[stats.years.length - 1]);
+  const forecastYear = $derived(stats.forecast.projected_completion_year);
+  const xDomainMax = $derived(
+    forecastYear ? Math.max(forecastYear, years[years.length - 1]) : years[years.length - 1]
+  );
+
+  const lx = $derived(scaleLinear().domain([years[0], xDomainMax]).range([0, lineInnerW]));
+  const ly = $derived(scaleLinear().domain([0, 100]).range([lineInnerH, 0]));
+
+  const lineGen = $derived(
+    d3line<{ year: number; direct_pct: number }>()
+      .x((d) => lx(d.year))
+      .y((d) => ly(d.direct_pct))
+      .curve(curveMonotoneX)
+  );
+
+  const historicalPath = $derived(
+    lineGen(stats.years.map((d) => ({ year: d.year, direct_pct: d.direct_pct })))
+  );
+
+  const forecastPath = $derived(
+    forecastYear && lastReal
+      ? lineGen([
+          { year: lastReal.year, direct_pct: lastReal.direct_pct },
+          { year: forecastYear, direct_pct: 100 },
+        ])
+      : null
+  );
+
+  const yTicks = [0, 20, 40, 60, 80, 100];
+  const lxTicks = $derived(lx.ticks(Math.min(years.length + 2, 8)));
+
+  let hoverIdx: number | null = $state(null);
+
+  function onLineMove(e: PointerEvent) {
+    const svg = e.currentTarget as SVGSVGElement;
+    const rect = svg.getBoundingClientRect();
+    // Convert from screen pixels to viewBox units, since the SVG scales with its container.
+    const px = ((e.clientX - rect.left) / rect.width) * lineWidth - lm.left;
+    const yearAtPointer = lx.invert(px);
+    let idx = 0;
+    let best = Infinity;
+    stats.years.forEach((d, i) => {
+      const diff = Math.abs(d.year - yearAtPointer);
+      if (diff < best) {
+        best = diff;
+        idx = i;
+      }
+    });
+    hoverIdx = idx;
+  }
+
+  const hovered = $derived(hoverIdx !== null ? stats.years[hoverIdx] : null);
+  const hoveredCx = $derived(hovered ? lx(hovered.year) : 0);
+  const hoveredCy = $derived(hovered ? ly(hovered.direct_pct) : 0);
+
+  // --- Year-over-year newly mapped area (bar) ---------------------------
+
+  const barWidth = 640;
+  const barHeight = 240;
+  const bm = { top: 24, right: 20, bottom: 28, left: 56 };
+  const barInnerW = barWidth - bm.left - bm.right;
+  const barInnerH = barHeight - bm.top - bm.bottom;
+
+  const deltaYears = $derived(stats.years.filter((d) => d.delta_area_km2 !== null));
+
+  const bx = $derived(
+    scaleBand<number>()
+      .domain(deltaYears.map((d) => d.year))
+      .range([0, barInnerW])
+      .padding(0.3)
+  );
+
+  const byMax = $derived(Math.max(1, ...deltaYears.map((d) => d.delta_area_km2 ?? 0)));
+  const by = $derived(scaleLinear().domain([0, byMax]).range([barInnerH, 0]).nice());
+  const byTicks = $derived(by.ticks(4));
+
+  let hoverBarYear: number | null = $state(null);
+  const hoveredBar = $derived(
+    hoverBarYear !== null ? (deltaYears.find((d) => d.year === hoverBarYear) ?? null) : null
+  );
+
+  // Tooltips keep their text in the DOM and toggle `visibility` rather than adding/removing
+  // it with {#if hovered}: Safari sometimes fails to repaint when inline text is removed from
+  // a fixed-height box, leaving stale text on screen. While hidden, they hold placeholder
+  // content.
+  const barTip = $derived(hoveredBar ?? deltaYears[0] ?? null);
+  const lineTip = $derived(hovered ?? stats.years[0] ?? null);
+</script>
+
+<ChartCard title="Newly mapped area per year">
+  {#snippet description()}
+    Additional ocean area directly measured for the first time, by release year
+  {/snippet}
+
+  <svg
+    viewBox="0 0 {barWidth} {barHeight}"
+    role="img"
+    aria-label="Bar chart of newly directly-mapped ocean area in square kilometers, by year"
+    onpointerleave={() => (hoverBarYear = null)}
+  >
+    <g transform="translate({bm.left},{bm.top})">
+      {#each byTicks as t (t)}
+        <line x1={0} x2={barInnerW} y1={by(t)} y2={by(t)} class="gridline" />
+        <text x={-8} y={by(t)} class="axis-label" text-anchor="end" dominant-baseline="middle">
+          {compactKm2(t)}
+        </text>
+      {/each}
+
+      {#each deltaYears as d (d.year)}
+        {@const barX = bx(d.year) ?? 0}
+        {@const barW = bx.bandwidth()}
+        {@const barY = by(d.delta_area_km2 ?? 0)}
+        {@const barH = barInnerH - barY}
+        <rect
+          x={barX}
+          y={barY}
+          width={barW}
+          height={Math.max(barH, 0)}
+          rx="4"
+          class="bar"
+          class:bar-hover={hoverBarYear === d.year}
+          onpointerenter={() => (hoverBarYear = d.year)}
+          onpointerleave={() => (hoverBarYear = null)}
+          role="presentation"
+        />
+        <text x={barX + barW / 2} y={barInnerH + 18} class="axis-label" text-anchor="middle">
+          {d.year}
+        </text>
+      {/each}
+    </g>
+  </svg>
+
+  <div class="tooltip" class:tooltip-hidden={!hoveredBar} aria-hidden={!hoveredBar}>
+    {#if barTip}
+      <strong>{compactKm2(barTip.delta_area_km2 ?? 0)} km²</strong>
+      newly mapped in {barTip.year}
+      ({pctFmt(barTip.delta_pct ?? 0)} pts)
+    {/if}
+  </div>
+</ChartCard>
+
+<ChartCard title="Direct-measurement ocean coverage">
+  {#snippet description()}
+    Percent of ocean area mapped using direct measurements (sonar, lidar, etc.)
+  {/snippet}
+
+  <svg
+    viewBox="0 0 {lineWidth} {lineHeight}"
+    role="img"
+    aria-label="Line chart of direct-measurement ocean coverage percentage by year, with a forecast to full coverage"
+    onpointermove={onLineMove}
+    onpointerleave={() => (hoverIdx = null)}
+  >
+    <g transform="translate({lm.left},{lm.top})">
+      {#each yTicks as t (t)}
+        <line x1={0} x2={lineInnerW} y1={ly(t)} y2={ly(t)} class="gridline" />
+        <text x={-8} y={ly(t)} class="axis-label" text-anchor="end" dominant-baseline="middle"
+          >{t}%</text
+        >
+      {/each}
+      {#each lxTicks as t (t)}
+        <text x={lx(t)} y={lineInnerH + 18} class="axis-label" text-anchor="middle"
+          >{Math.round(t)}</text
+        >
+      {/each}
+
+      {#if forecastPath}
+        <path d={forecastPath} class="line-forecast" />
+      {/if}
+      <path d={historicalPath} class="line-historical" />
+
+      {#if lastReal}
+        <circle cx={lx(lastReal.year)} cy={ly(lastReal.direct_pct)} r="4" class="end-dot" />
+        <text x={lx(lastReal.year) + 8} y={ly(lastReal.direct_pct) - 8} class="end-label">
+          {pctFmt(lastReal.direct_pct)}%
+        </text>
+      {/if}
+
+      {#if forecastYear}
+        <circle cx={lx(forecastYear)} cy={ly(100)} r="4" class="forecast-dot" />
+        <text x={lx(forecastYear) - 8} y={ly(100) - 8} class="end-label" text-anchor="end">
+          ~{forecastYear}
+        </text>
+      {/if}
+
+      {#if hovered}
+        <line x1={hoveredCx} x2={hoveredCx} y1={0} y2={lineInnerH} class="crosshair" />
+        <circle cx={hoveredCx} cy={hoveredCy} r="4" class="hover-dot" />
+      {/if}
+    </g>
+  </svg>
+
+  <div class="tooltip" class:tooltip-hidden={!hovered} aria-hidden={!hovered}>
+    {#if lineTip}
+      <strong>{pctFmt(lineTip.direct_pct)}%</strong> directly mapped in {lineTip.year}
+    {/if}
+  </div>
+
+  {#if stats.forecast.projected_completion_year}
+    <p class="caveat">{stats.forecast.caveat}</p>
+  {/if}
+</ChartCard>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: none;
+  }
+  .gridline {
+    stroke: var(--gridline);
+    stroke-width: 1;
+  }
+  .axis-label {
+    fill: var(--text-muted);
+    font-size: 11px;
+  }
+  .line-historical {
+    fill: none;
+    stroke: var(--series-1);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .line-forecast {
+    fill: none;
+    stroke: var(--series-1);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+  .end-dot,
+  .forecast-dot,
+  .hover-dot {
+    fill: var(--series-1);
+    stroke: var(--surface-1);
+    stroke-width: 2;
+  }
+  .forecast-dot {
+    opacity: 0.7;
+  }
+  .end-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
+  }
+  .crosshair {
+    stroke: var(--text-muted);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+  }
+  .bar {
+    fill: var(--series-1);
+    cursor: pointer;
+  }
+  .bar-hover {
+    fill: var(--series-1-dim);
+  }
+  .tooltip-hidden {
+    visibility: hidden;
+  }
+  .tooltip {
+    min-height: 2.4em;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+  }
+  .caveat {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+</style>
