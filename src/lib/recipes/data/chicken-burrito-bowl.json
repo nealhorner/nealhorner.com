@@ -214,7 +214,8 @@
     {
       "title": "Chipotle chicken",
       "steps": [
-        "Blend {ing:red onion}, {ing:marinade garlic}, {ing:chipotle chile in adobo}, {ing:adobo sauce}, {ing:vegetable oil}, the juice of {ing:marinade lime}, {ing:dried oregano} and {ing:marinade cumin} in a food processor until smooth. Season with {ing:kosher salt and black pepper}.",
+        "Blend {ing:red onion}, {ing:marinade garlic}, {ing:chipotle chile in adobo}, {ing:adobo sauce}, {ing:vegetable oil}, the juice of {ing:marinade lime}, {ing:dried oregano} and {ing:marinade cumin} in a food processor until smooth.",
+        "Season the marinade with {ing:kosher salt and black pepper}.",
         "Put {ing:boneless, skinless chicken breasts} in a large zip-top bag with the marinade and rub it in. Refrigerate for at least 2 hours or overnight.",
         "Heat a grill to high. Lift the chicken out of the marinade (discard the rest) and grill for about 8 minutes per side, until the thickest part reaches {temp:165F}. Rest on a board."
       ]

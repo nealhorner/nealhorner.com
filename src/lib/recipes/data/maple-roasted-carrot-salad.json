@@ -123,9 +123,13 @@
       "steps": [
         "Heat the oven to {temp:425F}.",
         "Trim {ing:carrots}. Halve any that are thicker than {len:1in} lengthwise, then cut them on the diagonal into pieces about {len:1x2in}.",
-        "Toss the carrots with {ing:roasting oil}, {ing:carrot salt} and {ing:black pepper} and spread them in a single layer with room between the pieces, using more than one sheet pan if needed; crowded carrots steam instead of browning.",
+        "Toss the carrots with {ing:roasting oil}, {ing:carrot salt} and {ing:black pepper}.",
+        "Spread them in a single layer with room between the pieces, using more than one sheet pan if needed; crowded carrots steam instead of browning.",
         "Roast for 20 minutes, tossing once, until tender.",
-        "Drizzle {ing:pure maple syrup} over the carrots and toss. Roast 10 to 15 minutes more, watching closely, until the edges caramelize. Toss with a metal spatula and let them cool for 10 minutes."
+        "Drizzle {ing:pure maple syrup} over the carrots and toss.",
+        "Roast 10 to 15 minutes more, watching closely, until the edges caramelize.",
+        "Toss with a metal spatula to loosen them from the pan.",
+        "Let the carrots cool for 10 minutes."
       ]
     },
     {
