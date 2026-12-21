@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts">
-  import SegmentedControl from "./SegmentedControl.svelte";
+  import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
 
   let { value, onchange }: { value: number; onchange: (scale: number) => void } = $props();
 

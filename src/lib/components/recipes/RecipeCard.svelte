@@ -1,5 +1,7 @@
 <!-- A recipe in the recipe list, linking to its page. -->
 <script lang="ts">
+  import Card from "#lib/components/ui/Card.svelte";
+  import Eyebrow from "#lib/components/ui/Eyebrow.svelte";
   import { formatMinutes } from "#lib/recipes/format.ts";
   import { RECIPE_TYPES, type Recipe } from "#lib/recipes/types.ts";
 
@@ -9,13 +11,8 @@
   const total = $derived(recipe.time?.total ? formatMinutes(recipe.time.total) : undefined);
 </script>
 
-<a
-  href={`/recipes/${recipe.slug}`}
-  class="group flex h-full flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-stone-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-950 dark:hover:border-stone-700"
->
-  <p class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-    {type}
-  </p>
+<Card href={`/recipes/${recipe.slug}`} class="flex h-full flex-col gap-3">
+  <Eyebrow>{type}</Eyebrow>
   <h2
     class="text-xl font-semibold text-stone-900 transition-colors group-hover:text-stone-600 dark:text-stone-50 dark:group-hover:text-stone-300"
   >
@@ -25,4 +22,4 @@
   {#if total}
     <p class="text-sm text-stone-500 dark:text-stone-400">{total}</p>
   {/if}
-</a>
+</Card>

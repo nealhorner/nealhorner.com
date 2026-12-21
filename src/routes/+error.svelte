@@ -1,5 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import Button from "#lib/components/ui/Button.svelte";
+  import Eyebrow from "#lib/components/ui/Eyebrow.svelte";
 </script>
 
 <svelte:head>
@@ -9,16 +11,12 @@
 
 <main class="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center px-6">
   <div class="space-y-2">
-    <p
-      class="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400"
-    >
-      HTTP {page.status}
-    </p>
+    <Eyebrow>HTTP {page.status}</Eyebrow>
     <h1 class="text-4xl sm:text-5xl font-semibold text-stone-900 dark:text-stone-100">
       {page.status === 404 ? "This page could not be found." : "Something went wrong."}
     </h1>
     {#if page.status === 404}
-      <p class="text-base text-neutral-600 dark:text-neutral-400">
+      <p class="text-base text-stone-600 dark:text-stone-400">
         The page you're looking for doesn't exist or has been moved.
       </p>
       <img
@@ -30,10 +28,5 @@
       />
     {/if}
   </div>
-  <a
-    href="/"
-    class="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-2 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800/60"
-  >
-    Go back home
-  </a>
+  <Button variant="outline" href="/">Go back home</Button>
 </main>

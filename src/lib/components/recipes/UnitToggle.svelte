@@ -1,6 +1,6 @@
 <!-- The site-wide metric/imperial switch. The choice is shared by every recipe and saved. -->
 <script lang="ts">
-  import SegmentedControl from "./SegmentedControl.svelte";
+  import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
   import { preferences } from "#lib/recipes/preferences.svelte.ts";
   import type { UnitSystem } from "#lib/recipes/types.ts";
 

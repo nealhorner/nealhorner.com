@@ -2,15 +2,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { page } from "$app/state";
+  import TextLink from "#lib/components/ui/TextLink.svelte";
   import UnitToggle from "#lib/components/recipes/UnitToggle.svelte";
   import { preferences } from "#lib/recipes/preferences.svelte.ts";
 
   let { children } = $props();
 
   onMount(() => preferences.restore());
-
-  const linkClass =
-    "font-medium text-stone-600 underline decoration-stone-400 underline-offset-4 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100";
 </script>
 
 <div
@@ -21,13 +19,13 @@
     class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3"
   >
     <ol class="flex items-center gap-2 text-sm">
-      <li><a href="/" class={linkClass}>Neal Horner</a></li>
+      <li><TextLink variant="nav" href="/">Neal Horner</TextLink></li>
       <li aria-hidden="true" class="text-stone-400">/</li>
       <li>
-        <a
+        <TextLink
+          variant="nav"
           href="/recipes"
-          class={linkClass}
-          aria-current={page.url.pathname === "/recipes" ? "page" : undefined}>Recipes</a
+          aria-current={page.url.pathname === "/recipes" ? "page" : undefined}>Recipes</TextLink
         >
       </li>
     </ol>

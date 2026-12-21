@@ -3,6 +3,7 @@
   renders through this layout from its data file; there are no per-recipe pages.
 -->
 <script lang="ts">
+  import Card from "#lib/components/ui/Card.svelte";
   import IngredientList from "./IngredientList.svelte";
   import InstructionSteps from "./InstructionSteps.svelte";
   import RecipeMeta from "./RecipeMeta.svelte";
@@ -39,9 +40,11 @@
   </header>
 
   <div class="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
-    <section
+    <Card
+      as="section"
+      compact
       aria-labelledby="ingredients-heading"
-      class="space-y-5 self-start rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-20 dark:border-stone-800 dark:bg-stone-950"
+      class="space-y-5 self-start lg:sticky lg:top-20"
     >
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="ingredients-heading" class="text-2xl text-stone-900 dark:text-stone-100">
@@ -50,7 +53,7 @@
         <ScaleControl value={scale} onchange={(value) => (scale = value)} />
       </div>
       <IngredientList groups={recipe.ingredients} {scale} {system} />
-    </section>
+    </Card>
 
     <section aria-labelledby="instructions-heading" class="space-y-6">
       <h2 id="instructions-heading" class="text-2xl text-stone-900 dark:text-stone-100">

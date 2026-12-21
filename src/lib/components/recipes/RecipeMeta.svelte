@@ -1,6 +1,7 @@
 <!-- Type, cuisine, times and yield for a recipe, as a row of small facts. -->
 <script lang="ts">
   import AnimatedValue from "./AnimatedValue.svelte";
+  import Eyebrow from "#lib/components/ui/Eyebrow.svelte";
   import { formatMinutes, formatServings } from "#lib/recipes/format.ts";
   import { RECIPE_TYPES, type Recipe } from "#lib/recipes/types.ts";
 
@@ -20,16 +21,12 @@
 <dl class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
   {#each facts as [term, detail] (term)}
     <div>
-      <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-        {term}
-      </dt>
+      <Eyebrow as="dt">{term}</Eyebrow>
       <dd class="text-stone-900 dark:text-stone-100">{detail}</dd>
     </div>
   {/each}
   <div>
-    <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-      Yield
-    </dt>
+    <Eyebrow as="dt">Yield</Eyebrow>
     <dd class="text-stone-900 dark:text-stone-100">
       <AnimatedValue value={formatServings(recipe.servings, recipe.servingsLabel, scale)} />
     </dd>

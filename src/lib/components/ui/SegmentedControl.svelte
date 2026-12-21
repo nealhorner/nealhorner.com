@@ -3,6 +3,8 @@
   screen readers behave as they would for any radio group.
 -->
 <script lang="ts" generics="T extends string | number">
+  import Eyebrow from "./Eyebrow.svelte";
+
   type Option = { value: T; label: string; title?: string };
 
   let {
@@ -28,12 +30,7 @@
 
 <div class="flex max-w-full min-w-0 flex-col gap-1.5">
   {#if showLabel}
-    <span
-      id={`${id}-label`}
-      class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400"
-    >
-      {label}
-    </span>
+    <Eyebrow as="span" id={`${id}-label`}>{label}</Eyebrow>
   {/if}
   <div
     role="radiogroup"
