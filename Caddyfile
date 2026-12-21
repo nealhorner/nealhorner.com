@@ -1,0 +1,19 @@
+# Served by Railway (Railpack runs Caddy for static builds).
+# Clean URLs (/posts -> posts.html) and a real 404 status with the prerendered 404 page.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:80} {
+	root * /app/build
+	encode zstd gzip
+
+	try_files {path} {path}.html {path}/index.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
