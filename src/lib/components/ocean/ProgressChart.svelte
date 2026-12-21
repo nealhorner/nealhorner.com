@@ -5,6 +5,7 @@
   import ChartCard from "./ChartCard.svelte";
   import ChartTable from "./ChartTable.svelte";
   import type { Stats } from "#lib/ocean/data.ts";
+  import { YEAR_COLOR_STOPS } from "#lib/ocean/config.ts";
 
   let { stats }: { stats: Stats } = $props();
 
@@ -101,6 +102,9 @@
   const by = $derived(scaleLinear().domain([0, byMax]).range([barInnerH, 0]).nice());
   const byTicks = $derived(by.ticks(4));
 
+  // Each bar is the area the map's coverage-year layer shades with that year's color.
+  const yearColor = new Map(YEAR_COLOR_STOPS);
+
   let hoverBarYear: number | null = $state(null);
   const hoveredBar = $derived(
     hoverBarYear !== null ? (deltaYears.find((d) => d.year === hoverBarYear) ?? null) : null
@@ -116,7 +120,8 @@
 
 <ChartCard title="Newly Mapped Area per Year">
   {#snippet description()}
-    Additional ocean area directly measured for the first time, by release year
+    Additional ocean area directly measured for the first time, by release year. Colors match the
+    map's coverage-year layer.
   {/snippet}
 
   <svg
@@ -146,6 +151,7 @@
           rx="4"
           class="bar"
           class:bar-hover={hoverBarYear === d.year}
+          style:fill={yearColor.get(d.year) ?? "var(--series-1)"}
           onpointerenter={() => (hoverBarYear = d.year)}
           onpointerleave={() => (hoverBarYear = null)}
           role="presentation"
@@ -330,11 +336,15 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    fill: var(--series-1);
+    /* The outline keeps the palette's ends visible: yellow on the light card, purple on the
+       dark one. */
+    stroke: var(--text-muted);
+    stroke-width: 1;
     cursor: pointer;
   }
   .bar-hover {
-    fill: var(--series-1-dim);
+    stroke: var(--text-primary);
+    stroke-width: 2;
   }
   .tooltip-hidden {
     visibility: hidden;
