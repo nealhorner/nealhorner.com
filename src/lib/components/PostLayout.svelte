@@ -10,6 +10,9 @@
     children,
   }: { title: string; date: string; description: string; children: Snippet } = $props();
 
+  const linkClass =
+    "text-sm font-medium text-stone-600 underline decoration-stone-400 underline-offset-4 transition-colors hover:text-stone-900 hover:decoration-stone-600 dark:text-stone-400 dark:hover:text-stone-100";
+
   const formatted = $derived(
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
       year: "numeric",
@@ -38,13 +41,24 @@
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
+<div
+  class="sticky top-0 z-10 border-b border-stone-200/70 bg-background/85 backdrop-blur dark:border-stone-800/70"
+>
+  <nav aria-label="Breadcrumb" class="mx-auto max-w-full px-4 py-3 lg:max-w-[90vw] xl:max-w-[80vw]">
+    <ol class="flex items-center gap-2 text-sm">
+      <li>
+        <a href="/" class={linkClass}>Neal Horner</a>
+      </li>
+      <li aria-hidden="true" class="text-stone-400">/</li>
+      <li>
+        <a href={page.url.pathname} aria-current="page" class={linkClass}>{title}</a>
+      </li>
+    </ol>
+  </nav>
+</div>
+
 <main class="mx-auto max-w-full space-y-8 px-4 py-6 lg:max-w-[90vw] xl:max-w-[80vw]">
   <header class="space-y-2">
-    <a
-      href="/"
-      class="text-sm font-medium text-stone-600 underline decoration-stone-400 underline-offset-4 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
-      >← Neal Horner</a
-    >
     <h1 class="text-4xl text-stone-900 dark:text-stone-100">{title}</h1>
     <p class="text-sm text-stone-500 dark:text-stone-400">
       by Neal Horner · <time datetime={date}>{formatted}</time>

@@ -6,15 +6,13 @@
       title: "Country Identification",
       description:
         "A ten-round map game: pan and zoom a world map to find the country you're asked about, then lock in your answer.",
-      href: "/posts/Country_Identification",
-      meta: "Leaflet · GeoJSON · Game",
+      href: "/posts/country-identification",
     },
     {
       title: "Geography Quiz",
       description:
         "Name the capital of each Canadian province and territory, with autocomplete suggestions and a ten-strike limit.",
-      href: "/posts/Geography_Quiz",
-      meta: "Svelte · Quiz",
+      href: "/posts/geography-quiz",
     },
   ];
 </script>

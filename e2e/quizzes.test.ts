@@ -6,13 +6,13 @@ test.describe("posts index", () => {
     await page.goto("/posts");
     await expect(page.getByRole("heading", { level: 1, name: "Posts" })).toBeVisible();
     await page.getByRole("link", { name: /Country Identification/ }).click();
-    await expect(page).toHaveURL("/posts/Country_Identification");
+    await expect(page).toHaveURL("/posts/country-identification");
   });
 });
 
 test.describe("country identification", () => {
   test("countries can be selected with the keyboard", async ({ page }) => {
-    await page.goto("/posts/Country_Identification");
+    await page.goto("/posts/country-identification");
     await page.getByRole("button", { name: "Start Game" }).click();
     const submit = page.getByRole("button", { name: "Submit" });
     await expect(submit).toBeDisabled();
@@ -25,7 +25,7 @@ test.describe("country identification", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
 
-    await page.goto("/posts/Country_Identification");
+    await page.goto("/posts/country-identification");
     await expect(
       page.getByRole("heading", { level: 1, name: "Country Identification" })
     ).toBeVisible();
@@ -57,7 +57,7 @@ test.describe("country identification", () => {
 
 test.describe("geography quiz", () => {
   test("answering every question correctly finishes the game", async ({ page }) => {
-    await page.goto("/posts/Geography_Quiz");
+    await page.goto("/posts/geography-quiz");
     await page.getByRole("button", { name: "Start Game" }).click();
 
     for (let i = 0; i < QUESTIONS.length; i += 1) {
@@ -78,7 +78,7 @@ test.describe("geography quiz", () => {
   });
 
   test("ends after ten wrong answers and shows the right answer", async ({ page }) => {
-    await page.goto("/posts/Geography_Quiz");
+    await page.goto("/posts/geography-quiz");
     await page.getByRole("button", { name: "Start Game" }).click();
     for (let i = 0; i < 10; i += 1) {
       await page.getByLabel("Your answer").fill("Nowhere");

@@ -3,7 +3,6 @@
     title: string;
     description: string;
     href: string;
-    meta?: string;
   };
 </script>
 
@@ -21,11 +20,6 @@
     >
       {project.title}
     </h3>
-    {#if project.meta}
-      <p class="text-sm font-medium uppercase tracking-wide text-stone-500 dark:text-stone-400">
-        {project.meta}
-      </p>
-    {/if}
   </div>
   <p class="text-base leading-7 text-stone-600 dark:text-stone-400">{project.description}</p>
   <span
