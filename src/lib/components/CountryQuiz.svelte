@@ -153,13 +153,12 @@
         features = data.features;
         names = countryNames(features);
 
-        map = leaflet
-          .map(mapElement, { minZoom: 2, maxZoom: 8, zoomControl: false })
-          .fitBounds(WORLD_BOUNDS)
-          .setMaxBounds([
-            [-180, 360],
-            [180, -360],
-          ]);
+        // Assign before configuring, so a throw below still leaves a map to dispose.
+        map = leaflet.map(mapElement, { minZoom: 2, maxZoom: 8, zoomControl: false });
+        map.fitBounds(WORLD_BOUNDS).setMaxBounds([
+          [-180, 360],
+          [180, -360],
+        ]);
         leaflet.control.zoom({ position: "topright" }).addTo(map);
         leaflet.DomEvent.disableClickPropagation(panelElement);
         leaflet.DomEvent.disableScrollPropagation(panelElement);
