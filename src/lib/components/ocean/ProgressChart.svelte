@@ -76,6 +76,10 @@
   const hoveredCx = $derived(hovered ? lx(hovered.year) : 0);
   const hoveredCy = $derived(hovered ? ly(hovered.direct_pct) : 0);
 
+  // Size of the year and percent readouts shown on the axes while hovering.
+  const axisPillW = 38;
+  const axisPillH = 17;
+
   // --- Year-over-year newly mapped area (bar) ---------------------------
 
   const barWidth = 640;
@@ -186,13 +190,22 @@
     <g transform="translate({lm.left},{lm.top})">
       {#each yTicks as t (t)}
         <line x1={0} x2={lineInnerW} y1={ly(t)} y2={ly(t)} class="gridline" />
-        <text x={-8} y={ly(t)} class="axis-label" text-anchor="end" dominant-baseline="middle"
-          >{t}%</text
+        <text
+          x={-8}
+          y={ly(t)}
+          class="axis-label"
+          class:covered={hovered && Math.abs(ly(t) - hoveredCy) < axisPillH / 2 + 8}
+          text-anchor="end"
+          dominant-baseline="middle">{t}%</text
         >
       {/each}
       {#each lxTicks as t (t)}
-        <text x={lx(t)} y={lineInnerH + 18} class="axis-label" text-anchor="middle"
-          >{Math.round(t)}</text
+        <text
+          x={lx(t)}
+          y={lineInnerH + 18}
+          class="axis-label"
+          class:covered={hovered && Math.abs(lx(t) - hoveredCx) < axisPillW / 2 + 16}
+          text-anchor="middle">{Math.round(t)}</text
         >
       {/each}
 
@@ -217,7 +230,19 @@
 
       {#if hovered}
         <line x1={hoveredCx} x2={hoveredCx} y1={0} y2={lineInnerH} class="crosshair" />
+        <line x1={0} x2={hoveredCx} y1={hoveredCy} y2={hoveredCy} class="crosshair" />
         <circle cx={hoveredCx} cy={hoveredCy} r="4" class="hover-dot" />
+
+        <!-- Axis readouts at the hovered point. They sit over the tick labels they overlap. -->
+        <g class="axis-readout" transform="translate({-axisPillW / 2 - 4},{hoveredCy})">
+          <rect x={-axisPillW / 2} y={-axisPillH / 2} width={axisPillW} height={axisPillH} rx="3" />
+          <text text-anchor="middle" dominant-baseline="central">{pctFmt(hovered.direct_pct)}%</text
+          >
+        </g>
+        <g class="axis-readout" transform="translate({hoveredCx},{lineInnerH + 14})">
+          <rect x={-axisPillW / 2} y={-axisPillH / 2} width={axisPillW} height={axisPillH} rx="3" />
+          <text text-anchor="middle" dominant-baseline="central">{hovered.year}</text>
+        </g>
       {/if}
     </g>
   </svg>
@@ -290,6 +315,19 @@
     stroke: var(--text-muted);
     stroke-width: 1;
     stroke-dasharray: 2 2;
+  }
+  /* Tick labels that a hover readout would partly cover. */
+  .covered {
+    visibility: hidden;
+  }
+  .axis-readout rect {
+    fill: var(--text-primary);
+  }
+  .axis-readout text {
+    fill: var(--surface-1);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .bar {
     fill: var(--series-1);
