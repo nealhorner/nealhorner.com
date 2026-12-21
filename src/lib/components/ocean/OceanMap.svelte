@@ -1,21 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { MapLibreMap } from "maplibre-gl";
-  import {
-    COVERAGE_PMTILES_URL,
-    DEPTH_PMTILES_URL,
-    MAX_YEAR,
-    MIN_YEAR,
-    YEAR_COLOR_STOPS,
-  } from "#lib/ocean/config.ts";
+  import { COVERAGE_PMTILES_URL, DEPTH_PMTILES_URL, YEAR_COLOR_STOPS } from "#lib/ocean/config.ts";
 
   type Layer = "coverage" | "depth";
   const LAYER_IDS: Record<Layer, string> = {
     coverage: "coverage-year-layer",
     depth: "depth-layer",
   };
-
-  const legendGradient = `linear-gradient(to right, ${YEAR_COLOR_STOPS.map(([, c]) => c).join(", ")})`;
 
   let container: HTMLDivElement;
   let map: MapLibreMap | undefined;
@@ -144,11 +136,15 @@
   </div>
 
   {#if activeLayer === "coverage"}
-    <div class="legend">
-      <span>{MIN_YEAR}</span>
-      <div class="legend-ramp" style:background={legendGradient}></div>
-      <span>{MAX_YEAR}</span>
-    </div>
+    <!-- One block per release year: the tiles use one flat color per year, not a blend. -->
+    <ol class="legend" aria-label="Year first directly measured">
+      {#each YEAR_COLOR_STOPS as [year, color] (year)}
+        <li>
+          <span class="legend-swatch" style:background={color}></span>
+          {year}
+        </li>
+      {/each}
+    </ol>
   {/if}
 </div>
 
@@ -187,21 +183,30 @@
     background: rgba(255, 255, 255, 0.25);
   }
   .legend {
+    /* Top left: the attribution along the bottom opens wide enough on phones to cover it. */
     position: absolute;
-    bottom: 8px;
+    top: 8px;
     left: 8px;
     display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 8px;
+    gap: 2px;
+    margin: 0;
+    padding: 4px 6px;
+    list-style: none;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
+    font-variant-numeric: tabular-nums;
     border-radius: 4px;
   }
-  .legend-ramp {
-    width: 80px;
-    height: 8px;
-    border-radius: 2px;
+  .legend li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .legend-swatch {
+    display: block;
+    width: 28px;
+    height: 10px;
   }
 </style>
