@@ -2,8 +2,12 @@
 // public Cloudflare R2 bucket. The site only reads them.
 const DATA_BASE_URL = "https://pub-ca240402cdca4f5ababc31099da64e0a.r2.dev";
 
-export const STATS_URL = `${DATA_BASE_URL}/stats.json`;
-export const REGION_STATS_URL = `${DATA_BASE_URL}/region_stats.json`;
+// The e2e tests build the site against fixed stats served locally (see playwright.config.ts),
+// so they don't depend on what the pipeline last published. The map tiles always come from R2.
+const STATS_BASE_URL: string = import.meta.env.VITE_OCEAN_STATS_BASE_URL || DATA_BASE_URL;
+
+export const STATS_URL = `${STATS_BASE_URL}/stats.json`;
+export const REGION_STATS_URL = `${STATS_BASE_URL}/region_stats.json`;
 export const DEPTH_PMTILES_URL = `${DATA_BASE_URL}/depth.pmtiles`;
 export const COVERAGE_PMTILES_URL = `${DATA_BASE_URL}/coverage_year.pmtiles`;
 

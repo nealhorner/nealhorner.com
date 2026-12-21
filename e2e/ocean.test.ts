@@ -16,6 +16,12 @@ test.describe("mapping the seafloor", () => {
     await expect(
       page.getByRole("heading", { name: "Direct-measurement coverage by ocean region" })
     ).toBeVisible();
+    // The fixture's region stats include per-year figures, so the growth panels render.
+    await expect(
+      page.getByRole("heading", { name: "Newly mapped area by ocean region" })
+    ).toBeVisible();
+    // Values come from e2e/fixtures/ocean/stats.json.
+    await expect(page.getByText("~2056")).toBeVisible();
 
     // Each chart's values can be read as a table without hovering.
     await page.getByText("Show as a table").first().click();

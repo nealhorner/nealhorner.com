@@ -12,6 +12,7 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:live-data": "OCEAN_LIVE_DATA=1 vitest run src/lib/ocean/live-data.test.ts",
     "prepare": "svelte-kit sync && (git config core.hooksPath .githooks || true)",
     "format:check": "prettier --check ."
   },
