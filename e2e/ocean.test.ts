@@ -17,6 +17,10 @@ test.describe("mapping the seafloor", () => {
       page.getByRole("heading", { name: "Direct-measurement coverage by ocean region" })
     ).toBeVisible();
 
+    // Each chart's values can be read as a table without hovering.
+    await page.getByText("Show as a table").first().click();
+    await expect(page.getByRole("columnheader", { name: "Newly mapped (km²)" })).toBeVisible();
+
     const depth = page.getByRole("button", { name: "Depth" });
     await depth.click();
     await expect(depth).toHaveAttribute("aria-pressed", "true");

@@ -3,6 +3,7 @@
   import { line as d3line, curveMonotoneX } from "d3-shape";
   import { format } from "d3-format";
   import ChartCard from "./ChartCard.svelte";
+  import ChartTable from "./ChartTable.svelte";
   import type { Stats } from "#lib/ocean/data.ts";
 
   let { stats }: { stats: Stats } = $props();
@@ -159,6 +160,15 @@
       ({pctFmt(barTip.delta_pct ?? 0)} pts)
     {/if}
   </div>
+
+  <ChartTable
+    columns={["Year", "Newly mapped (km²)", "Change (pts)"]}
+    rows={deltaYears.map((d) => [
+      d.year,
+      compactKm2(d.delta_area_km2 ?? 0),
+      pctFmt(d.delta_pct ?? 0),
+    ])}
+  />
 </ChartCard>
 
 <ChartCard title="Direct-measurement ocean coverage">
@@ -218,6 +228,14 @@
     {/if}
   </div>
 
+  <ChartTable
+    columns={["Year", "Directly mapped (%)"]}
+    rows={[
+      ...stats.years.map((d) => [d.year, pctFmt(d.direct_pct)]),
+      ...(forecastYear ? [[`${forecastYear} (forecast)`, "100.0"]] : []),
+    ]}
+  />
+
   {#if stats.forecast.projected_completion_year}
     <p class="caveat">{stats.forecast.caveat}</p>
   {/if}
@@ -228,7 +246,8 @@
     width: 100%;
     height: auto;
     display: block;
-    touch-action: none;
+    /* Let touch gestures that start on the chart still scroll and zoom the page. */
+    touch-action: pan-y pinch-zoom;
   }
   .gridline {
     stroke: var(--gridline);

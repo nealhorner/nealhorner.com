@@ -3,6 +3,7 @@
   import { area as d3area, line as d3line } from "d3-shape";
   import { format } from "d3-format";
   import ChartCard from "./ChartCard.svelte";
+  import ChartTable from "./ChartTable.svelte";
   import type { RegionStats } from "#lib/ocean/data.ts";
 
   let { stats }: { stats: RegionStats } = $props();
@@ -136,32 +137,11 @@
       example, most of the Baltic Sea switched to direct measurement in the 2022 release.
     </p>
 
-    <details class="table-view">
-      <summary>Show as a table</summary>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Region</th>
-              {#each years as yr (yr)}
-                <th scope="col">{yr}</th>
-              {/each}
-            </tr>
-          </thead>
-          <tbody>
-            {#each panels as p (p.name)}
-              <tr>
-                <th scope="row">{p.name}</th>
-                {#each p.points as pt (pt.year)}
-                  <td>{compactKm2(pt.added)}</td>
-                {/each}
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-      <p class="table-note">Square kilometres newly mapped since {firstYear}.</p>
-    </details>
+    <ChartTable
+      columns={["Region", ...years.map(String)]}
+      rows={panels.map((p) => [p.name, ...p.points.map((pt) => compactKm2(pt.added))])}
+      note="Square kilometres newly mapped since {firstYear}."
+    />
   </ChartCard>
 {/if}
 
@@ -200,7 +180,8 @@
     width: 100%;
     height: auto;
     display: block;
-    touch-action: none;
+    /* Let touch gestures that start on the chart still scroll and zoom the page. */
+    touch-action: pan-y pinch-zoom;
   }
   .gridline {
     stroke: var(--gridline);
@@ -232,37 +213,6 @@
   }
   .caveat {
     font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .table-view {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-  .table-view summary {
-    cursor: pointer;
-  }
-  .table-scroll {
-    overflow-x: auto;
-    margin-top: 8px;
-  }
-  table {
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }
-  th,
-  td {
-    padding: 4px 8px;
-    text-align: right;
-    border-bottom: 1px solid var(--gridline);
-    white-space: nowrap;
-  }
-  th[scope="row"] {
-    text-align: left;
-    font-weight: normal;
-    color: var(--text-primary);
-  }
-  .table-note {
-    margin: 6px 0 0;
     color: var(--text-muted);
   }
 </style>

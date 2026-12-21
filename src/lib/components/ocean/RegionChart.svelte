@@ -2,6 +2,7 @@
   import { scaleBand, scaleLinear } from "d3-scale";
   import { format } from "d3-format";
   import ChartCard from "./ChartCard.svelte";
+  import ChartTable from "./ChartTable.svelte";
   import TextLink from "#lib/components/ui/TextLink.svelte";
   import type { RegionStats } from "#lib/ocean/data.ts";
 
@@ -98,6 +99,16 @@
       )} of {compactKm2(tip.ocean_area_km2)} km²)
     {/if}
   </div>
+
+  <ChartTable
+    columns={["Region", "Directly mapped (%)", "Mapped (km²)", "Ocean area (km²)"]}
+    rows={regions.map((r) => [
+      r.name,
+      pctFmt(r.direct_pct),
+      compactKm2(r.direct_area_km2),
+      compactKm2(r.ocean_area_km2),
+    ])}
+  />
 </ChartCard>
 
 <style>

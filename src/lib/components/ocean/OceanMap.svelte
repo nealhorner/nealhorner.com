@@ -35,10 +35,13 @@
   // Only one data layer is shown at a time.
   let activeLayer: Layer = $state("coverage");
 
+  const visibility = (layer: Layer) => (layer === activeLayer ? "visible" : "none");
+
   function applyLayerVisibility() {
-    if (!map?.isStyleLoaded()) return;
-    for (const [layer, id] of Object.entries(LAYER_IDS)) {
-      map.setLayoutProperty(id, "visibility", layer === activeLayer ? "visible" : "none");
+    // Check for the layers themselves rather than isStyleLoaded(): that stays false while
+    // the new sources fetch their metadata, which would drop a selection made meanwhile.
+    for (const [layer, id] of Object.entries(LAYER_IDS) as [Layer, string][]) {
+      if (map?.getLayer(id)) map.setLayoutProperty(id, "visibility", visibility(layer));
     }
   }
 
@@ -85,6 +88,7 @@
             id: LAYER_IDS[layer],
             type: "raster",
             source,
+            layout: { visibility: visibility(layer) },
             // Nearest keeps each GEBCO cell a crisp square when enlarged, rather than
             // smoothing neighbouring cells into a blur.
             paint: { "raster-opacity": 0.9, "raster-resampling": "nearest" },
@@ -92,8 +96,6 @@
           firstSymbolId
         );
       }
-
-      applyLayerVisibility();
     });
 
     return () => {
