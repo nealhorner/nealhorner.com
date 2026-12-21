@@ -1,5 +1,5 @@
 import type { CityCell, Walker, RoutingNetwork } from "./city-types";
-import { tileCenter, createWalkers } from "./city-renderer";
+import { tileCenter, createWalkers, WALKER_COLORS } from "./city-renderer";
 import { WALKER_COUNT } from "./city-generator";
 import { placeWalker, planNextSegment } from "./lanes";
 
@@ -101,9 +101,14 @@ export function updateWalkers(
   // Replace walkers that are leaving with new arrivals (exiting ones don't count).
   const active = walkers.filter((walker) => !walker.exiting).length;
   if (active < WALKER_COUNT) {
-    walkers.push(
-      ...createWalkers(routingNetwork, originX, originY).slice(0, WALKER_COUNT - active)
-    );
+    // createWalkers colors by index, so recolor arrivals to keep the full palette in play.
+    const arrivals = createWalkers(routingNetwork, originX, originY)
+      .slice(0, WALKER_COUNT - active)
+      .map((walker) => ({
+        ...walker,
+        color: WALKER_COLORS[Math.floor(Math.random() * WALKER_COLORS.length)],
+      }));
+    walkers.push(...arrivals);
   }
 
   return walkers;

@@ -99,7 +99,7 @@
             list="city-list"
             bind:value={guess}
             autocomplete="off"
-            class="flex-1 rounded border border-stone-400 bg-white px-3 py-2"
+            class="min-w-0 flex-1 rounded border border-stone-400 bg-white px-3 py-2"
           />
           <datalist id="city-list">
             {#each CANADIAN_CITIES as city (city)}

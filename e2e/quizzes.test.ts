@@ -11,6 +11,16 @@ test.describe("posts index", () => {
 });
 
 test.describe("country identification", () => {
+  test("countries can be selected with the keyboard", async ({ page }) => {
+    await page.goto("/posts/Country_Identification");
+    await page.getByRole("button", { name: "Start Game" }).click();
+    const submit = page.getByRole("button", { name: "Submit" });
+    await expect(submit).toBeDisabled();
+    await page.getByRole("button", { name: "Canada", exact: true }).first().focus();
+    await page.keyboard.press("Enter");
+    await expect(submit).toBeEnabled();
+  });
+
   test("plays a full ten-round game", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));

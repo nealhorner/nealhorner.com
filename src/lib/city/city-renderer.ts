@@ -445,12 +445,11 @@ export const renderBasemap = (
   originY: number
 ) => {
   ctx.save();
-  ctx.clearRect(
-    0,
-    0,
-    ctx.canvas.width / (window.devicePixelRatio || 1),
-    ctx.canvas.height / (window.devicePixelRatio || 1)
-  );
+  // Clear the whole backing store in device pixels, whatever the current scale.
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.restore();
 
   const layers = GRID_WIDTH + GRID_HEIGHT;
 

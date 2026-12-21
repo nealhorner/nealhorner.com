@@ -27,14 +27,16 @@ test.describe("home page", () => {
 
   test("city canvas actually draws something", async ({ page }) => {
     await page.goto("/");
-    const painted = await page.locator("canvas").evaluate(async (canvas: HTMLCanvasElement) => {
-      await new Promise((r) => setTimeout(r, 500));
-      const ctx = canvas.getContext("2d")!;
-      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      for (let i = 3; i < data.length; i += 4) if (data[i] !== 0) return true;
-      return false;
-    });
-    expect(painted).toBe(true);
+    await expect
+      .poll(() =>
+        page.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+          const ctx = canvas.getContext("2d")!;
+          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          for (let i = 3; i < data.length; i += 4) if (data[i] !== 0) return true;
+          return false;
+        })
+      )
+      .toBe(true);
   });
 });
 

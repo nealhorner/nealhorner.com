@@ -29,7 +29,7 @@
       originY: -200,
     };
 
-    const dpr = window.devicePixelRatio || 1;
+    let dpr = window.devicePixelRatio || 1;
 
     const { basemap, foreground } = generateCity();
     const routingNetwork = createRoutingNetwork(basemap);
@@ -44,6 +44,7 @@
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
+      dpr = window.devicePixelRatio || 1;
       const { clientWidth, clientHeight } = parent;
       state.width = clientWidth;
       state.height = clientHeight;
@@ -59,6 +60,10 @@
       state.originY = Math.max(60, state.height - isoHeight - 80);
 
       walkers = createWalkers(routingNetwork, state.originX, state.originY);
+      // Spray particles hold absolute coordinates, so drop them when the origin moves.
+      for (const element of foreground) {
+        if (element.fountainAnimations) element.fountainAnimations.length = 0;
+      }
       renderBasemap(context, basemap, routingNetwork, state.originX, state.originY);
       renderForeground(context, foreground, state.originX, state.originY, tiltX, tiltY);
     };
@@ -89,7 +94,11 @@
       applyTilt(tiltX, tiltY);
     };
 
-    const resetTilt = () => applyTilt(0, 0);
+    const resetTilt = () => {
+      tiltX = 0;
+      tiltY = 0;
+      applyTilt(0, 0);
+    };
 
     canvas.addEventListener("pointermove", handlePointerMove);
     canvas.addEventListener("pointerleave", resetTilt);

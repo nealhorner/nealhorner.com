@@ -68,6 +68,8 @@ export const POINTS_PER_ANSWER = 100;
 /** Case, spacing and punctuation don't matter ("st johns" == "St. John's"). */
 export function normalize(text: string): string {
   return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, " ")

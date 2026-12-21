@@ -68,6 +68,30 @@ describe("country game", () => {
     expect(ruLng).toBeGreaterThan(30);
   });
 
+  it("places the label inside the country's outline, even for concave shapes", () => {
+    const inside = (lng: number, lat: number, ring: number[][]) => {
+      let result = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+          result = !result;
+        }
+      }
+      return result;
+    };
+    for (const name of ["Norway", "Chile", "Italy", "Japan"]) {
+      const matching = features.filter((f) => f.properties.name === name);
+      const [lat, lng] = countryCenter(matching);
+      const rings = matching.flatMap((f) =>
+        f.geometry.type === "Polygon"
+          ? [f.geometry.coordinates[0]]
+          : f.geometry.coordinates.map((polygon) => polygon[0])
+      );
+      expect(rings.some((ring) => inside(lng, lat, ring))).toBe(true);
+    }
+  });
+
   it("has a center for every country", () => {
     for (const name of countryNames(features)) {
       const [lat, lng] = countryCenter(features.filter((f) => f.properties.name === name));
@@ -87,6 +111,7 @@ describe("geography quiz", () => {
   it("ignores case, spacing and punctuation when checking answers", () => {
     const stJohns = QUESTIONS.find((q) => q.keyword === "Newfoundland and Labrador")!;
     expect(normalize("  St.  John's ")).toBe("st johns");
+    expect(normalize("Québec City")).toBe("quebec city");
     expect(checkAnswer(stJohns, "st johns")).toBe(true);
     expect(checkAnswer(stJohns, "ST. JOHN'S")).toBe(true);
     const ontario = QUESTIONS.find((q) => q.keyword === "Ontario")!;

@@ -46,6 +46,57 @@ function outerRings(feature: CountryFeature): number[][][] {
     : feature.geometry.coordinates.map((polygon) => polygon[0]);
 }
 
+function pointInRing(lng: number, lat: number, ring: number[][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function edgeDistance(lng: number, lat: number, ring: number[][]): number {
+  let best = Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j];
+    const [bx, by] = ring[i];
+    const dx = bx - ax;
+    const dy = by - ay;
+    const lengthSquared = dx * dx + dy * dy;
+    const t =
+      lengthSquared === 0
+        ? 0
+        : Math.max(0, Math.min(1, ((lng - ax) * dx + (lat - ay) * dy) / lengthSquared));
+    best = Math.min(best, Math.hypot(lng - (ax + t * dx), lat - (ay + t * dy)));
+  }
+  return best;
+}
+
+/** The bounding-box middle when it lies inside the ring, else the roomiest sampled interior point. */
+function interiorPoint(ring: number[][], box: BBox): [number, number] {
+  const centerLat = (box.minLat + box.maxLat) / 2;
+  const centerLng = (box.minLng + box.maxLng) / 2;
+  if (pointInRing(centerLng, centerLat, ring)) return [centerLat, centerLng];
+
+  const steps = 24;
+  let best: [number, number] | undefined;
+  let bestDistance = -1;
+  for (let i = 0; i <= steps; i += 1) {
+    for (let j = 0; j <= steps; j += 1) {
+      const lat = box.minLat + ((box.maxLat - box.minLat) * i) / steps;
+      const lng = box.minLng + ((box.maxLng - box.minLng) * j) / steps;
+      if (!pointInRing(lng, lat, ring)) continue;
+      const distance = edgeDistance(lng, lat, ring);
+      if (distance > bestDistance) {
+        best = [lat, lng];
+        bestDistance = distance;
+      }
+    }
+  }
+  return best ?? [centerLat, centerLng];
+}
+
 function bounds(ring: number[][]): BBox {
   let minLat = Infinity;
   let maxLat = -Infinity;
@@ -61,23 +112,23 @@ function bounds(ring: number[][]): BBox {
 }
 
 /**
- * A good place to label a country: the middle of its largest landmass. Using the largest
+ * A good place to label a country: a point inside its largest landmass. Using the largest
  * polygon keeps far-flung parts (Alaska, Hawaii, Chukotka, overseas territories) from
  * dragging the label into the ocean.
  */
 export function countryCenter(features: CountryFeature[]): [number, number] {
-  let best: BBox | undefined;
+  let best: { box: BBox; ring: number[][] } | undefined;
   let bestArea = -1;
   for (const feature of features) {
     for (const ring of outerRings(feature)) {
       const box = bounds(ring);
       const area = (box.maxLat - box.minLat) * (box.maxLng - box.minLng);
       if (area > bestArea) {
-        best = box;
+        best = { box, ring };
         bestArea = area;
       }
     }
   }
   if (!best) throw new Error("countryCenter needs at least one feature with geometry");
-  return [(best.minLat + best.maxLat) / 2, (best.minLng + best.maxLng) / 2];
+  return interiorPoint(best.ring, best.box);
 }

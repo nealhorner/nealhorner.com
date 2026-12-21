@@ -12,7 +12,7 @@
     type CountryFeature,
   } from "#lib/quiz/country-game.ts";
 
-  type Phase = "loading" | "idle" | "asking" | "result" | "finished";
+  type Phase = "loading" | "error" | "idle" | "asking" | "result" | "finished";
 
   const BASE_COLOR = "#5bb4cc";
   const SELECTED_COLOR = "#cc735b";
@@ -92,6 +92,12 @@
     askNext();
   };
 
+  const disposeMap = () => {
+    if (!map) return;
+    map.remove();
+    map = undefined as unknown as LeafletMap;
+  };
+
   const select = (layer: Path, name: string) => {
     if (phase !== "asking") return;
     resetStyles();
@@ -137,54 +143,76 @@
     let disposed = false;
 
     (async () => {
-      leaflet = (await import("leaflet")).default;
-      const data = (await import("#lib/data/countries.geo.json")).default as unknown as {
-        features: CountryFeature[];
-      };
-      if (disposed) return;
+      try {
+        leaflet = (await import("leaflet")).default;
+        const data = (await import("#lib/data/countries.geo.json")).default as unknown as {
+          features: CountryFeature[];
+        };
+        if (disposed) return;
 
-      features = data.features;
-      names = countryNames(features);
+        features = data.features;
+        names = countryNames(features);
 
-      map = leaflet
-        .map(mapElement, { minZoom: 2, maxZoom: 8, zoomControl: false })
-        .fitBounds(WORLD_BOUNDS)
-        .setMaxBounds([
-          [-180, 360],
-          [180, -360],
-        ]);
-      leaflet.control.zoom({ position: "topright" }).addTo(map);
-      leaflet.DomEvent.disableClickPropagation(panelElement);
-      leaflet.DomEvent.disableScrollPropagation(panelElement);
+        map = leaflet
+          .map(mapElement, { minZoom: 2, maxZoom: 8, zoomControl: false })
+          .fitBounds(WORLD_BOUNDS)
+          .setMaxBounds([
+            [-180, 360],
+            [180, -360],
+          ]);
+        leaflet.control.zoom({ position: "topright" }).addTo(map);
+        leaflet.DomEvent.disableClickPropagation(panelElement);
+        leaflet.DomEvent.disableScrollPropagation(panelElement);
 
-      leaflet
-        .geoJSON(data as never, {
-          style: () => ({
-            fillColor: BASE_COLOR,
-            weight: 2,
-            opacity: 1,
-            color: "#fff",
-            fillOpacity: 1,
-          }),
-          onEachFeature: (feature: CountryFeature, layer: Layer) => {
-            const path = layer as Path;
-            const name = feature.properties.name;
-            layersByName.set(name, [...(layersByName.get(name) ?? []), path]);
-            path.on({
-              mouseover: () => path.setStyle({ fillOpacity: 0.8 }),
-              mouseout: () => path.setStyle({ fillOpacity: 1 }),
-              click: () => select(path, name),
+        leaflet
+          .geoJSON(data as never, {
+            style: () => ({
+              fillColor: BASE_COLOR,
+              weight: 2,
+              opacity: 1,
+              color: "#fff",
+              fillOpacity: 1,
+            }),
+            onEachFeature: (feature: CountryFeature, layer: Layer) => {
+              const path = layer as Path;
+              const name = feature.properties.name;
+              layersByName.set(name, [...(layersByName.get(name) ?? []), path]);
+              path.on({
+                mouseover: () => path.setStyle({ fillOpacity: 0.8 }),
+                mouseout: () => path.setStyle({ fillOpacity: 1 }),
+                click: () => select(path, name),
+              });
+            },
+          })
+          .addTo(map);
+
+        // Leaflet's SVG paths aren't focusable, so make each country keyboard-operable.
+        for (const [name, paths] of layersByName) {
+          for (const path of paths) {
+            const element = path.getElement() as SVGElement | undefined;
+            if (!element) continue;
+            element.setAttribute("tabindex", "0");
+            element.setAttribute("role", "button");
+            element.setAttribute("aria-label", name);
+            element.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                select(path, name);
+              }
             });
-          },
-        })
-        .addTo(map);
+          }
+        }
 
-      phase = "idle";
+        phase = "idle";
+      } catch {
+        disposeMap();
+        if (!disposed) phase = "error";
+      }
     })();
 
     return () => {
       disposed = true;
-      map?.remove();
+      disposeMap();
     };
   });
 
@@ -207,6 +235,11 @@
 
     {#if phase === "loading"}
       <p class="text-sm" role="status">Loading map…</p>
+    {:else if phase === "error"}
+      <div class="space-y-3" role="alert">
+        <p class="text-sm">The map couldn't be loaded.</p>
+        <button type="button" class={buttonClass} onclick={() => location.reload()}>Reload</button>
+      </div>
     {:else if phase === "idle"}
       <button type="button" class={buttonClass} onclick={start}>Start Game</button>
     {:else if phase === "asking"}

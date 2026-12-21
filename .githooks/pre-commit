@@ -1,14 +1,32 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Pre-commit: format-check staged files, type-check, run unit tests.
 # (E2E tests are slower; run them with `npm run test:e2e`, CI should too.)
 # Installed via `npm install` (the "prepare" script sets core.hooksPath).
 set -e
 
-staged=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|js|svelte|json|css|md)$' || true)
-
-if [ -n "$staged" ]; then
-  echo "pre-commit: prettier"
-  echo "$staged" | xargs npx prettier --check
+# Check the staged contents (not the working tree) from an isolated snapshot, with
+# NUL-delimited paths so unusual filenames survive. Paths keep their names so Prettier
+# picks the right parser; its config is found by running from the snapshot with the repo's.
+echo "pre-commit: prettier"
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git diff --cached --name-only --diff-filter=ACM -z | {
+  while IFS= read -r -d '' file; do
+    case "$file" in
+      *.ts | *.js | *.svelte | *.json | *.css | *.md)
+        mkdir -p "$snapshot/$(dirname "$file")"
+        git show ":$file" > "$snapshot/$file"
+        printf '%s\0' "$file"
+        ;;
+    esac
+  done
+} > "$snapshot/.list"
+if [ -s "$snapshot/.list" ]; then
+  for f in .prettierrc .prettierrc.json .prettierignore package.json; do
+    if [ -f "$f" ]; then cp "$f" "$snapshot/$f"; fi
+  done
+  ln -s "$PWD/node_modules" "$snapshot/node_modules"
+  (cd "$snapshot" && xargs -0 node_modules/.bin/prettier --check < .list)
 fi
 
 echo "pre-commit: svelte-check"
