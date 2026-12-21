@@ -8,8 +8,21 @@
     title,
     date,
     description,
+    width = "wide",
     children,
-  }: { title: string; date: string; description: string; children: Snippet } = $props();
+  }: {
+    title: string;
+    date: string;
+    description: string;
+    /** `wide` for full-bleed games and maps; `narrow` centres a reading-width column. */
+    width?: "wide" | "narrow";
+    children: Snippet;
+  } = $props();
+
+  // Shared by the breadcrumb bar and the main column so their left edges line up.
+  const column = $derived(
+    width === "narrow" ? "max-w-4xl" : "max-w-full lg:max-w-[90vw] xl:max-w-[80vw]"
+  );
 
   const formatted = $derived(
     new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -42,7 +55,7 @@
 <div
   class="sticky top-0 z-10 border-b border-stone-200/70 bg-background/85 backdrop-blur dark:border-stone-800/70"
 >
-  <nav aria-label="Breadcrumb" class="mx-auto max-w-full px-4 py-3 lg:max-w-[90vw] xl:max-w-[80vw]">
+  <nav aria-label="Breadcrumb" class={["mx-auto px-4 py-3", column]}>
     <ol class="flex items-center gap-2 text-sm">
       <li>
         <TextLink variant="nav" href="/">Neal Horner</TextLink>
@@ -55,7 +68,7 @@
   </nav>
 </div>
 
-<main class="mx-auto max-w-full space-y-8 px-4 py-6 lg:max-w-[90vw] xl:max-w-[80vw]">
+<main class={["mx-auto space-y-8 px-4 py-6", column]}>
   <header class="space-y-2">
     <h1 class="text-4xl text-stone-900 dark:text-stone-100">{title}</h1>
     <p class="text-sm text-stone-500 dark:text-stone-400">
