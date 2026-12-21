@@ -4,6 +4,9 @@
   import { COVERAGE_PMTILES_URL, DEPTH_PMTILES_URL, YEAR_COLOR_STOPS } from "#lib/ocean/config.ts";
 
   type Layer = "coverage" | "depth";
+  const firstYear = YEAR_COLOR_STOPS[0][0];
+  const lastYear = YEAR_COLOR_STOPS[YEAR_COLOR_STOPS.length - 1][0];
+
   const LAYER_IDS: Record<Layer, string> = {
     coverage: "coverage-year-layer",
     depth: "depth-layer",
@@ -118,34 +121,43 @@
 <div class="map-shell">
   <div bind:this={container} class="map" role="region" aria-label="Map of seafloor coverage"></div>
 
-  <div class="layer-toggle" role="group" aria-label="Map layer">
-    <button
-      type="button"
-      aria-pressed={activeLayer === "coverage"}
-      onclick={() => selectLayer("coverage")}
-    >
-      Coverage year
-    </button>
-    <button
-      type="button"
-      aria-pressed={activeLayer === "depth"}
-      onclick={() => selectLayer("depth")}
-    >
-      Depth
-    </button>
-  </div>
+  <!-- The layer toggle and the legend stack in the top-left corner. The attribution along the
+       bottom opens wide enough on phones to cover anything placed there. -->
+  <div class="map-overlay">
+    <div class="layer-toggle" role="group" aria-label="Map layer">
+      <button
+        type="button"
+        aria-pressed={activeLayer === "coverage"}
+        onclick={() => selectLayer("coverage")}
+      >
+        Coverage year
+      </button>
+      <button
+        type="button"
+        aria-pressed={activeLayer === "depth"}
+        onclick={() => selectLayer("depth")}
+      >
+        Depth
+      </button>
+    </div>
 
-  {#if activeLayer === "coverage"}
-    <!-- One block per release year: the tiles use one flat color per year, not a blend. -->
-    <ol class="legend" aria-label="Year first directly measured">
-      {#each YEAR_COLOR_STOPS as [year, color] (year)}
-        <li>
-          <span class="legend-swatch" style:background={color}></span>
-          {year}
-        </li>
-      {/each}
-    </ol>
-  {/if}
+    {#if activeLayer === "coverage"}
+      <!-- One block per release year, since the tiles use one flat color per year, not a blend. -->
+      <div class="legend">
+        <span>{firstYear}</span>
+        <div
+          class="legend-ramp"
+          role="img"
+          aria-label="Year first directly measured: one color per release year, from {firstYear} to {lastYear}"
+        >
+          {#each YEAR_COLOR_STOPS as [year, color] (year)}
+            <span style:background={color} title={String(year)}></span>
+          {/each}
+        </div>
+        <span>{lastYear}</span>
+      </div>
+    {/if}
+  </div>
 </div>
 
 <style>
@@ -160,10 +172,16 @@
     width: 100%;
     height: 100%;
   }
-  .layer-toggle {
+  .map-overlay {
     position: absolute;
     top: 8px;
     left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .layer-toggle {
     display: flex;
     gap: 2px;
     padding: 2px;
@@ -183,30 +201,22 @@
     background: rgba(255, 255, 255, 0.25);
   }
   .legend {
-    /* Top left: the attribution along the bottom opens wide enough on phones to cover it. */
-    position: absolute;
-    top: 8px;
-    left: 8px;
     display: flex;
-    gap: 2px;
-    margin: 0;
-    padding: 4px 6px;
-    list-style: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
-    font-size: 0.65rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
     border-radius: 4px;
   }
-  .legend li {
+  .legend-ramp {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+    border-radius: 2px;
+    overflow: hidden;
   }
-  .legend-swatch {
-    display: block;
-    width: 28px;
+  .legend-ramp span {
+    width: 14px;
     height: 10px;
   }
 </style>
