@@ -11,14 +11,14 @@ test.describe("mapping the seafloor", () => {
     ).toBeVisible();
     await expect(page.locator(".maplibregl-canvas")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Direct-measurement ocean coverage" })
+      page.getByRole("heading", { name: "Direct-Measurement Ocean Coverage" })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Direct-measurement coverage by ocean region" })
+      page.getByRole("heading", { name: "Direct-Measurement Coverage by Ocean Region" })
     ).toBeVisible();
     // The fixture's region stats include per-year figures, so the growth panels render.
     await expect(
-      page.getByRole("heading", { name: "Newly mapped area by ocean region" })
+      page.getByRole("heading", { name: "Newly Mapped Area by Ocean Region" })
     ).toBeVisible();
     // Values come from e2e/fixtures/ocean/stats.json.
     await expect(page.getByText("~2056")).toBeVisible();

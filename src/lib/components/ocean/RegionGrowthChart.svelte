@@ -77,7 +77,7 @@
 </script>
 
 {#if panels.length}
-  <ChartCard title="Newly mapped area by ocean region">
+  <ChartCard title="Newly Mapped Area by Ocean Region">
     {#snippet description()}
       Cumulative area directly measured for the first time since {firstYear}, by release year. All
       panels share one scale. Hover a panel to compare regions in the same year.

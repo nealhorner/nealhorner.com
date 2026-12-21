@@ -36,7 +36,7 @@
   const tip = $derived(hovered ?? regions[0] ?? null);
 </script>
 
-<ChartCard title="Direct-measurement coverage by ocean region">
+<ChartCard title="Direct-Measurement Coverage by Ocean Region">
   {#snippet description()}
     Percent of each ocean basin's area directly measured, by
     <TextLink href="https://www.marineregions.org/">Marine Regions' Global Oceans and Seas</TextLink

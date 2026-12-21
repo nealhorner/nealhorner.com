@@ -110,7 +110,7 @@
   const lineTip = $derived(hovered ?? stats.years[0] ?? null);
 </script>
 
-<ChartCard title="Newly mapped area per year">
+<ChartCard title="Newly Mapped Area per Year">
   {#snippet description()}
     Additional ocean area directly measured for the first time, by release year
   {/snippet}
@@ -171,7 +171,7 @@
   />
 </ChartCard>
 
-<ChartCard title="Direct-measurement ocean coverage">
+<ChartCard title="Direct-Measurement Ocean Coverage">
   {#snippet description()}
     Percent of ocean area mapped using direct measurements (sonar, lidar, etc.)
   {/snippet}
