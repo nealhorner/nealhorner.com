@@ -22,6 +22,8 @@ test.describe("mapping the seafloor", () => {
     ).toBeVisible();
     // Values come from e2e/fixtures/ocean/stats.json.
     await expect(page.getByText("~2056")).toBeVisible();
+    await expect(page.getByText("29.9% of the ocean floor")).toBeVisible();
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /29\.9%/);
 
     // Each chart's values can be read as a table without hovering.
     await page.getByText("Show as a table").first().click();

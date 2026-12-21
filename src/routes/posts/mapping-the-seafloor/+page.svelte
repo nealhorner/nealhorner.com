@@ -5,17 +5,37 @@
   import ProgressChart from "#lib/components/ocean/ProgressChart.svelte";
   import RegionChart from "#lib/components/ocean/RegionChart.svelte";
   import RegionGrowthChart from "#lib/components/ocean/RegionGrowthChart.svelte";
+  import { coverageSummary, metaDescription } from "#lib/ocean/summary.ts";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
+
+  // The headline figures come from the published stats, so they update with each deploy.
+  const summary = $derived(coverageSummary(data.stats));
 </script>
 
 <PostLayout
   title="Mapping the Seafloor"
   date="2026-11-11"
-  description="How much of the ocean floor has been directly measured, year by year, and how long until it is all mapped."
+  description={metaDescription(summary)}
+  updated={data.stats?.updated}
+  image={{
+    src: "/images/mapping-the-seafloor.jpg",
+    alt: "World map of the seafloor, shaded by the year each area was first directly measured",
+  }}
   width="narrow"
 >
+  {#if summary}
+    <p class="text-lg text-stone-900 dark:text-stone-100">
+      As of GEBCO's {summary.latestYear} release,
+      <strong>{summary.latestPct}% of the ocean floor</strong> has been directly measured, up from
+      {summary.firstPct}% in {summary.firstYear}.
+      {#if summary.forecastYear}
+        A straight-line projection of that pace reaches the whole seafloor around
+        <strong>{summary.forecastYear}</strong>.
+      {/if}
+    </p>
+  {/if}
   <p>
     Tracking Seabed 2030 and GEBCO's progress mapping the ocean floor with
     <strong>direct measurements</strong> (sonar, lidar and similar surveys), excluding satellite-derived

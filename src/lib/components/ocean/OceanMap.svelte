@@ -1,18 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import {
-    MapLibreMap,
-    NavigationControl,
-    AttributionControl,
-    addProtocol,
-    removeProtocol,
-    setWorkerUrl,
-  } from "maplibre-gl";
-  import "maplibre-gl/dist/maplibre-gl.css";
-  // Vite doesn't resolve MapLibre's worker script URL in a bundled build; the `?url`
-  // import gives the real built path to point MapLibre at.
-  import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
-  import { Protocol } from "pmtiles";
+  import type { MapLibreMap } from "maplibre-gl";
   import {
     COVERAGE_PMTILES_URL,
     DEPTH_PMTILES_URL,
@@ -30,7 +18,7 @@
   const legendGradient = `linear-gradient(to right, ${YEAR_COLOR_STOPS.map(([, c]) => c).join(", ")})`;
 
   let container: HTMLDivElement;
-  let map: InstanceType<typeof MapLibreMap> | undefined;
+  let map: MapLibreMap | undefined;
 
   // Only one data layer is shown at a time.
   let activeLayer: Layer = $state("coverage");
@@ -50,10 +38,22 @@
     applyLayerVisibility();
   }
 
-  onMount(() => {
-    setWorkerUrl(maplibreWorkerUrl);
-    const protocol = new Protocol();
-    addProtocol("pmtiles", protocol.tile);
+  // MapLibre and its tile protocol are most of this page's JavaScript, so they load only
+  // once the page is up. The text and charts are prerendered and don't wait for them.
+  async function createMap() {
+    const [maplibre, { Protocol }, { default: workerUrl }] = await Promise.all([
+      import("maplibre-gl"),
+      import("pmtiles"),
+      // Vite doesn't resolve MapLibre's worker script URL in a bundled build; the `?url`
+      // import gives the real built path to point MapLibre at.
+      import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+      import("maplibre-gl/dist/maplibre-gl.css"),
+    ]);
+    const { MapLibreMap, NavigationControl, AttributionControl, addProtocol, setWorkerUrl } =
+      maplibre;
+
+    setWorkerUrl(workerUrl);
+    addProtocol("pmtiles", new Protocol().tile);
 
     const m = new MapLibreMap({
       container,
@@ -65,7 +65,6 @@
       maxZoom: 10,
       attributionControl: false,
     });
-    map = m;
 
     m.addControl(new AttributionControl({ compact: true }));
     m.addControl(new NavigationControl(), "top-right");
@@ -98,10 +97,28 @@
       }
     });
 
+    return { map: m, removeProtocol: () => maplibre.removeProtocol("pmtiles") };
+  }
+
+  onMount(() => {
+    let destroyed = false;
+    let cleanup: (() => void) | undefined;
+    createMap().then((created) => {
+      const teardown = () => {
+        created.map.remove();
+        created.removeProtocol();
+      };
+      // The component may have been destroyed while the library was loading.
+      if (destroyed) return teardown();
+      map = created.map;
+      applyLayerVisibility();
+      cleanup = teardown;
+    });
+
     return () => {
-      m.remove();
+      destroyed = true;
+      cleanup?.();
       map = undefined;
-      removeProtocol("pmtiles");
     };
   });
 </script>

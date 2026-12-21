@@ -18,6 +18,8 @@ export interface Forecast {
 export interface Stats {
   years: YearStat[];
   forecast: Forecast;
+  /** When the pipeline last published stats.json (YYYY-MM-DD), from its Last-Modified header. */
+  updated?: string;
 }
 
 export interface RegionYearStat {
@@ -39,16 +41,25 @@ export interface RegionStats {
   regions: RegionStat[];
 }
 
-async function loadJson<T>(fetchFn: typeof fetch, url: string, what: string): Promise<T> {
+async function fetchOk(fetchFn: typeof fetch, url: string, what: string): Promise<Response> {
   const res = await fetchFn(url);
   if (!res.ok) throw new Error(`Failed to load ${what} from ${url}: ${res.status}`);
-  return res.json();
+  return res;
 }
 
-export function loadStats(fetchFn: typeof fetch = fetch): Promise<Stats> {
-  return loadJson(fetchFn, STATS_URL, "stats");
+/** A Last-Modified header as YYYY-MM-DD, or undefined if it's missing or unreadable. */
+export function lastModifiedDate(res: Response): string | undefined {
+  const time = Date.parse(res.headers.get("last-modified") ?? "");
+  return Number.isNaN(time) ? undefined : new Date(time).toISOString().slice(0, 10);
 }
 
-export function loadRegionStats(fetchFn: typeof fetch = fetch): Promise<RegionStats> {
-  return loadJson(fetchFn, REGION_STATS_URL, "region stats");
+export async function loadStats(fetchFn: typeof fetch = fetch): Promise<Stats> {
+  const res = await fetchOk(fetchFn, STATS_URL, "stats");
+  const stats: Stats = await res.json();
+  const updated = lastModifiedDate(res);
+  return updated ? { ...stats, updated } : stats;
+}
+
+export async function loadRegionStats(fetchFn: typeof fetch = fetch): Promise<RegionStats> {
+  return (await fetchOk(fetchFn, REGION_STATS_URL, "region stats")).json();
 }
