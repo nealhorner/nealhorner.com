@@ -48,16 +48,21 @@
     {
       "steps": [
         "Set a rack in the center of the oven and heat it to {temp:400F}.",
-        "In a large ovenproof skillet or medium baking dish, toss {ing:shallot}, {ing:garlic} and {ing:cherry or grape tomatoes} with {qty:7 tbsp} of the olive oil. Season with {ing:kosher salt} and {ing:crushed red pepper flakes}.",
-        "Nestle {ing:feta} in the middle of the tomatoes, drizzle it with the remaining {qty:1 tbsp} olive oil and scatter {ing:thyme} over the tomatoes.",
-        "Bake for 40 to 45 minutes, until the tomatoes have burst and the feta is golden on top.",
-        "Meanwhile, cook {ing:short tubular pasta} in a large pot of boiling salted water until al dente, stirring now and then. Save {qty:1/2 cup} of the pasta water, then drain.",
-        "Add the pasta, the saved pasta water and the zest of {ing:lemon}, if using, to the baked tomatoes and feta. Stir until the feta melts into a creamy sauce that coats the pasta, then top with {ing:fresh basil leaves}."
+        "In a large ovenproof skillet or medium baking dish, toss {ing:shallot}, {ing:garlic} and {ing:cherry or grape tomatoes} with {qty:7 tbsp} of the olive oil.",
+        "Season with {ing:kosher salt} and {ing:crushed red pepper flakes}.",
+        "Nestle {ing:feta} in the middle of the tomatoes and drizzle it with the remaining {qty:1 tbsp} olive oil.",
+        "Scatter {ing:thyme} over the tomatoes.",
+        "Bake for 40 to 45 minutes, until the tomatoes have burst and the feta is soft and golden on top. It won't melt, but it will turn creamy.",
+        "Meanwhile, cook {ing:short tubular pasta} in a large pot of boiling salted water until al dente, stirring now and then.",
+        "Save {qty:1/2 cup} of the pasta water, then drain the pasta.",
+        "Add the pasta, the saved pasta water and the zest of {ing:lemon}, if using, to the baked tomatoes and feta.",
+        "Stir until the softened feta and pasta water come together into a creamy sauce that coats the pasta.",
+        "Top with {ing:fresh basil leaves}."
       ]
     }
   ],
   "notes": [
-    "Use feta sold as a block; pre-crumbled feta dries out instead of melting into the sauce."
+    "Use feta sold as a block; pre-crumbled feta dries out in the oven instead of turning soft and creamy."
   ],
   "source": {
     "url": "https://www.delish.com/cooking/recipe-ideas/a35421563/baked-feta-pasta-tiktok/",
