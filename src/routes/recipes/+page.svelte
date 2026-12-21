@@ -16,7 +16,7 @@
   <header class="space-y-2">
     <h1 class="text-4xl text-stone-900 sm:text-5xl dark:text-stone-100">Recipes</h1>
     <p class="max-w-2xl text-lg text-stone-600 dark:text-stone-400">
-      A recipe collection. Every recipe scales from half to four times, in metric or imperial.
+      My personal recipe collection.
     </p>
   </header>
   <RecipeBrowser recipes={data.recipes} />
