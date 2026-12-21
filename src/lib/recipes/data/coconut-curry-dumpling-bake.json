@@ -1,0 +1,90 @@
+{
+  "slug": "coconut-curry-dumpling-bake",
+  "title": "Coconut Curry Dumpling Bake",
+  "description": "Frozen gyoza baked straight from the freezer in a creamy red curry and coconut sauce with garlic and spinach. A one-dish dinner with almost no prep.",
+  "type": "main",
+  "keywords": [
+    "dumplings",
+    "gyoza",
+    "potstickers",
+    "coconut milk",
+    "red curry",
+    "Trader Joe's",
+    "one dish",
+    "baked",
+    "easy"
+  ],
+  "servings": 4,
+  "time": {
+    "prep": 5,
+    "cook": 40,
+    "total": 45
+  },
+  "ingredients": [
+    {
+      "items": [
+        {
+          "amount": 1,
+          "unit": "can",
+          "name": "full-fat coconut milk",
+          "note": "{qty:13.5 oz} can"
+        },
+        {
+          "amount": 0.5,
+          "unit": "bottle",
+          "name": "red Thai curry sauce",
+          "note": "{qty:11 oz} bottle"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "Soyaki sauce",
+          "note": "or another sesame teriyaki sauce"
+        },
+        {
+          "amount": 3,
+          "unit": "clove",
+          "name": "garlic",
+          "note": "minced"
+        },
+        {
+          "amount": [1, 2],
+          "unit": "cup",
+          "name": "fresh spinach"
+        },
+        {
+          "amount": 1,
+          "unit": "bag",
+          "name": "frozen chicken gyoza",
+          "note": "{qty:16 oz} bag, not thawed"
+        },
+        {
+          "name": "chili crunch",
+          "note": "to serve"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Heat the oven to {temp:350F}. In a medium baking dish (about {len:9x13in}), whisk {ing:full-fat coconut milk}, {ing:red Thai curry sauce}, {ing:Soyaki sauce} and {ing:garlic} until smooth.",
+        "Scatter {ing:fresh spinach} over the sauce.",
+        "Arrange {ing:frozen chicken gyoza} on top in a single layer, straight from the freezer.",
+        "Cover the dish tightly with foil and bake for 35 to 40 minutes, until the dumplings are hot all the way through and the sauce is bubbling at the edges.",
+        "Uncover, gently stir the sauce, top with {ing:chili crunch} and serve warm."
+      ]
+    }
+  ],
+  "notes": [
+    "Any frozen dumplings work: chicken, pork, shrimp or vegetable. Keep them frozen until they go in.",
+    "For crisper tops and a thicker sauce, take the foil off for the last 5 to 10 minutes. For a soupier dish, add a splash of broth.",
+    "Leftovers keep in the fridge for up to 3 days. Spoon any extra sauce over rice or noodles."
+  ],
+  "source": {
+    "url": "https://lovelydelites.com/trader-joes-viral-dumpling-bake/",
+    "title": "Viral Trader Joe's Dumpling Bake",
+    "author": "Hannah Kling",
+    "publication": "Lovely Delites"
+  }
+}

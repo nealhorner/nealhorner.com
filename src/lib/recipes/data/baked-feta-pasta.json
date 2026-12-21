@@ -1,0 +1,75 @@
+{
+  "slug": "baked-feta-pasta",
+  "title": "Baked Feta Pasta",
+  "description": "A whole block of feta roasted among cherry tomatoes, garlic and shallot until the tomatoes burst, then stirred into pasta to make a creamy, tangy sauce.",
+  "type": "main",
+  "cuisine": "Mediterranean",
+  "keywords": [
+    "feta",
+    "cherry tomatoes",
+    "pasta",
+    "baked",
+    "vegetarian",
+    "one pan",
+    "weeknight",
+    "viral"
+  ],
+  "servings": 4,
+  "time": { "prep": 10, "cook": 45, "total": 55 },
+  "ingredients": [
+    {
+      "title": "Sauce",
+      "items": [
+        { "amount": 1, "name": "shallot", "note": "quartered" },
+        { "amount": 3, "unit": "clove", "name": "garlic", "note": "smashed" },
+        { "amount": 2, "unit": "pint", "name": "cherry or grape tomatoes" },
+        { "amount": 0.5, "unit": "cup", "name": "extra-virgin olive oil", "note": "divided" },
+        { "name": "kosher salt", "note": "to taste" },
+        { "amount": 1, "unit": "pinch", "name": "crushed red pepper flakes" },
+        { "amount": 8, "unit": "oz", "name": "feta", "note": "in a block, not crumbled" },
+        { "amount": 3, "unit": "sprig", "name": "thyme" }
+      ]
+    },
+    {
+      "title": "Pasta",
+      "items": [
+        {
+          "amount": 12,
+          "unit": "oz",
+          "name": "short tubular pasta",
+          "note": "such as macaroni or cavatappi"
+        },
+        { "amount": 1, "name": "lemon", "note": "zested", "optional": true },
+        { "name": "fresh basil leaves", "note": "to serve" }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "Set a rack in the center of the oven and heat it to {temp:400F}.",
+        "In a large ovenproof skillet or medium baking dish, toss {ing:shallot}, {ing:garlic} and {ing:cherry or grape tomatoes} with {qty:7 tbsp} of the olive oil.",
+        "Season with {ing:kosher salt} and {ing:crushed red pepper flakes}.",
+        "Nestle {ing:feta} in the middle of the tomatoes.",
+        "Drizzle the feta with the remaining {qty:1 tbsp} olive oil.",
+        "Scatter {ing:thyme} over the tomatoes.",
+        "Bake for 40 to 45 minutes, until the tomatoes have burst and the feta is soft and golden on top. It won't melt, but it will turn creamy.",
+        "Meanwhile, cook {ing:short tubular pasta} in a large pot of boiling salted water until al dente, stirring now and then.",
+        "Scoop out and save {qty:1/2 cup} of the pasta water.",
+        "Drain the pasta.",
+        "Add the pasta, the saved pasta water and the zest of {ing:lemon}, if using, to the baked tomatoes and feta.",
+        "Stir until the softened feta and pasta water come together into a creamy sauce that coats the pasta.",
+        "Top with {ing:fresh basil leaves}."
+      ]
+    }
+  ],
+  "notes": [
+    "Use feta sold as a block; pre-crumbled feta dries out in the oven instead of turning soft and creamy."
+  ],
+  "source": {
+    "url": "https://www.delish.com/cooking/recipe-ideas/a35421563/baked-feta-pasta-tiktok/",
+    "title": "Baked Feta Pasta",
+    "author": "Lauren Miyashiro",
+    "publication": "Delish"
+  }
+}

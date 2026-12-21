@@ -1,0 +1,130 @@
+{
+  "slug": "sheet-pan-chicken-with-potatoes-and-garlic-yogurt",
+  "title": "Sheet-Pan Chicken with Potatoes, Arugula and Garlic Yogurt",
+  "description": "Harissa-marinated chicken and potatoes roasted on one pan with lemony leeks, then finished with garlicky yogurt, peppery arugula and dill.",
+  "type": "main",
+  "keywords": [
+    "sheet pan",
+    "chicken thighs",
+    "drumsticks",
+    "potatoes",
+    "leeks",
+    "harissa",
+    "yogurt",
+    "arugula",
+    "one pan"
+  ],
+  "servings": 4,
+  "time": {
+    "prep": 15,
+    "cook": 45,
+    "total": 90
+  },
+  "ingredients": [
+    {
+      "title": "Chicken and vegetables",
+      "items": [
+        {
+          "amount": 1.5,
+          "unit": "lb",
+          "name": "chicken thighs and drumsticks",
+          "note": "bone-in, skin-on"
+        },
+        {
+          "amount": 1.25,
+          "unit": "lb",
+          "name": "small Yukon Gold potatoes",
+          "note": "halved, then cut into {len:1/2in} slices"
+        },
+        {
+          "amount": 2.5,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "note": "plus more to taste"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "note": "plus more to taste"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "harissa",
+          "note": "or another thick hot sauce, such as sriracha"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "ground cumin"
+        },
+        {
+          "amount": 4.5,
+          "unit": "tbsp",
+          "name": "extra-virgin olive oil",
+          "note": "plus more for drizzling"
+        },
+        {
+          "amount": 2,
+          "name": "leek",
+          "note": "white and light green parts, halved lengthwise and thinly sliced"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "lemon zest",
+          "note": "from about half a lemon"
+        }
+      ]
+    },
+    {
+      "title": "To serve",
+      "items": [
+        {
+          "amount": "1/3",
+          "unit": "cup",
+          "name": "plain yogurt",
+          "note": "not Greek"
+        },
+        {
+          "amount": 1,
+          "name": "small garlic clove"
+        },
+        {
+          "amount": 2,
+          "unit": "oz",
+          "name": "baby arugula"
+        },
+        {
+          "name": "fresh dill",
+          "note": "chopped"
+        },
+        {
+          "name": "lemon juice",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "steps": [
+        "In a large bowl, season {ing:chicken thighs and drumsticks} and {ing:small Yukon Gold potatoes} with {ing:kosher salt} and {ing:black pepper}.",
+        "Whisk {ing:harissa}, {ing:ground cumin} and {qty:3 tbsp} olive oil together, pour it over and toss until everything is coated.",
+        "Let the chicken sit at room temperature for 30 minutes, or cover and refrigerate for up to 8 hours.",
+        "In another bowl, toss {ing:leek} with {ing:lemon zest}, a pinch of salt and the remaining {qty:1 1/2 tbsp} olive oil.",
+        "Heat the oven to {temp:425F}.",
+        "Spread the chicken and potatoes in a single layer on a large rimmed baking sheet and roast for 15 minutes.",
+        "Turn the potatoes, scatter the leeks over the pan and roast 25 to 30 minutes more, until the chicken is cooked through and the potatoes and leeks are golden and crisp at the edges.",
+        "While it roasts, grate {ing:small garlic clove} into {ing:plain yogurt} and season with salt.",
+        "Spoon the garlic yogurt over the pan, pile on {ing:baby arugula} and {ing:fresh dill}, and finish with a drizzle of olive oil and {ing:lemon juice}."
+      ]
+    }
+  ],
+  "source": {
+    "url": "https://lenleatherwood.com/2024/03/06/ny-times-recipe-sheet-pan-chicken-with-potatoes-arugula-and-garlic-yogurt/",
+    "title": "Sheet-Pan Chicken With Potatoes, Arugula and Garlic Yogurt",
+    "publication": "NYT Cooking, via 20 Minutes a Day"
+  }
+}

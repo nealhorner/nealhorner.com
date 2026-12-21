@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit settings for this repository: https://docs.coderabbit.ai/reference/configuration
+language: en-US
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  auto_review:
+    # Review every pull request into main when it opens, and again on each push.
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+  path_filters:
+    - "!package-lock.json"
+    - "!build/**"
+    - "!.svelte-kit/**"
+  path_instructions:
+    - path: "src/lib/recipes/data/*.json"
+      instructions: >-
+        Recipe data files. Check them against .claude/skills/add-recipe/SKILL.md: instructions in
+        the site's own words, one action per step, values that scale or convert written as
+        {ing:}, {qty:}, {temp:} or {len:} tokens, no counts in notes that only fit one quantity,
+        no brand names in the title or slug, and a complete source credit. Amounts may
+        deliberately differ from the source when a recipe note says so.
+    - path: "src/lib/components/ui/**"
+      instructions: >-
+        Shared design-system components used across the site. Keep them generic (no
+        feature-specific imports), accessible (keyboard and screen reader), and styled for both
+        light and dark mode.
+    - path: "src/lib/components/recipes/**"
+      instructions: >-
+        Recipe-specific components. Prefer the shared components in src/lib/components/ui over
+        repeating their Tailwind classes here.
+
+chat:
+  auto_reply: true

@@ -16,6 +16,13 @@
       href: "/posts/Geography_Quiz",
       meta: "Svelte · Quiz",
     },
+    {
+      title: "Recipes",
+      description:
+        "A searchable recipe collection. Scale any recipe from half to four times and switch between metric and imperial.",
+      href: "/recipes",
+      meta: "Svelte · Cooking",
+    },
   ];
 </script>
 
