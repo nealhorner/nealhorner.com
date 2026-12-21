@@ -37,39 +37,39 @@
           "note": "chopped"
         },
         {
-          "amount": 4,
+          "amount": 8,
           "unit": "clove",
           "name": "garlic",
           "note": "minced"
         },
         {
-          "amount": 2,
+          "amount": 4,
           "unit": "tsp",
           "name": "fresh ginger",
           "note": "minced"
         },
         {
-          "amount": 1,
+          "amount": 2,
           "unit": "tsp",
           "name": "ground turmeric"
         },
         {
-          "amount": 1,
+          "amount": 2,
           "unit": "tsp",
           "name": "ground coriander"
         },
         {
-          "amount": 1,
+          "amount": 2,
           "unit": "tsp",
           "name": "ground cumin"
         },
         {
-          "amount": 1,
+          "amount": 2,
           "unit": "tsp",
           "name": "paprika"
         },
         {
-          "amount": 1,
+          "amount": 2,
           "unit": "tsp",
           "name": "garam masala",
           "note": "or curry powder"
@@ -122,7 +122,7 @@
           "note": "or to taste"
         },
         {
-          "amount": [2, 3],
+          "amount": [4, 6],
           "unit": "tbsp",
           "name": "lime or lemon juice",
           "note": "or to taste"
@@ -171,7 +171,8 @@
     }
   ],
   "notes": [
-    "Leftovers keep for 3 to 5 days in an airtight container in the fridge, and the dahl freezes well."
+    "Leftovers keep for 3 to 5 days in an airtight container in the fridge, and the dahl freezes well.",
+    "The garlic, ginger, spices and lime juice here are double the original recipe's amounts, for a bolder dahl."
   ],
   "source": {
     "url": "https://biancazapatka.com/en/red-lentil-dahl/",
