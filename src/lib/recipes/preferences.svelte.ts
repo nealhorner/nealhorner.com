@@ -19,13 +19,13 @@ class RecipePreferences {
   settled = false;
   #restored = false;
 
-  #read() {
+  #read(key: string) {
     try {
-      const units = localStorage.getItem(UNITS_KEY);
-      if (isSystem(units)) this.unitSystem = units;
-      this.keepScreenOn = localStorage.getItem(SCREEN_KEY) === "true";
+      const saved = localStorage.getItem(key);
+      if (key === UNITS_KEY && isSystem(saved)) this.unitSystem = saved;
+      if (key === SCREEN_KEY) this.keepScreenOn = saved === "true";
     } catch {
-      // Storage can be unavailable (private mode, blocked cookies); keep the current choices.
+      // Storage can be unavailable (private mode, blocked cookies); keep the current choice.
     }
   }
 
@@ -41,12 +41,14 @@ class RecipePreferences {
   restore() {
     if (!browser || this.#restored) return;
     this.#restored = true;
-    this.#read();
+    this.#read(UNITS_KEY);
+    this.#read(SCREEN_KEY);
     window.addEventListener("storage", (event) => {
       if (event.key !== UNITS_KEY && event.key !== SCREEN_KEY) return;
-      // Read the stored values now rather than event.newValue: events can arrive after a newer
+      // Read the stored value now rather than event.newValue: events can arrive after a newer
       // write, and applying a queued old value would leave this tab out of step.
-      this.#read();
+      // Only this one: the other choice may be in use here without having been saved.
+      this.#read(event.key);
     });
     tick().then(() => (this.settled = true));
   }

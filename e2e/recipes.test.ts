@@ -87,6 +87,19 @@ test.describe("recipe page", () => {
     await expect(current).toHaveCount(0);
     await page.keyboard.press("Enter");
     await expect(steps.nth(3)).toHaveAttribute("aria-current", "step");
+
+    // Dragging across text selects it without moving the highlight; the keyboard still works.
+    const box = (await steps.nth(1).getByRole("paragraph").boundingBox())!;
+    await page.mouse.move(box.x + 5, box.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 100, box.y + 12, { steps: 5 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => getSelection()?.type)).toBe("Range");
+    await expect(steps.nth(3)).toHaveAttribute("aria-current", "step");
+    await steps.nth(2).getByRole("button", { name: "Step 3" }).focus();
+    expect(await page.evaluate(() => getSelection()?.type)).toBe("Range");
+    await page.keyboard.press("Enter");
+    await expect(steps.nth(2)).toHaveAttribute("aria-current", "step");
   });
 
   test("unknown recipes show the not-found page", async ({ page }) => {
@@ -154,6 +167,25 @@ test.describe("keep screen on", () => {
     await otherToggle.uncheck({ force: true });
     await expect(toggle).not.toBeChecked();
     await expect.poll(() => locks(page)).toBe(0);
+  });
+
+  test("keeps an unsaved switch on when another tab changes units", async ({ page, context }) => {
+    await page.goto("/recipes/red-lentil-dahl");
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("Storage is full", "QuotaExceededError");
+      };
+    });
+    const toggle = page.getByRole("switch", { name: "Keep screen on" });
+    await toggle.check({ force: true });
+    await expect.poll(() => locks(page)).toBe(1);
+
+    const other = await context.newPage();
+    await other.goto("/recipes/red-lentil-dahl");
+    await other.getByRole("radio", { name: "Metric" }).check({ force: true });
+    await expect(page.getByRole("radio", { name: "Metric" })).toBeChecked();
+    await expect(toggle).toBeChecked();
+    expect(await locks(page)).toBe(1);
   });
 
   test("lets the screen sleep after leaving the recipe pages", async ({ page }) => {

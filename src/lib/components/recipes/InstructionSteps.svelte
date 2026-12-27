@@ -24,9 +24,10 @@
   /** The highlighted step, counted from zero across groups. */
   let selected = $state<number | null>(null);
 
-  function toggle(step: number) {
-    // Dragging to select text also ends in a click; leave the highlight alone then.
-    if (getSelection()?.type === "Range") return;
+  function toggle(event: MouseEvent, step: number) {
+    // Dragging to select text also ends in a click; leave the highlight alone then. Clicks from
+    // the keyboard (detail 0) always count, even with text still selected.
+    if (event.detail > 0 && getSelection()?.type === "Range") return;
     selected = selected === step ? null : step;
   }
 </script>
@@ -48,7 +49,7 @@
           <!-- The button inside handles the keyboard; its clicks reach this same handler. -->
           <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
           <li
-            onclick={() => toggle(n)}
+            onclick={(event) => toggle(event, n)}
             aria-current={current ? "step" : undefined}
             class={[
               // The ring is drawn outside the text, so steps do not shift when it appears.
