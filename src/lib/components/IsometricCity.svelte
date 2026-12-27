@@ -12,9 +12,14 @@
     renderForeground,
     renderWalkers,
     createWalkers,
+    TILE_WIDTH,
     TILE_HEIGHT,
   } from "#lib/city/city-renderer.ts";
   import { updateWalkers } from "#lib/city/walkers.ts";
+
+  // The city is drawn at this size, then scaled down to fit narrower containers.
+  const SCENE_WIDTH = ((GRID_WIDTH + GRID_HEIGHT) * TILE_WIDTH) / 2 + 24;
+  const SCENE_HEIGHT = 600;
 
   let canvas: HTMLCanvasElement;
 
@@ -46,14 +51,16 @@
       if (!parent) return;
       dpr = window.devicePixelRatio || 1;
       const { clientWidth, clientHeight } = parent;
-      state.width = clientWidth;
-      state.height = clientHeight;
+      if (clientWidth === 0) return;
+      const scale = Math.min(1, clientWidth / SCENE_WIDTH);
+      state.width = clientWidth / scale;
+      state.height = clientHeight / scale;
       canvas.width = Math.floor(clientWidth * dpr);
       canvas.height = Math.floor(clientHeight * dpr);
       canvas.style.width = `${clientWidth}px`;
       canvas.style.height = `${clientHeight}px`;
       context.setTransform(1, 0, 0, 1, 0, 0);
-      context.scale(dpr, dpr);
+      context.scale(dpr * scale, dpr * scale);
 
       const isoHeight = ((GRID_WIDTH + GRID_HEIGHT) * TILE_HEIGHT) / 2;
       state.originX = state.width / 2;
@@ -138,11 +145,14 @@
   });
 </script>
 
-<section class="overflow-hidden" style="perspective: 1200px">
+<section
+  class="w-full overflow-hidden"
+  style="perspective: 1200px; aspect-ratio: {SCENE_WIDTH} / {SCENE_HEIGHT}; max-height: {SCENE_HEIGHT}px"
+>
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
   <canvas
     bind:this={canvas}
-    class="block h-[600px] w-full"
+    class="block h-full w-full"
     role="img"
     aria-label="An isometric canvas rendering of a stylized city with animated walkers leaving light trails."
   ></canvas>

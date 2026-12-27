@@ -88,3 +88,23 @@ test.describe("geography quiz", () => {
     await expect(page.getByTestId("final-score")).toHaveText("Your final score was 0pts");
   });
 });
+
+test.describe("quiz page layout", () => {
+  for (const path of ["/posts/country-identification", "/posts/geography-quiz"]) {
+    for (const width of [375, 1280, 3440]) {
+      test(`${path} fits a ${width}px wide screen`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+
+        const expected = Math.min(width, 1152);
+        for (const part of [page.locator("main"), page.getByLabel("Breadcrumb")]) {
+          const box = (await part.boundingBox())!;
+          expect(box.width).toBe(expected);
+          expect(box.x).toBe((width - expected) / 2);
+        }
+        const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(scrollWidth).toBeLessThanOrEqual(width);
+      });
+    }
+  }
+});

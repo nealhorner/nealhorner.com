@@ -30,7 +30,10 @@
 </script>
 
 <section class="space-y-6">
-  <div class="grid gap-6 sm:grid-cols-2">
+  <!-- In two columns, an odd last card spans the row so it leaves no gap. -->
+  <div
+    class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2"
+  >
     {#each projects as project (project.title)}
       <ProjectCard {project} />
     {/each}

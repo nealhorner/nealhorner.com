@@ -1,8 +1,9 @@
-<!-- Shared frame for the recipe list and every recipe: navigation and the units switch. -->
+<!-- Shared frame for the recipe list and every recipe: navigation, the screen and units switches. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import { page } from "$app/state";
   import TextLink from "#lib/components/ui/TextLink.svelte";
+  import ScreenSwitch from "#lib/components/recipes/ScreenSwitch.svelte";
   import UnitToggle from "#lib/components/recipes/UnitToggle.svelte";
   import { preferences } from "#lib/recipes/preferences.svelte.ts";
 
@@ -29,7 +30,10 @@
         >
       </li>
     </ol>
-    <UnitToggle />
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <ScreenSwitch />
+      <UnitToggle />
+    </div>
   </nav>
 </div>
 

@@ -20,15 +20,13 @@
     updated?: string;
     /** A social preview image: a path under static/, ideally 1200×630. */
     image?: { src: string; alt: string };
-    /** `wide` for full-bleed games and maps; `narrow` centres a reading-width column. */
+    /** `wide` for games and maps; `narrow` centres a reading-width column. */
     width?: "wide" | "narrow";
     children: Snippet;
   } = $props();
 
   // Shared by the breadcrumb bar and the main column so their left edges line up.
-  const column = $derived(
-    width === "narrow" ? "max-w-4xl" : "max-w-full lg:max-w-[90vw] xl:max-w-[80vw]"
-  );
+  const column = $derived(width === "narrow" ? "max-w-4xl" : "max-w-6xl");
 
   const formatDate = (value: string) =>
     new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", {

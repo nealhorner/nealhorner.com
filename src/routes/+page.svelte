@@ -29,9 +29,11 @@
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
-<main class="space-y-16 max-w-full lg:max-w-[90vw] xl:max-w-[80vw] mx-auto">
+<main class="mx-auto max-w-6xl space-y-16">
   <Heading />
   <IsometricCity />
-  <Biography />
-  <Projects />
+  <div class="space-y-16 px-4">
+    <Biography />
+    <Projects />
+  </div>
 </main>

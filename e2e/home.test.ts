@@ -40,6 +40,49 @@ test.describe("home page", () => {
   });
 });
 
+test.describe("home page layout", () => {
+  for (const width of [375, 768, 1024, 1280, 1920, 3440]) {
+    test(`fits a ${width}px wide screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth).toBeLessThanOrEqual(width);
+
+      const main = (await page.locator("main").boundingBox())!;
+      expect(main.width).toBe(Math.min(width, 1152));
+
+      const bio = (await page.getByText("I'm a geographer").boundingBox())!;
+      expect(bio.x).toBeGreaterThanOrEqual(16);
+      expect(bio.x + bio.width).toBeLessThanOrEqual(width - 16);
+      expect(bio.width).toBeLessThanOrEqual(768);
+
+      const city = (await page.locator("canvas").boundingBox())!;
+      expect(Math.abs(city.x + city.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+
+      // The whole city is visible: nothing is drawn in the canvas's outermost columns.
+      await expect
+        .poll(() =>
+          page.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+            const ctx = canvas.getContext("2d")!;
+            const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const drawn = (x: number) => {
+              for (let y = 0; y < canvas.height; y++)
+                if (data[(y * canvas.width + x) * 4 + 3] !== 0) return true;
+              return false;
+            };
+            return {
+              middle: drawn(canvas.width >> 1),
+              left: drawn(0),
+              right: drawn(canvas.width - 1),
+            };
+          })
+        )
+        .toEqual({ middle: true, left: false, right: false });
+    });
+  }
+});
+
 test.describe("color scheme", () => {
   const bg = (page: import("@playwright/test").Page) =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);
