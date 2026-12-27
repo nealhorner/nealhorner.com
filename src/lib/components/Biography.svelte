@@ -3,7 +3,7 @@
 </script>
 
 <section class="space-y-6 text-left">
-  <div class="space-y-2 text-lg text-stone-700 dark:text-stone-300">
+  <div class="max-w-3xl space-y-2 text-lg text-stone-700 dark:text-stone-300">
     <p>
       I'm a geographer and software engineer based in the San Francisco Bay Area. This site is a
       home for projects I'm building, ideas I'm exploring, and things I find interesting.
