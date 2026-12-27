@@ -42,7 +42,7 @@
 <div
   class="sticky top-0 z-10 border-b border-stone-200/70 bg-background/85 backdrop-blur dark:border-stone-800/70"
 >
-  <nav aria-label="Breadcrumb" class="mx-auto max-w-full px-4 py-3 lg:max-w-[90vw] xl:max-w-[80vw]">
+  <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 py-3">
     <ol class="flex items-center gap-2 text-sm">
       <li>
         <TextLink variant="nav" href="/">Neal Horner</TextLink>
@@ -55,7 +55,7 @@
   </nav>
 </div>
 
-<main class="mx-auto max-w-full space-y-8 px-4 py-6 lg:max-w-[90vw] xl:max-w-[80vw]">
+<main class="mx-auto max-w-6xl space-y-8 px-4 py-6">
   <header class="space-y-2">
     <h1 class="text-4xl text-stone-900 dark:text-stone-100">{title}</h1>
     <p class="text-sm text-stone-500 dark:text-stone-400">
