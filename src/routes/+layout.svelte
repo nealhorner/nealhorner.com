@@ -2,6 +2,7 @@
   import "@fontsource-variable/geist";
   import "@fontsource-variable/geist-mono";
   import "../app.css";
+  import geistUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
   import Footer from "#lib/components/Footer.svelte";
   import { page } from "$app/state";
   import { baseUrl } from "#lib/site.ts";
@@ -12,6 +13,8 @@
 </script>
 
 <svelte:head>
+  <!-- Text rewraps when the font arrives, so fetch it early enough to be there at first paint. -->
+  <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0a0a" />
   <meta name="author" content="Neal Horner" />

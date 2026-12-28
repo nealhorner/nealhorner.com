@@ -31,6 +31,7 @@ module.exports = {
         "/posts",
         "/posts/country-identification",
         "/posts/geography-quiz",
+        "/posts/mapping-the-seafloor",
         "/recipes",
         "/recipes/home-style-pork-carnitas",
       ].map((path) => origin + path),
@@ -42,9 +43,11 @@ module.exports = {
     },
     assert: {
       assertMatrix: [
-        checks("^(?!.*/country-identification$).*$", 200 * KiB),
+        checks("^(?!.*/(country-identification|mapping-the-seafloor)$).*$", 200 * KiB),
         // Loads a world map.
         checks("/country-identification$", 350 * KiB),
+        // Loads a map library, about 1.2 MB of basemap and 0.5 MB of data tiles.
+        checks("/mapping-the-seafloor$", 2560 * KiB),
       ],
     },
     upload: { target: "filesystem", outputDir: "lighthouse-report" },

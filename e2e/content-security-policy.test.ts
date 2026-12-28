@@ -8,7 +8,7 @@ const caddyfile = readFileSync("Caddyfile", "utf8");
 const policy = /Content-Security-Policy(?:-Report-Only)?\s+"([^"]+)"/.exec(caddyfile)?.[1];
 
 test.describe("content security policy", () => {
-  for (const { name, path, open } of PAGES) {
+  for (const { name, path, open, lastRequest } of PAGES) {
     test(`allows everything on ${name}`, async ({ page }) => {
       expect(policy).toBeTruthy();
       await page.route("**/*", async (route) => {
@@ -31,10 +31,24 @@ test.describe("content security policy", () => {
       expect(response!.headers()["content-security-policy"]).toBe(policy);
       await page.getByRole("heading").first().waitFor();
       await open?.(page);
-      const blocked = await page.evaluate(
-        () => (window as unknown as { blocked: string[] }).blocked
-      );
-      expect(blocked).toEqual([]);
+      const blocked = () =>
+        page.evaluate(() => (window as unknown as { blocked: string[] }).blocked);
+      if (lastRequest) {
+        // Stops waiting early if something was blocked, as the last request may then never come.
+        await expect
+          .poll(
+            async () =>
+              (await blocked()).length > 0 ||
+              (
+                await page.evaluate(() =>
+                  performance.getEntriesByType("resource").map((entry) => entry.name)
+                )
+              ).some((url) => lastRequest.test(url)),
+            { timeout: 20_000 }
+          )
+          .toBe(true);
+      }
+      expect(await blocked()).toEqual([]);
     });
   }
 });

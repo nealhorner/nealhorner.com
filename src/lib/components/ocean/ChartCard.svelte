@@ -20,7 +20,7 @@
     --surface-1: #f0efec;
     --text-primary: #0b0b0b;
     --text-secondary: #52514e;
-    --text-muted: #898781;
+    --text-muted: #6b6964;
     --gridline: #e1e0d9;
     --series-1: #2a78d6;
     --series-1-dim: #86b6ef;
@@ -34,7 +34,7 @@
       --surface-1: #1c1917;
       --text-primary: #f5f5f4;
       --text-secondary: #a8a29e;
-      --text-muted: #78716c;
+      --text-muted: #8f8781;
       --gridline: #292524;
       --series-1: #5b9ced;
       --series-1-dim: #2f5f9a;

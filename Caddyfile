@@ -20,8 +20,9 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		# Report-only: browsers log violations to the console but block nothing. Google Analytics
 		# and SvelteKit's start-up script are inline, hence 'unsafe-inline'. Checked by
-		# e2e/content-security-policy.test.ts.
-		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+		# e2e/content-security-policy.test.ts. The seafloor map connects to OpenFreeMap for its
+		# basemap and to the R2 bucket in src/lib/ocean/config.ts for its data.
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org https://pub-ca240402cdca4f5ababc31099da64e0a.r2.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
 	}
 
 	try_files {path} {path}.html {path}/index.html
