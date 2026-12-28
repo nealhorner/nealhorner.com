@@ -23,6 +23,7 @@
 <svelte:head>
   <title>{recipe.title} · Recipes · nealhorner.com</title>
   <meta name="description" content={recipe.description} />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: recipeJsonLd escapes "<" -->
   {@html `<script type="application/ld+json">${recipeJsonLd(recipe)}</script>`}
 </svelte:head>
 

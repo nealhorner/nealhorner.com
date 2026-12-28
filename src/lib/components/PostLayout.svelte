@@ -36,6 +36,7 @@
 <svelte:head>
   <title>{title} · nealhorner.com</title>
   <meta name="description" content={description} />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: jsonLd escapes "<" -->
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 

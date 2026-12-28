@@ -44,7 +44,7 @@
                   >{/if}
                 {#if line.optional}
                   <span
-                    class="ml-1 rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-500 dark:bg-stone-800 dark:text-stone-400"
+                    class="ml-1 rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-600 dark:bg-stone-800 dark:text-stone-400"
                     >optional</span
                   >
                 {/if}

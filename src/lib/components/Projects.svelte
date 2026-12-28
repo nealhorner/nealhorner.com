@@ -23,7 +23,8 @@
   ];
 </script>
 
-<section class="space-y-6">
+<section class="space-y-6" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="sr-only">Projects</h2>
   <!-- In two columns, an odd last card spans the row so it leaves no gap. -->
   <div
     class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2"

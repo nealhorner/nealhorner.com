@@ -24,7 +24,9 @@ jobs:
       - run: npm ci
       - name: Format (Prettier)
         run: npm run format:check
-      - name: Lint (svelte-check)
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Types (svelte-check)
         run: npm run check
 
   unit:
@@ -61,3 +63,59 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-report
+          path: lighthouse-report/
+          retention-days: 7
+
+  headers:
+    name: Security headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Serve the build with the production Caddyfile
+        run: |
+          docker run -d --name caddy -p 8080:80 \
+            -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            -v "$PWD/build:/app/build:ro" \
+            caddy:2-alpine
+      - name: Check the headers
+        run: |
+          curl -sS --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8080/
+          check() {
+            headers=$(curl -sSI "http://localhost:8080$1")
+            echo "$headers"
+            grep -q "^HTTP/1.1 $2" <<< "$headers"
+            for name in Strict-Transport-Security X-Content-Type-Options Referrer-Policy Content-Security-Policy; do
+              grep -qi "^$name" <<< "$headers" || { echo "::error::$1 is missing $name"; exit 1; }
+            done
+          }
+          check / 200
+          check /posts 200
+          check /not-a-page 404
+      - name: Caddy log
+        if: failure()
+        run: docker logs caddy
