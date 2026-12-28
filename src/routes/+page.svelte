@@ -26,6 +26,7 @@
     name="description"
     content="Neal Horner's personal website: an interactive isometric city, a short bio, and small projects and experiments."
   />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: jsonLd escapes "<" -->
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
