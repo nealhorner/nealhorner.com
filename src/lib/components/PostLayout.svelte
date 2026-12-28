@@ -74,6 +74,7 @@
   {:else}
     <meta name="twitter:card" content="summary" />
   {/if}
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: jsonLd escapes "<" -->
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 

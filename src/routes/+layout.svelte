@@ -19,6 +19,7 @@
     <link rel="canonical" href={`${baseUrl}${page.url.pathname}`} />
   {/if}
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: a fixed string -->
   {@html `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>`}
 </svelte:head>
 

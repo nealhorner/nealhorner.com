@@ -39,6 +39,7 @@
   let map: LeafletMap;
   let features: CountryFeature[] = [];
   let names: string[] = [];
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- nothing renders from it
   let layersByName = new Map<string, Path[]>();
   let selectedLayer: Path | null = null;
   let popups: Popup[] = [];

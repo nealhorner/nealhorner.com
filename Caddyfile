@@ -1,6 +1,6 @@
 # Served by Railway (Railpack runs Caddy for static builds).
 # Redirects www to the apex domain, serves clean URLs (/posts -> posts.html)
-# and returns a real 404 status with the prerendered 404 page.
+# and returns a real 404 status with the prerendered 404 page. CI checks the headers.
 {
 	admin off
 	auto_https off
@@ -12,6 +12,17 @@
 
 	root * /app/build
 	encode zstd gzip
+
+	header {
+		# 30 days; browsers refuse plain HTTP for this long after a visit.
+		Strict-Transport-Security "max-age=2592000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# Report-only: browsers log violations to the console but block nothing. Google Analytics
+		# and SvelteKit's start-up script are inline, hence 'unsafe-inline'. Checked by
+		# e2e/content-security-policy.test.ts.
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+	}
 
 	try_files {path} {path}.html {path}/index.html
 	file_server
