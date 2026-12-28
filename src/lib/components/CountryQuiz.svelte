@@ -222,6 +222,7 @@
   <div
     bind:this={mapElement}
     class="country-map h-[600px] min-h-[600px] w-full min-w-[300px] rounded-lg border border-stone-300 dark:border-stone-700"
+    role="region"
     aria-label="World map. Click a country to select it."
   ></div>
 
