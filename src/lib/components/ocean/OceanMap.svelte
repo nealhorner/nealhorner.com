@@ -15,6 +15,10 @@
   let container: HTMLDivElement;
   let map: MapLibreMap | undefined;
 
+  // Why the map couldn't be shown, if it couldn't. MapLibre needs WebGL2, which some browsers
+  // and devices lack or turn off, and it throws when the map is created without it.
+  let unavailable: "webgl" | "error" | undefined = $state();
+
   // Only one data layer is shown at a time.
   let activeLayer: Layer = $state("coverage");
 
@@ -50,16 +54,22 @@
     setWorkerUrl(workerUrl);
     addProtocol("pmtiles", new Protocol().tile);
 
-    const m = new MapLibreMap({
-      container,
-      style: "https://tiles.openfreemap.org/styles/positron",
-      center: [0, 20],
-      zoom: 1.5,
-      // Data tiles go to zoom 9 (~300 m/px, finer than GEBCO's ~460 m cells). One level
-      // past that makes individual cells easy to see; further only enlarges them.
-      maxZoom: 10,
-      attributionControl: false,
-    });
+    let m: MapLibreMap;
+    try {
+      m = new MapLibreMap({
+        container,
+        style: "https://tiles.openfreemap.org/styles/positron",
+        center: [0, 20],
+        zoom: 1.5,
+        // Data tiles go to zoom 9 (~300 m/px, finer than GEBCO's ~460 m cells). One level
+        // past that makes individual cells easy to see; further only enlarges them.
+        maxZoom: 10,
+        attributionControl: false,
+      });
+    } catch (error) {
+      maplibre.removeProtocol("pmtiles");
+      throw error;
+    }
 
     m.addControl(new AttributionControl({ compact: true }));
     m.addControl(new NavigationControl(), "top-right");
@@ -98,17 +108,22 @@
   onMount(() => {
     let destroyed = false;
     let cleanup: (() => void) | undefined;
-    createMap().then((created) => {
-      const teardown = () => {
-        created.map.remove();
-        created.removeProtocol();
-      };
-      // The component may have been destroyed while the library was loading.
-      if (destroyed) return teardown();
-      map = created.map;
-      applyLayerVisibility();
-      cleanup = teardown;
-    });
+    createMap()
+      .then((created) => {
+        const teardown = () => {
+          created.map.remove();
+          created.removeProtocol();
+        };
+        // The component may have been destroyed while the library was loading.
+        if (destroyed) return teardown();
+        map = created.map;
+        applyLayerVisibility();
+        cleanup = teardown;
+      })
+      .catch((error: unknown) => {
+        if (destroyed) return;
+        unavailable = error instanceof Error && /WebGL/.test(error.message) ? "webgl" : "error";
+      });
 
     return () => {
       destroyed = true;
@@ -118,12 +133,23 @@
   });
 </script>
 
-<div class="map-shell">
-  <div bind:this={container} class="map" role="region" aria-label="Map of seafloor coverage"></div>
+<div class={["map-shell", unavailable && "map-unavailable bg-stone-100 dark:bg-stone-900"]}>
+  <div bind:this={container} class="map" role="region" aria-label="Map of seafloor coverage">
+    {#if unavailable}
+      <p class="mx-auto max-w-md text-stone-700 dark:text-stone-300">
+        {#if unavailable === "webgl"}
+          This map needs WebGL2, which this browser doesn't support or has turned off. The charts
+          below work without it.
+        {:else}
+          The map couldn't load. Try reloading the page.
+        {/if}
+      </p>
+    {/if}
+  </div>
 
   <!-- The layer toggle and the legend stack in the top-left corner. The attribution along the
        bottom opens wide enough on phones to cover anything placed there. -->
-  <div class="map-overlay">
+  <div class="map-overlay" hidden={!!unavailable}>
     <div class="layer-toggle" role="group" aria-label="Map layer">
       <button
         type="button"
@@ -172,6 +198,13 @@
     width: 100%;
     height: 100%;
   }
+  .map-unavailable {
+    height: auto;
+  }
+  .map-unavailable .map {
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
   .map-overlay {
     position: absolute;
     top: 8px;
@@ -180,6 +213,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+  /* Its display: flex would otherwise override the hidden attribute. */
+  .map-overlay[hidden] {
+    display: none;
   }
   .layer-toggle {
     display: flex;
