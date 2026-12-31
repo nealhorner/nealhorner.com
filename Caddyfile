@@ -1,6 +1,7 @@
 # Served by Railway (Railpack runs Caddy for static builds).
-# Redirects www to the apex domain, serves clean URLs (/posts -> posts.html)
-# and returns a real 404 status with the prerendered 404 page. CI checks the headers.
+# Redirects www to the apex domain, plus old and trailing-slash URLs; serves clean URLs
+# (/posts -> posts.html) and returns a real 404 status with the prerendered 404 page.
+# CI checks the headers.
 {
 	admin off
 	auto_https off
@@ -9,6 +10,15 @@
 :{$PORT:80} {
 	@www host www.nealhorner.com
 	redir @www https://nealhorner.com{uri} permanent
+
+	# Posts that moved to kebab-case paths.
+	redir /posts/Geography_Quiz /posts/geography-quiz permanent
+	redir /posts/Country_Identification /posts/country-identification permanent
+
+	# Pages have no trailing slash (/posts/ -> /posts). Exactly one leading slash and no
+	# backslashes, so the target can't point at another site.
+	@slash path_regexp slash ^/+([^\\]*[^/\\])/+$
+	redir @slash /{re.slash.1}{http.request.uri.prefixed_query} permanent
 
 	root * /app/build
 	encode zstd gzip
