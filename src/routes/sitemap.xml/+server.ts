@@ -1,15 +1,28 @@
+import { loadStats } from "#lib/ocean/data.ts";
 import { recipes } from "#lib/recipes/index.ts";
 import { baseUrl, posts } from "#lib/site.ts";
 
 export const prerender = true;
 
-export function GET() {
+// Posts whose content changes with published data, mapped to how to find when it last did.
+const dataUpdated: Record<string, (fetchFn: typeof fetch) => Promise<string | undefined>> = {
+  "/posts/mapping-the-seafloor": async (fetchFn) =>
+    (await loadStats(fetchFn).catch(() => undefined))?.updated,
+};
+
+export async function GET({ fetch }) {
+  const updated = Object.fromEntries(
+    await Promise.all(
+      Object.entries(dataUpdated).map(async ([href, find]) => [href, await find(fetch)])
+    )
+  );
   const entries = [
     { loc: `${baseUrl}/`, changefreq: "monthly", priority: 1 },
     { loc: `${baseUrl}/posts`, changefreq: "monthly", priority: 0.6 },
     ...posts.map((post) => ({
       loc: `${baseUrl}${post.href}`,
-      lastmod: post.date,
+      // The later of the post date and its data's last update.
+      lastmod: [post.date, updated[post.href]].filter(Boolean).sort().at(-1),
       changefreq: "yearly",
       priority: 0.5,
     })),

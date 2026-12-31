@@ -1,0 +1,404 @@
+{
+  "regions": [
+    {
+      "name": "Baltic Sea",
+      "ocean_area_km2": 413079.96782737906,
+      "direct_area_km2": 410889.92802862055,
+      "direct_pct": 99.46982667538269,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 145.96836592805357
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 7180.904695442139
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 7567.346306016096
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 409730.8041107217
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 409862.02818380285
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 410695.5766446167
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 410881.9861006224
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 410889.92802862055
+        }
+      ]
+    },
+    {
+      "name": "Mediterranean Region",
+      "ocean_area_km2": 2986486.2180009084,
+      "direct_area_km2": 2068467.8144937693,
+      "direct_pct": 69.26091947205965,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 62818.71254067918
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 1753031.141414924
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 1886933.3257108047
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 1912119.389999671
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 1916994.985903887
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 1920534.2818330824
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 1987226.8093406032
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 2068467.8144937688
+        }
+      ]
+    },
+    {
+      "name": "North Atlantic Ocean",
+      "ocean_area_km2": 41747360.20543534,
+      "direct_area_km2": 23764650.680425473,
+      "direct_pct": 56.92491827862066,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 5422276.561043311
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 12390431.598923678
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 15495967.607374733
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 17817888.665878028
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 20549870.514825948
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 22252852.775594708
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 22791111.517568722
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 23764650.68042547
+        }
+      ]
+    },
+    {
+      "name": "Arctic Ocean",
+      "ocean_area_km2": 15484008.664904747,
+      "direct_area_km2": 7731892.776904935,
+      "direct_pct": 49.93469678449382,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 2346360.0150631284
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 4293919.059329172
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 5205264.880396158
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 6148709.889074803
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 6454406.9699076
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 7365508.717506578
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 7544610.115312229
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 7731892.776904937
+        }
+      ]
+    },
+    {
+      "name": "North Pacific Ocean",
+      "ocean_area_km2": 77250301.1112786,
+      "direct_area_km2": 38295530.6685942,
+      "direct_pct": 49.573309252775225,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 13491666.276512276
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 23047942.747107916
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 27399595.429919366
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 30105387.697781414
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 31921210.37802742
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 34958379.58158708
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 36167307.87242003
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 38295530.6685942
+        }
+      ]
+    },
+    {
+      "name": "South China and Easter Archipelagic Seas",
+      "ocean_area_km2": 6849104.297762653,
+      "direct_area_km2": 3141327.7820916767,
+      "direct_pct": 45.8647969942264,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 367466.3018965884
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 415125.7496625023
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 924402.9914372459
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 1442237.904115974
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 2067771.543989868
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 2435935.2524861614
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 2487277.7760855635
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 3141327.7820916777
+        }
+      ]
+    },
+    {
+      "name": "Southern Ocean",
+      "ocean_area_km2": 21744497.58899282,
+      "direct_area_km2": 8644217.442867063,
+      "direct_pct": 39.75358551049168,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 4515440.315655587
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 6160762.483092061
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 7286612.423688177
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 7689066.911234388
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 7995303.0692743985
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 8369766.063577122
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 8512145.946518507
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 8644217.442867063
+        }
+      ]
+    },
+    {
+      "name": "South Pacific Ocean",
+      "ocean_area_km2": 84882765.40115088,
+      "direct_area_km2": 32846024.086692046,
+      "direct_pct": 38.69575164223703,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 12289910.614149429
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 16203955.480355406
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 18856432.240915727
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 24683158.190596923
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 25379656.015788123
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 26286633.75799287
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 27728307.082477257
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 32846024.08669205
+        }
+      ]
+    },
+    {
+      "name": "South Atlantic Ocean",
+      "ocean_area_km2": 40325488.79360172,
+      "direct_area_km2": 15413727.814551884,
+      "direct_pct": 38.22328823698602,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 4293886.058253674
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 6642008.227641512
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 9895009.499461366
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 12738362.12828296
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 13334440.480586354
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 14619079.344959514
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 15034206.863009907
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 15413727.814551884
+        }
+      ]
+    },
+    {
+      "name": "Indian Ocean",
+      "ocean_area_km2": 71008155.88085794,
+      "direct_area_km2": 19143042.417394143,
+      "direct_pct": 26.958934758865688,
+      "by_year": [
+        {
+          "year": 2019,
+          "direct_area_km2": 7809453.067576206
+        },
+        {
+          "year": 2020,
+          "direct_area_km2": 9295472.209163995
+        },
+        {
+          "year": 2021,
+          "direct_area_km2": 12435653.35640053
+        },
+        {
+          "year": 2022,
+          "direct_area_km2": 14059600.9552161
+        },
+        {
+          "year": 2023,
+          "direct_area_km2": 15541092.974600915
+        },
+        {
+          "year": 2024,
+          "direct_area_km2": 16425626.89004306
+        },
+        {
+          "year": 2025,
+          "direct_area_km2": 17334062.545963015
+        },
+        {
+          "year": 2026,
+          "direct_area_km2": 19143042.417394146
+        }
+      ]
+    }
+  ]
+}
