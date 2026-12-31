@@ -15,10 +15,11 @@
 	redir /posts/Geography_Quiz /posts/geography-quiz permanent
 	redir /posts/Country_Identification /posts/country-identification permanent
 
-	# Pages have no trailing slash (/posts/ -> /posts). Exactly one leading slash and no
-	# backslashes, so the target can't point at another site.
-	@slash path_regexp slash ^/+([^\\]*[^/\\])/+$
-	redir @slash /{re.slash.1}{http.request.uri.prefixed_query} permanent
+	# Pages have no trailing slash (/posts/ -> /posts). Matches the URI as sent, still
+	# percent-encoded, so decoded tabs, newlines, "?" or "#" can't reach the Location header.
+	# The single leading slash in the target keeps the redirect on this site.
+	@slash vars_regexp slash {http.request.uri} ^/+([^/?](?:[^?]*[^/?])?)/+(\?.*)?$
+	redir @slash /{re.slash.1}{re.slash.2} permanent
 
 	root * /app/build
 	encode zstd gzip
